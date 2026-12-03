@@ -2,12 +2,78 @@
 import os
 import time
 import re
+from difflib import SequenceMatcher
 from collections import defaultdict
 from functools import lru_cache
 from datetime import datetime, timezone, timedelta
 import requests
 
 BASE="https://v3.football.api-sports.io/"
+# Conservative normalization for provider naming differences. Keep age, reserve
+# and gender markers; never treat a youth team as its senior counterpart.
+COUNTRIES={"myanmar":"myanmar","lubnan":"lebanon","iran":"iran","irak":"iraq","urdun":"jordan","umman":"oman","bahreyn":"bahrain","arnavutluk":"albania","romanya":"romania","ispanya":"spain","bolivya":"bolivia","guatemala":"guatemala","honduras":"honduras","avustralya":"australia","gurcistan":"georgia","bulgaristan":"bulgaria","hindistan":"india","suudi arabistan":"saudi arabia","hirvatistan":"croatia","endonezya":"indonesia","tayland":"thailand","montenegro":"montenegro","misir":"egypt","etiyopya":"ethiopia","katar":"qatar","guney afrika":"south africa","cezayir":"algeria","ruanda":"rwanda","rusya":"russia","azerbaycan":"azerbaijan","belarus":"belarus","nijerya":"nigeria","botswana":"botswana","malta":"malta","ingiltere":"england","galler":"wales","portekiz":"portugal","kolombiya":"colombia","japonya":"japan","turkiye":"turkey"}
+ALIASES={"yeni zelanda":"new zealand","filipinler":"philippines","arnavutluk":"albania","tayland":"thailand","cin":"china","malavi":"malawi","tanzanya":"tanzania","kenya":"kenya","cezayir":"algeria","nijerya":"nigeria","ispanya":"spain","venezuela":"venezuela","almanya":"germany","peru":"peru","arjantin":"argentina","uruguay":"uruguay","slavya sofya":"slavia sofia","shabab al ordon":"shabab al ordon","tampines rov":"tampines rovers","matsumoto y":"matsumoto yamaga","ska khabaro":"ska khabarovsk","nassaji ma":"nassaji mazandaran"}
+def name_parts(value):
+    from history_model import teamkey
+    k=teamkey(value)
+    k=re.sub(r"\b(?:utd)\b","united",k)
+    k=re.sub(r"\b(?:rov)\b","rovers",k)
+    k=re.sub(r"\b(?:club deportivo|deportivo club|football club|sport club|scsc|club|cd|nk|hnk|kf|ac|af|sk|pfc)\b"," ",k)
+    k=" ".join(k.split())
+    return ALIASES.get(k,k)
+
+def category(value):
+    from history_model import key
+    k=key(value)
+    age=re.search(r"\bu\s?(1[5-9]|2[0-3])\b",k)
+    women=bool(re.search(r"\b(women|woman|feminine|femenino|feminino|kadinlar|kadin|ladies|w|k)\b",k))
+    return (age.group(1) if age else None,women)
+
+def compatible(m,f):
+    from history_model import key
+    league=key(m.get("league"))
+    source=f.get("league") or {}
+    names=" ".join(str(x or "") for x in (source.get("name"),f["teams"]["home"]["name"],f["teams"]["away"]["name"]))
+    age,women=category(league+" "+m["home_team"]+" "+m["away_team"])
+    age2,women2=category(names)
+    if age!=age2 or women!=women2:return False
+    for prefix,country in sorted(COUNTRIES.items(),key=lambda p:-len(p[0])):
+        if league==prefix or league.startswith(prefix+" "):
+            actual=key(source.get("country"))
+            if actual!=country and not (country=="turkey" and actual=="turkiye"):return False
+            break
+    return True
+
+def similarity(a,b):
+    a,b=name_parts(a),name_parts(b)
+    # Gender marker is independently verified above.
+    a=re.sub(r"\b(?:women|w|k)\b","",a).strip()
+    b=re.sub(r"\b(?:women|w|k)\b","",b).strip()
+    if not a or not b:return 0.0
+    if a==b:return 1.0
+    # A shortened club name must contain at least 5 characters and be a whole-word prefix.
+    if min(len(a),len(b))>=5 and (a.startswith(b+" ") or b.startswith(a+" ")):
+        return .93
+    if min(len(a),len(b))<6:return 0.0
+    return SequenceMatcher(None,a,b).ratio()
+
+def match_fixture(m,fixtures):
+    from history_model import dt
+    scored=[]
+    for f in fixtures:
+        try:
+            if abs((dt(f["fixture"]["date"])-dt(m["kickoff"])).total_seconds())>5400 or not compatible(m,f):continue
+            h=similarity(m["home_team"],f["teams"]["home"]["name"])
+            a=similarity(m["away_team"],f["teams"]["away"]["name"])
+            # Require two strong names, and at least one exact normalized name
+            # for non-exact matches. Ambiguity is deliberately left unresolved.
+            if min(h,a)<.86 or (min(h,a)<1 and max(h,a)<.999):continue
+            scored.append(((h+a)/2,f))
+        except (KeyError,TypeError,ValueError):continue
+    scored.sort(key=lambda x:x[0],reverse=True)
+    if not scored or (len(scored)>1 and scored[0][0]-scored[1][0]<.06):return None
+    return scored[0][1]
+
 class ApiFootball:
     def __init__(self):
         self.token=os.getenv("API_FOOTBALL_TOKEN","").strip()
@@ -22,6 +88,9 @@ class ApiFootball:
         self.daily_limit=None
         self.last=0.0
         self.index=defaultdict(list)
+        self.by_day=defaultdict(list)
+        self.unmatched=0
+        self.insufficient=0
         self.checked=False
         self.allowed_seasons=None
         self.plan_blocked=False
@@ -108,6 +177,7 @@ class ApiFootball:
                     h,a=f["teams"]["home"],f["teams"]["away"]
                     k=(teamkey(h["name"]),teamkey(a["name"]))
                     self.index[k].append(f)
+                    self.by_day[day].append(f)
                 except (KeyError,TypeError):continue
 
         print("API-Football indexed fixtures:",sum(len(v) for v in self.index.values()))
@@ -119,51 +189,50 @@ class ApiFootball:
             return []
         return self.request("fixtures",{"league":league,"season":season,"status":"FT","timezone":"UTC"})
 
+    @lru_cache(maxsize=512)
+    def team_history(self,team):
+        # API supports team + last; use only finished, regular-time results.
+        return self.request("fixtures",{"team":team,"last":30,"status":"FT","timezone":"UTC"})
+
     def forecast(self,m,cutoff):
-        from history_model import teamkey,dt,record,forecast
+        from history_model import dt,record,forecast,unavailable
         if not self.enabled:return None
-        k=(teamkey(m["home_team"]),teamkey(m["away_team"]))
-        candidates=[]
-        for f in self.index.get(k,[]):
-            try:
-                if abs((dt(f["fixture"]["date"])-dt(m["kickoff"])).total_seconds())<=5400:
-                    candidates.append(f)
-            except (KeyError,ValueError,TypeError):continue
-        if len(candidates)!=1:return None
+        day=dt(m["kickoff"]).date().isoformat()
+        f=match_fixture(m,self.by_day.get(day,[]))
+        if not f:
+            self.unmatched+=1
+            return None
         self.matched+=1
-        f=candidates[0]
         league=f["league"]["id"];season=f["league"]["season"]
         h,a=str(f["teams"]["home"]["id"]),str(f["teams"]["away"]["id"])
         records={}
+        def ingest(rows):
+            for row in rows:
+                try:
+                    if row["fixture"]["status"]["short"]!="FT":continue
+                    gh,ga=row["goals"]["home"],row["goals"]["away"]
+                    if type(gh) is not int or type(ga) is not int:continue
+                    ht=row["score"].get("halftime") or {}
+                    hh,ah=ht.get("home"),ht.get("away")
+                    if type(hh) is not int or type(ah) is not int:hh=ah=None
+                    ph,pa=row["teams"]["home"],row["teams"]["away"]
+                    r=record(str(ph["id"]),str(pa["id"]),gh,ga,hh,ah,dt(row["fixture"]["date"]),"API-Football",str(row["league"]["id"]),ph["name"],pa["name"])
+                    if r and r["date"]<cutoff:records[row["fixture"]["id"]]=r
+                except (KeyError,ValueError,TypeError):continue
         rows=self.league_history(league,season)
-        # One fallback season only, if the provider allows it. Forecast's 365-day
-        # window and the 120-day freshness check below prevent stale form.
-        previous=season-1
-        if not rows and not self.plan_blocked:
-            if self.allowed_seasons and self.allowed_seasons[1]<previous:
-                previous=self.allowed_seasons[1]
-            if previous>=cutoff.year-1:
-                rows=self.league_history(league,previous)
-        for row in rows:
-            try:
-                if row["fixture"]["status"]["short"]!="FT" or row["league"]["id"]!=league:continue
-                gh,ga=row["goals"]["home"],row["goals"]["away"]
-                if type(gh) is not int or type(ga) is not int:continue
-                ht=row["score"].get("halftime") or {}
-                hh,ah=ht.get("home"),ht.get("away")
-                if type(hh) is not int or type(ah) is not int:hh=ah=None
-                ph,pa=row["teams"]["home"],row["teams"]["away"]
-                r=record(str(ph["id"]),str(pa["id"]),gh,ga,hh,ah,dt(row["fixture"]["date"]),"API-Football",str(league),ph["name"],pa["name"])
-                if r:records[row["fixture"]["id"]]=r
-            except (KeyError,ValueError,TypeError):continue
-        if not records:return None
-        recent=[r for r in records.values() if r["date"]<cutoff]
-        if any(not any(t in (r["home"],r["away"]) and r["date"]>=cutoff-timedelta(days=120) for r in recent) for t in (h,a)):
-            self.errors.add("API-Football historical data too old for current form")
-            return None
+        ingest(rows)
+        def count(team,half=False):
+            return sum(team in (r["home"],r["away"]) and r["date"]>=cutoff-timedelta(days=365) and (not half or r["hh"] is not None) for r in records.values())
+        # Supplement league-only results with the team's other verified fixtures
+        # (especially cup matches and newly promoted teams).
+        for team in (h,a):
+            if count(team)<10 or count(team,True)<5:
+                ingest(self.team_history(team))
+        if not records:
+            self.insufficient+=1
+            return unavailable("API-Football fikstürü eşleşti, geçmiş maç bulunamadı.")
         result=forecast(list(records.values()),h,a,cutoff,"API-Football",names=(m["home_team"],m["away_team"]))
-        # Do not publish provider raw match rows without redistribution permission.
+        if result["model_status"]!="ready":self.insufficient+=1
         for k in ("history_home","history_away"):
-            if result.get(k):
-                result[k]["recent"]=[]
+            if result.get(k):result[k]["recent"]=[]
         return result
