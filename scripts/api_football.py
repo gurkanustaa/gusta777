@@ -49,6 +49,9 @@ def similarity(a,b):
     # Gender marker is independently verified above.
     a=re.sub(r"\b(?:women|w|k)\b","",a).strip()
     b=re.sub(r"\b(?:women|w|k)\b","",b).strip()
+    a,b=ALIASES.get(a,a),ALIASES.get(b,b)
+    reserve=lambda x:bool(re.search(r"\b(?:b|ii|reserves|reserve)\b$",x))
+    if reserve(a)!=reserve(b):return 0.0
     if not a or not b:return 0.0
     if a==b:return 1.0
     # A shortened club name must contain at least 5 characters and be a whole-word prefix.
@@ -236,3 +239,17 @@ class ApiFootball:
         for k in ("history_home","history_away"):
             if result.get(k):result[k]["recent"]=[]
         return result
+
+def selftest_matching():
+    m={"league":"İngiltere Premier Lig","home_team":"Manchester Utd","away_team":"Arsenal","kickoff":"2026-12-03T19:00:00Z"}
+    def fixture(home,away,league="Premier League",country="England",date="2026-12-03T19:00:00Z"):
+        return {"fixture":{"date":date},"league":{"name":league,"country":country},"teams":{"home":{"name":home},"away":{"name":away}}}
+    good=fixture("Manchester United","Arsenal")
+    assert match_fixture(m,[good])==good
+    assert match_fixture(m,[good,good]) is None
+    assert match_fixture(m,[fixture("Manchester United","Arsenal",country="Spain")]) is None
+    assert match_fixture(m,[fixture("Manchester United","Arsenal",league="U20 League")]) is None
+    assert match_fixture(m,[fixture("Manchester United","Arsenal",date="2026-12-03T23:00:00Z")]) is None
+    assert similarity("Villarreal B","Villarreal")==0.0
+    assert similarity("Yeni Zelanda (K)","New Zealand W")==1.0
+    print("API-Football matching tests passed")
