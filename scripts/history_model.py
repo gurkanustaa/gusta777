@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 
 import requests
-from api_football import ApiFootball
+from api_football import ApiFootball, selftest_matching
 
 UTC = timezone.utc
 WEIGHTS = (20,16,14,12,10,8,7,5,4,4)
@@ -287,7 +287,7 @@ class History:
                 if partial is None:partial=result
         af=self.af.forecast(m,min(kickoff,self.now))
         if af and af["model_status"]=="ready":return af
-        return partial or af or unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
+        return af or partial or unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
 
 def unavailable(reason,home=None,away=None):
     return dict(model_status="insufficient",model_reason=reason,history_home=home,history_away=away,
@@ -388,3 +388,4 @@ def selftest():
 
 if __name__=="__main__":
     selftest()
+    selftest_matching()
