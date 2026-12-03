@@ -1,7 +1,7 @@
 {
   "mode": "live",
   "source": "iddaa.com",
-  "generated_at": "2026-12-03T08:03:04.341497+00:00",
+  "generated_at": "2026-12-03T08:07:23.887513+00:00",
   "model": "history-weighted-poisson-v1",
   "history_coverage": 0,
   "history_sources": [],
@@ -22,17 +22,17 @@
       "away_team": "Shan Utd",
       "kickoff": "2026-12-03T09:00:00Z",
       "market": {
-        "home_win": 0.10506459092414709,
-        "draw": 0.1411692613448162,
-        "away_win": 0.7537661477310368,
+        "home_win": 0.09454892741698503,
+        "draw": 0.1438069350573024,
+        "away_win": 0.7616441375257126,
         "over_2_5": null,
         "first_half_btts": null,
         "second_half_btts": null
       },
       "iddaa_odds": {
-        "1": 7.82,
-        "X": 5.82,
-        "2": 1.09,
+        "1": 8.7,
+        "X": 5.72,
+        "2": 1.08,
         "over_2_5": null,
         "under_2_5": null
       },
@@ -2068,6 +2068,42 @@
       "model_label": "Yetersiz geçmiş veri"
     },
     {
+      "match_id": "3348518",
+      "league": "Mısır 2. LİG",
+      "home_team": "Maleyat Kafr El Zayat",
+      "away_team": "Telecom Egypt",
+      "kickoff": "2026-12-04T12:30:00Z",
+      "market": {
+        "home_win": 0.33408648099939414,
+        "draw": 0.3557804083370172,
+        "away_win": 0.31013311066358856,
+        "over_2_5": null,
+        "first_half_btts": null,
+        "second_half_btts": null
+      },
+      "iddaa_odds": {
+        "1": 2.46,
+        "X": 2.31,
+        "2": 2.65,
+        "over_2_5": null,
+        "under_2_5": null
+      },
+      "mbs": null,
+      "model_status": "insufficient",
+      "model_reason": "Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.",
+      "history_home": null,
+      "history_away": null,
+      "home_win": null,
+      "draw": null,
+      "away_win": null,
+      "over_2_5": null,
+      "first_half_btts": null,
+      "second_half_btts": null,
+      "predicted_score": null,
+      "confidence": null,
+      "model_label": "Yetersiz geçmiş veri"
+    },
+    {
       "match_id": "3443845",
       "league": "Etiyopya Premier Lig",
       "home_team": "Ethiopia Electricity",
@@ -2123,42 +2159,6 @@
         "2": 2.5,
         "over_2_5": 2.89,
         "under_2_5": 1.15
-      },
-      "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.",
-      "history_home": null,
-      "history_away": null,
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
-      "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
-    },
-    {
-      "match_id": "3348518",
-      "league": "Mısır 2. LİG",
-      "home_team": "Maleyat Kafr El Zayat",
-      "away_team": "Telecom Egypt",
-      "kickoff": "2026-12-04T12:30:00Z",
-      "market": {
-        "home_win": 0.32384531881583467,
-        "draw": 0.35608965791871006,
-        "away_win": 0.32006502326545533,
-        "over_2_5": null,
-        "first_half_btts": null,
-        "second_half_btts": null
-      },
-      "iddaa_odds": {
-        "1": 2.54,
-        "X": 2.31,
-        "2": 2.57,
-        "over_2_5": null,
-        "under_2_5": null
       },
       "mbs": null,
       "model_status": "insufficient",
