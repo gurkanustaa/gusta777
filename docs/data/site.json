@@ -1,7 +1,7 @@
 {
   "mode": "live",
   "source": "iddaa.com",
-  "generated_at": "2026-12-03T07:36:03.449576+00:00",
+  "generated_at": "2026-12-03T07:37:11.474481+00:00",
   "model": "history-weighted-poisson-v1",
   "history_coverage": 0,
   "history_sources": [],
@@ -1678,17 +1678,17 @@
       "away_team": "Concordia",
       "kickoff": "2026-12-04T15:00:00Z",
       "market": {
-        "home_win": 0.33950137796741825,
-        "draw": 0.27295459623958546,
-        "away_win": 0.38754402579299624,
+        "home_win": 0.3511139970832757,
+        "draw": 0.2702653793338372,
+        "away_win": 0.3786206235828871,
         "over_2_5": 0.5828402366863906,
-        "first_half_btts": 0.26540284360189575,
+        "first_half_btts": 0.264775413711584,
         "second_half_btts": null
       },
       "iddaa_odds": {
-        "1": 2.42,
-        "X": 3.01,
-        "2": 2.12,
+        "1": 2.34,
+        "X": 3.04,
+        "2": 2.17,
         "over_2_5": 1.41,
         "under_2_5": 1.97
       },
