@@ -28,8 +28,11 @@ def score(v):
     return isinstance(v,list) and len(v)==2 and all(type(x) is int and x>=0 for x in v)
 def parse(payload,season,code,today):
     rows=[]
+    if not isinstance(payload,dict):return rows
     for m in payload.get("matches",[]):
+        if not isinstance(m,dict):continue
         date=m.get("date",""); h=m.get("team1");a=m.get("team2");s=m.get("score") or {}
+        if not isinstance(s,dict):continue
         ft=s.get("ft");ht=s.get("ht")
         if not (isinstance(h,str) and isinstance(a,str) and h and a and score(ft)):continue
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(date)) or date>=today:continue
