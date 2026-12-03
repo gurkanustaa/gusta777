@@ -1,3 +1,4 @@
+# Data source: iddaa.com public pre-match football bulletin
 from __future__ import annotations
 
 import json
