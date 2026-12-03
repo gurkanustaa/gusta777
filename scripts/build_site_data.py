@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from history_model import History, unavailable, KEYS
 
 SB = "https://sportsbookv2.iddaa.com/sportsbook"
 UA = {
@@ -53,7 +54,7 @@ def as_odd(value):
 
 def normalize_market(odds):
     valid = {k: v for k, v in odds.items() if v and v > 0}
-    if not valid:
+    if not valid or len(valid) != len(odds):
         return {}
     inv = {k: 1.0 / v for k, v in valid.items()}
     total = sum(inv.values())
@@ -159,10 +160,10 @@ def analyze_event(event, league_name):
     markets = ((detail or {}).get("data") or {}).get("m") if detail and detail.get("isSuccess") else event.get("m")
     parsed = parse_markets(markets or [])
 
-    ms = normalize_market(parsed["ms"])
+    ms = normalize_market(parsed["ms"]) if set(parsed["ms"]) == {"1","X","2"} else {}
     home_p, draw_p, away_p = ms.get("1"), ms.get("X"), ms.get("2")
 
-    o25_probs = normalize_market(parsed["o25"])
+    o25_probs = normalize_market(parsed["o25"]) if set(parsed["o25"]) == {"over","under"} else {}
     over25 = o25_probs.get("over")
 
     joint = normalize_market(parsed["joint_half_btts"])
@@ -174,30 +175,6 @@ def analyze_event(event, league_name):
         fh_btts = probability_two_way(parsed["fh_btts"], "yes", "no")
         sh_btts = probability_two_way(parsed["sh_btts"], "yes", "no")
         half_source = "İddaa marketi"
-
-    hp = home_p if home_p is not None else 0.34
-    ap = away_p if away_p is not None else 0.33
-    total_lambda = poisson_lambda_from_over25(over25)
-
-    if fh_btts is None:
-        fh_btts = model_half_btts(total_lambda, hp, ap, 0.45)
-        half_source = "Poisson tahmini"
-    if sh_btts is None:
-        sh_btts = model_half_btts(total_lambda, hp, ap, 0.55)
-        half_source = "İddaa + Poisson" if half_source != "Poisson tahmini" else "Poisson tahmini"
-
-    edge = max(-0.6, min(0.6, hp - ap))
-    home_share = max(0.30, min(0.70, 0.5 + 0.22 * edge))
-    exp_home = total_lambda * home_share
-    exp_away = total_lambda * (1 - home_share)
-
-    available = sum([
-        home_p is not None and draw_p is not None and away_p is not None,
-        over25 is not None,
-        bool(parsed["joint_half_btts"]) or bool(parsed["fh_btts"]),
-        bool(parsed["joint_half_btts"]) or bool(parsed["sh_btts"]),
-    ])
-    confidence = min(0.88, 0.54 + available * 0.075)
 
     kickoff = datetime.fromtimestamp(float(event["d"]), tz=timezone.utc).isoformat().replace("+00:00", "Z")
     raw_odds = {
@@ -214,16 +191,10 @@ def analyze_event(event, league_name):
         "home_team": event.get("hn") or "",
         "away_team": event.get("an") or "",
         "kickoff": kickoff,
-        "home_win": home_p,
-        "draw": draw_p,
-        "away_win": away_p,
-        "over_2_5": over25,
-        "first_half_btts": fh_btts,
-        "second_half_btts": sh_btts,
-        "predicted_score": f"{max(0, round(exp_home))}-{max(0, round(exp_away))}",
-        "confidence": confidence,
-        "model_label": "İddaa + Poisson",
-        "half_btts_source": half_source,
+        "market": {
+            "home_win": home_p, "draw": draw_p, "away_win": away_p,
+            "over_2_5": over25, "first_half_btts": fh_btts, "second_half_btts": sh_btts,
+        },
         "iddaa_odds": raw_odds,
         "mbs": event.get("mbs") or event.get("mb"),
     }
@@ -270,13 +241,26 @@ def main():
     if not matches:
         raise SystemExit("iddaa bülteninden analiz edilebilir maç bulunamadı; mevcut veri korunuyor.")
 
+    history = History()
+    for m in matches:
+        try:
+            m.update(history.match(m))
+        except Exception as exc:
+            # No credentials or API response details in logs.
+            print("History error:", type(exc).__name__)
+            m.update(unavailable("Geçmiş veri işlenemedi."))
+    covered = sum(m["model_status"] == "ready" for m in matches)
+    print(f"History model: {covered}/{len(matches)} matches, Sportmonks configured: {bool(history.token)}")
+    print("History source errors:", ", ".join(sorted(history.errors)) or "none")
     leagues = sorted({m["league"] for m in matches})
     payload = {
         "mode": "live",
         "source": "iddaa.com",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "iddaa-implied-poisson-v1",
-        "source_note": "Maç listesi ve maç önü oranları iddaa.com bülteninden; yüzdeler oran marjı normalize edilerek ve eksik yarı marketlerinde Poisson modeliyle hesaplanır.",
+        "model": "history-weighted-poisson-v1",
+        "history_coverage": covered,
+        "history_sources": sorted({m["history_source"] for m in matches if m.get("history_source")}),
+        "source_note": "İddaa fikstürü ve piyasa olasılıkları; bağımsız model doğrulanmış son 10 maç ve saha performansından hesaplanır.",
         "bulletin": {
             "matches": len(matches),
             "leagues": len(leagues),
