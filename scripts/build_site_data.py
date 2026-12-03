@@ -274,10 +274,10 @@ def main():
         "mode": "live",
         "source": "iddaa.com",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "history-weighted-poisson-v1",
+        "model": "history-venue-season-poisson-v2",
         "history_coverage": covered,
         "history_sources": sorted({m["history_source"] for m in matches if m.get("history_source")}),
-        "source_note": "İddaa fikstürü ve piyasa olasılıkları; bağımsız model doğrulanmış son 10 maç ve saha performansından hesaplanır.",
+        "source_note": "İddaa fikstürü ve piyasa olasılıkları; bağımsız model aynı sezon ve organizasyondaki son 10 iç/dış saha maçından hesaplanır.",
         "bulletin": {
             "matches": len(matches),
             "leagues": len(leagues),

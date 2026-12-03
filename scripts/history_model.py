@@ -333,13 +333,7 @@ def summary(rows,name):
                 recent=r)
 
 def goal_rate(rows,venue,k):
-    allrate=weighted(rows,k)
-    v=[r for r in rows[:10] if r["venue"]==venue]
-    valid=sum(r[k] is not None for r in v)
-    local=weighted(v,k)
-    if allrate is None:return None
-    alpha=0.35*min(valid/5,1)
-    return (1-alpha)*allrate+alpha*local if local is not None else allrate
+    return weighted([r for r in rows if r["venue"]==venue],k)
 
 def prob(lh,la):
     # Independent Poisson scores, normalized after negligible tail truncation.
@@ -354,11 +348,11 @@ def prob(lh,la):
 
 def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
     valid=sorted((r for r in records if r["date"]<cutoff and (not strict_date or r["date"].date()<cutoff.date())),key=lambda x:x["date"],reverse=True)
-    hr=[perspective(r,h) for r in valid if h in (r["home"],r["away"])]
-    ar=[perspective(r,a) for r in valid if a in (r["home"],r["away"])]
+    hr=[perspective(r,h) for r in valid if r["home"]==h][:10]
+    ar=[perspective(r,a) for r in valid if r["away"]==a][:10]
     hs,as_=summary(hr,(names or (h,a))[0]),summary(ar,(names or (h,a))[1])
-    if min(len(hr),len(ar))<MIN_MATCHES:return unavailable("Her takım için aynı sezon ve organizasyonda en az 1 doğrulanmış maç gerekli.",hs,as_)
-    # Explicitly use the last 10 overall and last 10 venue-specific matches.
+    if min(len(hr),len(ar))<MIN_MATCHES:return unavailable("Aynı sezon ve organizasyonda ev sahibinin en az 1 iç saha, rakibinin en az 1 deplasman maçı gerekli.",hs,as_)
+    # Use only the matching venue, up to ten prior fixtures per team.
     def expected(kf,ka):
         return ((goal_rate(hr,"Ev",kf)+goal_rate(ar,"Dep",ka))/2,
                 (goal_rate(ar,"Dep",kf)+goal_rate(hr,"Ev",ka))/2)
@@ -373,7 +367,7 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
         fh=(1-math.exp(-h1))*(1-math.exp(-a1))
         sh=(1-math.exp(-h2))*(1-math.exp(-a2))
     h2h=[r for r in valid if {r["home"],r["away"]}=={h,a}][:5]
-    return dict(model_status="ready",model_label="Aynı sezon · Son 10 maç · Poisson",history_source=source,
+    return dict(model_status="ready",model_label="Aynı sezon/organizasyon · İç/dış saha · Poisson",history_source=source,
                 history_home=hs,history_away=as_,home_win=probs[0],draw=probs[1],away_win=probs[2],
                 over_2_5=over,first_half_btts=fh,second_half_btts=sh,
                 predicted_score=f"{score[0]}-{score[1]}",confidence=None,
@@ -386,7 +380,7 @@ def selftest():
     assert target_season("E0",now)=="2026-27"
     assert target_season("BR1",now)=="2026"
     assert target_season("E0",datetime(2027,2,1,tzinfo=UTC))=="2026-27"
-    rows=[record(t,"other"+str(i),2,1,1,0,now-timedelta(days=i+1),"test","test") for t in ("a","b") for i in range(12)]
+    rows=[record("a","other"+str(i),2,1,1,0,now-timedelta(days=i+1),"test","test") for i in range(12)]+[record("other"+str(i),"b",1,2,0,1,now-timedelta(days=i+1),"test","test") for i in range(12)]
     result=forecast(rows,"a","b",now,"test")
     assert result["model_status"]=="ready" and result["history_home"]["matches"]==10
     assert abs(sum(result[k] for k in KEYS[:3])-1)<1e-9
@@ -401,9 +395,14 @@ def selftest():
     stale=[{**r,"date":r["date"]-timedelta(days=150)} for r in rows]
     assert forecast(stale,"a","b",now,"test")["model_status"]=="ready"
     for n in (1,2,3):
-        small=[record(t,"other"+str(i),2,1,1,0,now-timedelta(days=i+1),"test","cup") for t in ("a","b") for i in range(n)]
+        small=[record("a","other"+str(i),2,1,1,0,now-timedelta(days=i+1),"test","cup") for i in range(n)]+[record("other"+str(i),"b",1,2,0,1,now-timedelta(days=i+1),"test","cup") for i in range(n)]
         res=forecast(small,"a","b",now,"test")
         assert res["model_status"]=="ready" and res["history_home"]["matches"]==n and res["first_half_btts"] is not None
+    wrong_venue=[record("other","a",8,9,3,4,now-timedelta(hours=1),"test","test"),record("b","other",9,8,4,3,now-timedelta(hours=1),"test","test")]
+    assert forecast(rows+wrong_venue,"a","b",now,"test")==result
+    assert forecast(wrong_venue,"a","b",now,"test")["model_status"]=="insufficient"
+    assert all(r["venue"]=="Ev" for r in result["history_home"]["recent"])
+    assert all(r["venue"]=="Dep" for r in result["history_away"]["recent"])
     print("History model unit checks passed")
 
 if __name__=="__main__":

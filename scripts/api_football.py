@@ -224,11 +224,10 @@ class ApiFootball:
                 except (KeyError,ValueError,TypeError):continue
         rows=self.league_history(league,season)
         ingest(rows)
-        def count(team,half=False):
-            return sum(team in (r["home"],r["away"]) and (not half or r["hh"] is not None) for r in records.values())
-        # Supplement only with fixtures in the same competition and season.
-        for team in (h,a):
-            if count(team)<10 or count(team,True)<5:
+        def count(team,side,half=False):
+            return sum(r[side]==team and (not half or r["hh"] is not None) for r in records.values())
+        for team,side in ((h,"home"),(a,"away")):
+            if count(team,side)<10 or count(team,side,True)<1:
                 ingest(self.team_history(team,league,season))
         if not records:
             self.insufficient+=1

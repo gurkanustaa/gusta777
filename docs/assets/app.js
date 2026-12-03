@@ -84,7 +84,7 @@ function renderCard(m){
    <div class="confidence"><span>Skor tahmini</span><strong>${esc(ready?m.predicted_score||'-':'-')}</strong></div>
    <div class="source-note">İddaa piyasa olasılığı: 1 ${pct(market.home_win)} · X ${pct(market.draw)} · 2 ${pct(market.away_win)} · 2,5 Üst ${pct(market.over_2_5)} · İY KG ${pct(market.first_half_btts)} · 2Y KG ${pct(market.second_half_btts)}</div>
    <p class="muted">${esc(ready?'Geçmiş veri: '+m.history_source+' · örneklem '+(m.history_home?.matches||0)+'/'+(m.history_away?.matches||0)+' maç':m.model_reason||'Yeni model verisi henüz yüklenmedi.')}</p>
-   <details class="history-details"><summary>Son 10 maç ve takım istatistikleri</summary>${renderHistory(m.history_home)}${renderHistory(m.history_away)}</details>
+   <details class="history-details"><summary>Aynı sezon/organizasyon · Son 10 iç/dış saha maçı</summary><p class="muted">${esc(m.sample_warning||"")}</p><strong>Ev sahibi · İç saha</strong>${renderHistory(m.history_home)}<strong>Deplasman · Dış saha</strong>${renderHistory(m.history_away)}</details>
   </article>`;
 }
 
