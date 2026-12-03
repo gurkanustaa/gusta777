@@ -7,9 +7,11 @@ on:
     paths:
       - "scripts/build_site_data.py"
       - "scripts/history_model.py"
+      - "scripts/refresh_history.py"
       - ".github/workflows/refresh-iddaa.yml"
   schedule:
     - cron: "23 */2 * * *"
+    - cron: "15 5 * * *" # 08:15 TSİ; after upstream JSON refresh
 
 permissions:
   contents: write
@@ -35,6 +37,23 @@ jobs:
 
       - name: Test history model
         run: python scripts/history_model.py
+
+      - name: Refresh daily OpenFootball archive
+        if: ${{ github.event_name != 'schedule' || github.event.schedule == '15 5 * * *' || hashFiles('data/history/manifest.json') == '' }}
+        run: python scripts/refresh_history.py
+
+      - name: Save history archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d data/history ]; then
+            git add data/history
+            if ! git diff --cached --quiet; then
+              git commit -m "Refresh public-domain football history archive"
+              git pull --rebase origin main
+              git push
+            fi
+          fi
 
       - name: Build current iddaa bulletin
         env:
