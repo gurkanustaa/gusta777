@@ -56,11 +56,11 @@ LEAGUES = {
 def dt(s):
     return datetime.fromisoformat(str(s).replace("Z","+00:00")).astimezone(UTC)
 
-def record(home,away,hg,ag,hh,ah,when,source,league):
+def record(home,away,hg,ag,hh,ah,when,source,league,home_name=None,away_name=None):
     if min(hg,ag)<0: return None
     if hh is None or ah is None or not (0<=hh<=hg and 0<=ah<=ag):
         hh=ah=None
-    return dict(home=home,away=away,hg=hg,ag=ag,hh=hh,ah=ah,date=when,source=source,league=league)
+    return dict(home=home,away=away,hg=hg,ag=ag,hh=hh,ah=ah,date=when,source=source,league=league,home_name=home_name or home,away_name=away_name or away)
 
 def pair(f):
     p={x.get("meta",{}).get("location"):x for x in f.get("participants",[])}
@@ -83,7 +83,7 @@ def sm_record(f):
     except (KeyError,ValueError,TypeError):return None
     hh,ah=(scores.get(("1ST_HALF",side)) for side in ("home","away"))
     if not isinstance(hh,int) or not isinstance(ah,int):hh=ah=None
-    return record(str(h["id"]),str(a["id"]),hg,ag,hh,ah,fixture_time(f),"Sportmonks",str(f.get("league_id")))
+    return record(str(h["id"]),str(a["id"]),hg,ag,hh,ah,fixture_time(f),"Sportmonks",str(f.get("league_id")),h.get("name"),a.get("name"))
 
 class History:
     def __init__(self):
@@ -144,7 +144,7 @@ class History:
                         hh,ah=int(row["HTHG"]),int(row["HTAG"])
                     except (KeyError,ValueError,TypeError):continue
                     if not h or not a or date.date()>=self.now.date():continue
-                    rec=record(h,a,hg,ag,hh,ah,date,"Football-Data.co.uk",code)
+                    rec=record(h,a,hg,ag,hh,ah,date,"Football-Data.co.uk",code,row["HomeTeam"],row["AwayTeam"])
                     if rec:records[(date,h,a)]=rec
             except requests.RequestException:
                 self.errors.add("Football-Data erişim hatası: "+code)
@@ -153,6 +153,7 @@ class History:
     def match(self,m):
         kickoff=dt(m["kickoff"])
         h,a=teamkey(m["home_team"]),teamkey(m["away_team"])
+        partial=None
         if self.sm_enabled:
             fixtures=self.sm("fixtures/date/"+str(kickoff.date()))
             candidates=[]
@@ -168,10 +169,11 @@ class History:
                 if hist:
                     result=forecast(list(uniq.values()),hi,ai,min(kickoff,self.now),"Sportmonks",names=(m["home_team"],m["away_team"]))
                     if result["model_status"]=="ready":return result
+                    partial=result
         code=LEAGUES.get(key(m.get("league")))
         if code:
             return forecast(self.csv_history(code),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
-        return unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
+        return partial or unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
 
 def unavailable(reason,home=None,away=None):
     return dict(model_status="insufficient",model_reason=reason,history_home=home,history_away=away,
@@ -181,7 +183,7 @@ def perspective(r,t):
     h=r["home"]==t
     gf,ga=(r["hg"],r["ag"]) if h else (r["ag"],r["hg"])
     hf,ha=(r["hh"],r["ah"]) if h else (r["ah"],r["hh"])
-    return dict(date=r["date"].date().isoformat(),opponent=r["away"] if h else r["home"],
+    return dict(date=r["date"].date().isoformat(),opponent=r["away_name"] if h else r["home_name"],
                 venue="Ev" if h else "Dep",gf=gf,ga=ga,hf=hf,ha=ha,
                 sf=None if hf is None else gf-hf,sa=None if ha is None else ga-ha,
                 outcome="G" if gf>ga else "B" if gf==ga else "M",
