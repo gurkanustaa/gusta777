@@ -1,6 +1,7 @@
 """Quota-aware API-Football provider. Raw responses stay in memory."""
 import os
 import time
+import re
 from collections import defaultdict
 from functools import lru_cache
 from datetime import datetime, timezone, timedelta
@@ -19,6 +20,9 @@ class ApiFootball:
         self.last=0.0
         self.index=defaultdict(list)
         self.checked=False
+        self.allowed_seasons=None
+        self.plan_blocked=False
+        self.plan_name=None
 
     def request(self,path,params=None):
         if not self.enabled or self.calls>=self.limit:return []
@@ -40,13 +44,27 @@ class ApiFootball:
             errors=j.get("errors")
             if errors:
                 keys=set(errors) if isinstance(errors,dict) else set()
-                self.errors.add("API-Football "+("season/plan restriction" if "plan" in keys else "request rejected"))
+                if "plan" in keys:
+                    message=str(errors.get("plan",""))
+                    # Log only season bounds, never arbitrary provider messages or credentials.
+                    years=[int(y) for y in re.findall(r"\b20\d{2}\b",message)]
+                    if len(years)>=2 and min(years)<=max(years) and max(years)-min(years)<=20:
+                        self.allowed_seasons=(min(years),max(years))
+                        print("API-Football reported season years:",self.allowed_seasons)
+                    else:
+                        self.plan_blocked=True
+                    self.errors.add("API-Football season/plan restriction")
+                else:
+                    self.errors.add("API-Football request rejected")
                 if keys & {"token","requests","rateLimit"}:self.enabled=False
                 return []
             data=j.get("response",[])
             if path=="status":
                 if not isinstance(data,dict):return []
                 req=data.get("requests") or {}
+                sub=data.get("subscription") or {}
+                self.plan_name=str(sub.get("plan","")).lower()
+                print("API-Football subscription:", "Free" if self.plan_name=="free" else "other/unknown")
                 if type(req.get("limit_day")) is int and type(req.get("current")) is int:
                     self.remaining=max(0,req["limit_day"]-req["current"])
                 if self.remaining is None:
@@ -71,6 +89,7 @@ class ApiFootball:
             if self.remaining is None:self.enabled=False
         # All games for each UTC date in one request; avoid ambiguous names.
         for day in sorted({dt(m["kickoff"]).date().isoformat() for m in matches}):
+            if self.plan_blocked:break
             for f in self.request("fixtures",{"date":day,"timezone":"UTC"}):
                 try:
                     h,a=f["teams"]["home"],f["teams"]["away"]
@@ -80,6 +99,9 @@ class ApiFootball:
 
     @lru_cache(maxsize=128)
     def league_history(self,league,season):
+        if self.plan_blocked:return []
+        if self.allowed_seasons and not self.allowed_seasons[0]<=season<=self.allowed_seasons[1]:
+            return []
         return self.request("fixtures",{"league":league,"season":season,"status":"FT","timezone":"UTC"})
 
     def forecast(self,m,cutoff):
@@ -97,7 +119,16 @@ class ApiFootball:
         league=f["league"]["id"];season=f["league"]["season"]
         h,a=str(f["teams"]["home"]["id"]),str(f["teams"]["away"]["id"])
         records={}
-        for row in self.league_history(league,season):
+        rows=self.league_history(league,season)
+        # One fallback season only, if the provider allows it. Forecast's 365-day
+        # window and the 120-day freshness check below prevent stale form.
+        previous=season-1
+        if not rows and not self.plan_blocked:
+            if self.allowed_seasons and self.allowed_seasons[1]<previous:
+                previous=self.allowed_seasons[1]
+            if previous>=cutoff.year-1:
+                rows=self.league_history(league,previous)
+        for row in rows:
             try:
                 if row["fixture"]["status"]["short"]!="FT" or row["league"]["id"]!=league:continue
                 gh,ga=row["goals"]["home"],row["goals"]["away"]
@@ -110,6 +141,10 @@ class ApiFootball:
                 if r:records[row["fixture"]["id"]]=r
             except (KeyError,ValueError,TypeError):continue
         if not records:return None
+        recent=[r for r in records.values() if r["date"]<cutoff]
+        if any(not any(t in (r["home"],r["away"]) and r["date"]>=cutoff-timedelta(days=120) for r in recent) for t in (h,a)):
+            self.errors.add("API-Football historical data too old for current form")
+            return None
         result=forecast(list(records.values()),h,a,cutoff,"API-Football",names=(m["home_team"],m["away_team"]))
         # Do not publish provider raw match rows without redistribution permission.
         for k in ("history_home","history_away"):
