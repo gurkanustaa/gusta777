@@ -66,6 +66,7 @@ jobs:
         run: |
           python scripts/history_model.py
           python scripts/performance.py
+          python scripts/build_site_data.py --selftest
 
       - name: Refresh daily OpenFootball archive
         if: ${{ github.event_name != 'schedule' || github.event.schedule == '15 5 * * *' || hashFiles('data/history/manifest.json') == '' }}
@@ -77,7 +78,7 @@ jobs:
           API_FOOTBALL_TOKEN: ${{ secrets.API_FOOTBALL_TOKEN }}
           FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
           IDDAA_HORIZON_HOURS: "48"
-          IDDAA_MAX_EVENTS: "120"
+          IDDAA_MAX_EVENTS: "400"
         run: python scripts/build_site_data.py
 
       - name: Publish JSON into repository

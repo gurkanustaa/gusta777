@@ -54,7 +54,7 @@ function renderMeta(d){
  if(u)u.textContent=d.generated_at?`Son güncelleme: ${turkeyDate(d.generated_at)}`:'Güncelleme zamanı bilinmiyor';
  const n=q('#mode-note');
  if(n){
-  const source=d.source==='iddaa.com'?'iddaa.com maç önü bülteni':'veri kaynağı';
+  const source=d.source||'veri kaynağı';
   n.innerHTML=`<div class="source-note">Kaynak: <strong>${esc(source)}</strong>. Ana yüzdeler gerçek geçmiş maçlara dayalı modeldir. İddaa piyasa olasılıkları ayrı gösterilir. Geçmiş veri bulunmazsa model tahmini boş kalır. <br>Football data provided by the <a href="https://www.football-data.org/" rel="noopener noreferrer" target="_blank" style="color:var(--blue)">Football-Data.org API</a>.</div>`;
  }
 }
@@ -68,7 +68,7 @@ function renderHistory(h){if(!h||!h.matches)return '<p class="muted">Doğrulanm�
 function renderCard(m){
   const odds=m.iddaa_odds||{};const market=m.market||{};const ready=m.model_status==='ready';
   return `<article class="card">
-   <div class="match-top"><div><div class="league-tag">${esc(m.league||'Futbol')}</div><div class="date">${esc(turkeyDate(m.kickoff,m.kickoff_label))}</div></div><div class="badge">${esc(ready?m.model_label:'Yetersiz geçmiş veri')}</div></div>
+   <div class="match-top"><div><div class="league-tag">${esc(m.league||'Futbol')}</div><div class="muted">${esc(m.fixture_source||"iddaa.com")}</div><div class="date">${esc(turkeyDate(m.kickoff,m.kickoff_label))}</div></div><div class="badge">${esc(ready?m.model_label:'Yetersiz geçmiş veri')}</div></div>
    ${document.body.dataset.page==='archive'?'<div class="source-note">Başlama saati geçti · Maç önü tahmini</div>':''}
    <div class="teams"><div class="team">${esc(m.home_team)}</div><div class="vs">VS</div><div class="team">${esc(m.away_team)}</div></div>
    <div class="prob-row">

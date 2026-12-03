@@ -62,6 +62,12 @@ def similarity(a,b):
 
 def match_fixture(m,fixtures):
     from history_model import dt
+    # An ID previously verified during fixture discovery is authoritative.
+    fid=m.get("api_fixture_id")
+    if fid is not None:
+        matches=[f for f in fixtures if str(f.get("fixture",{}).get("id"))==str(fid)]
+        if len(matches)==1:return matches[0]
+        return None
     scored=[]
     for f in fixtures:
         try:
@@ -92,6 +98,7 @@ class ApiFootball:
         self.last=0.0
         self.index=defaultdict(list)
         self.by_day=defaultdict(list)
+        self.loaded_days=set()
         self.unmatched=0
         self.insufficient=0
         self.checked=False
@@ -100,7 +107,10 @@ class ApiFootball:
         self.plan_name=None
 
     def request(self,path,params=None):
-        if not self.enabled or self.calls>=self.limit:return []
+        if not self.enabled:return []
+        if self.calls>=self.limit:
+            self.errors.add("API-Football run budget exhausted")
+            return []
         if self.remaining is not None and self.remaining<=0:return []
         time.sleep(max(0,self.interval-(time.monotonic()-self.last)))
         self.last=time.monotonic()
@@ -148,9 +158,9 @@ class ApiFootball:
                 if type(req.get("limit_day")) is int and type(req.get("current")) is int:
                     self.daily_limit=req["limit_day"]
                     self.remaining=max(0,self.daily_limit-req["current"])
-                    # Paid plans: budget up to 120 requests per refresh; reserve daily headroom.
+                    # Paid plans: budget up to 300 requests per refresh; reserve daily headroom.
                     if self.daily_limit>100 and self.plan_name!="free":
-                        self.limit=min(120,max(7,self.daily_limit//16))
+                        self.limit=min(300,max(7,self.daily_limit//16))
                     print("API-Football daily limit:",self.daily_limit,"| run budget:",self.limit)
                 if self.remaining is None:
                     self.enabled=False
@@ -175,6 +185,8 @@ class ApiFootball:
         # All games for each UTC date in one request; avoid ambiguous names.
         for day in sorted({dt(m["kickoff"]).date().isoformat() for m in matches}):
             if self.plan_blocked:break
+            if day in self.loaded_days:continue
+            self.loaded_days.add(day)
             for f in self.request("fixtures",{"date":day,"timezone":"UTC"}):
                 try:
                     h,a=f["teams"]["home"],f["teams"]["away"]
