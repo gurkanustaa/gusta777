@@ -58,6 +58,7 @@ jobs:
       - name: Build current iddaa bulletin
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
           IDDAA_HORIZON_HOURS: "48"
           IDDAA_MAX_EVENTS: "120"
         run: python scripts/build_site_data.py
