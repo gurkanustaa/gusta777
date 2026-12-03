@@ -1,6 +1,8 @@
 """Independent, pre-match form model; no bookmaker inputs."""
 import csv
 import io
+import json
+from pathlib import Path
 import math
 import os
 import re
@@ -51,6 +53,14 @@ LEAGUES = {
     "portekiz premier lig":"P1","portekiz primeira liga":"P1","portekiz super lig":"P1",
     "belcika pro lig":"B1","belcika 1 lig":"B1","yunanistan super lig":"G1",
     "iskocya premier lig":"SC0","iskocya premiership":"SC0",
+    "brezilya serie a":"BR1","brezilya serie b":"BR2","arjantin primera division":"AR1",
+    "japonya j1 lig":"JP1","japonya j1 ligi":"JP1","japonya j league":"JP1",
+    "abd mls":"MLS","cin super lig":"CN1","kolombiya primera a":"CO1",
+    "avusturya bundesliga":"AT1","avusturya 2 lig":"AT2","avustralya a ligi":"AU1",
+    "misir premier lig":"EG1","misir premier ligi":"EG1","fas botola pro":"MA1",
+    "cezayir lig 1":"DZ1","meksika liga mx":"MX1","uefa sampiyonlar ligi":"CL",
+    "ingiltere league one":"E2","ingiltere league two":"E3","ispanya segunda division":"SP2",
+    "almanya bundesliga 1":"D1","almanya 3 lig":"D3","italya seri a":"I1","italya seri b":"I2",
 }
 
 def dt(s):
@@ -123,6 +133,25 @@ class History:
         end=self.now.date()
         return [r for f in self.sm(f"fixtures/between/{start}/{end}/{team}") if (r:=sm_record(f)) is not None]
 
+    @lru_cache(maxsize=64)
+    def open_history(self,code):
+        records={}
+        for path in Path("data/history").glob(code+"_*.json"):
+            try:
+                rows=json.loads(path.read_text(encoding="utf-8"))
+                for row in rows:
+                    if row.get("league")!=code:continue
+                    h,a=teamkey(row["home"]),teamkey(row["away"])
+                    hg,ag=row["ft"];hh,ah=row["ht"] or (None,None)
+                    when=datetime.fromisoformat(row["date"]).replace(tzinfo=UTC)
+                    rec=record(h,a,hg,ag,hh,ah,when,"OpenFootball",code,row["home"],row["away"])
+                    if rec and h and a:
+                        k=(when,h,a)
+                        if k not in records or rec["hh"] is not None:records[k]=rec
+            except (OSError,ValueError,TypeError,KeyError):
+                self.errors.add("OpenFootball archive: "+path.name)
+        return list(records.values())
+
     @lru_cache(maxsize=32)
     def csv_history(self,code):
         year=self.now.year-(self.now.month<7)
@@ -172,7 +201,16 @@ class History:
                     partial=result
         code=LEAGUES.get(key(m.get("league")))
         if code:
-            return forecast(self.csv_history(code),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
+            records=self.open_history(code)
+            if records:
+                result=forecast(records,h,a,min(kickoff,self.now),"OpenFootball",strict_date=True,names=(m["home_team"],m["away_team"]))
+                if result["model_status"]=="ready":return result
+                partial=result
+            # CSV use is deliberately opt-in only after obtaining permission.
+            if os.getenv("FOOTBALL_DATA_CSV_AUTHORIZED")=="1":
+                result=forecast(self.csv_history(code),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
+                if result["model_status"]=="ready":return result
+                if partial is None:partial=result
         return partial or unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
 
 def unavailable(reason,home=None,away=None):
