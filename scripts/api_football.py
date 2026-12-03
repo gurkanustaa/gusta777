@@ -197,7 +197,11 @@ class ApiFootball:
         # API supports team + last; use only finished, regular-time results.
         return self.request("fixtures",{"team":team,"league":league,"season":season,"status":"FT","timezone":"UTC"})
 
-    def forecast(self,m,cutoff):
+    @lru_cache(maxsize=512)
+    def all_team_history(self,team,season):
+        return self.request("fixtures",{"team":team,"season":season,"status":"FT","timezone":"UTC"})
+
+    def forecast(self,m,cutoff,tier=1):
         from history_model import dt,record,forecast,unavailable
         if not self.enabled:return None
         day=dt(m["kickoff"]).date().isoformat()
@@ -212,7 +216,8 @@ class ApiFootball:
         def ingest(rows):
             for row in rows:
                 try:
-                    if row["fixture"]["status"]["short"]!="FT" or row["league"]["season"]!=season or row["league"]["id"]!=league:continue
+                    if row["fixture"]["status"]["short"]!="FT" or row["league"]["season"]!=season:continue
+                    if tier<3 and row["league"]["id"]!=league:continue
                     gh,ga=row["goals"]["home"],row["goals"]["away"]
                     if type(gh) is not int or type(ga) is not int:continue
                     ht=row["score"].get("halftime") or {}
@@ -222,17 +227,20 @@ class ApiFootball:
                     r=record(str(ph["id"]),str(pa["id"]),gh,ga,hh,ah,dt(row["fixture"]["date"]),"API-Football",str(row["league"]["id"]),ph["name"],pa["name"])
                     if r and r["date"]<cutoff:records[row["fixture"]["id"]]=r
                 except (KeyError,ValueError,TypeError):continue
-        rows=self.league_history(league,season)
-        ingest(rows)
+        if tier<3:
+            ingest(self.league_history(league,season))
+        else:
+            for team in (h,a):ingest(self.all_team_history(team,season))
         def count(team,side,half=False):
             return sum(r[side]==team and (not half or r["hh"] is not None) for r in records.values())
-        for team,side in ((h,"home"),(a,"away")):
-            if count(team,side)<10 or count(team,side,True)<1:
-                ingest(self.team_history(team,league,season))
+        if tier<3:
+            for team,side in ((h,"home"),(a,"away")):
+                if not records or count(team,side)<1:
+                    ingest(self.team_history(team,league,season))
         if not records:
             self.insufficient+=1
             return unavailable("API-Football fikstürü eşleşti, geçmiş maç bulunamadı.")
-        result=forecast(list(records.values()),h,a,cutoff,"API-Football",names=(m["home_team"],m["away_team"]))
+        result=forecast(list(records.values()),h,a,cutoff,"API-Football",names=(m["home_team"],m["away_team"]),tier=tier)
         if result["model_status"]!="ready":self.insufficient+=1
         for k in ("history_home","history_away"):
             if result.get(k):result[k]["recent"]=[]

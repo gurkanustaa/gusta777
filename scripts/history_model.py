@@ -235,7 +235,7 @@ class History:
             self.errors.add("Football-Data.org erişim hatası: "+api_code)
             return []
 
-    def fd_forecast(self,m,code,kickoff):
+    def fd_forecast(self,m,code,kickoff,tier=1):
         season=target_season(code,kickoff)
         if not season:return None
         matches=self.fd_matches(code,season)
@@ -258,16 +258,24 @@ class History:
                 if row:records[(row["date"],row["home"],row["away"])]=row
             except (ValueError,TypeError,KeyError):continue
         return forecast(list(records.values()),next(iter(h)),next(iter(a)),min(kickoff,self.now),
-                        "Football-Data.org",names=(m["home_team"],m["away_team"]))
+                        "Football-Data.org",names=(m["home_team"],m["away_team"]),tier=tier)
 
     def prepare(self,matches):
         self.af.prepare(matches)
 
     def match(self,m):
+        partial=None
+        for tier in (1,2,3):
+            result=self.match_tier(m,tier)
+            if result and result["model_status"]=="ready":return result
+            if result:partial=result
+        return partial or unavailable("Uygun geçmiş maç bulunamadı.")
+
+    def match_tier(self,m,tier):
         kickoff=dt(m["kickoff"])
         h,a=teamkey(m["home_team"]),teamkey(m["away_team"])
         partial=None
-        if self.sm_enabled:
+        if self.sm_enabled and tier<3:
             fixtures=self.sm("fixtures/date/"+str(kickoff.date()))
             candidates=[]
             for f in fixtures:
@@ -281,17 +289,17 @@ class History:
                 hist=[r for r in self.sm_history(hi)+self.sm_history(ai) if season_id is not None and r.get("season_id")==season_id and r["league"]==str(candidates[0].get("league_id"))]
                 uniq={(r["date"],r["home"],r["away"],r["league"]):r for r in hist}
                 if hist:
-                    result=forecast(list(uniq.values()),hi,ai,min(kickoff,self.now),"Sportmonks",names=(m["home_team"],m["away_team"]))
+                    result=forecast(list(uniq.values()),hi,ai,min(kickoff,self.now),"Sportmonks",names=(m["home_team"],m["away_team"]),tier=tier)
                     if result["model_status"]=="ready":return result
                     partial=result
         code=LEAGUES.get(key(m.get("league")))
-        if code and (season:=target_season(code,kickoff)):
-            fd=self.fd_forecast(m,code,kickoff)
+        if tier<3 and code and (season:=target_season(code,kickoff)):
+            fd=self.fd_forecast(m,code,kickoff,tier=tier)
             if fd and fd["model_status"]=="ready":return fd
             if fd and partial is None:partial=fd
             records=self.open_history(code,season)
             if records:
-                result=forecast(records,h,a,min(kickoff,self.now),"OpenFootball",strict_date=True,names=(m["home_team"],m["away_team"]))
+                result=forecast(records,h,a,min(kickoff,self.now),"OpenFootball",strict_date=True,names=(m["home_team"],m["away_team"]),tier=tier)
                 if result["model_status"]=="ready":return result
                 partial=result
             # CSV use is deliberately opt-in only after obtaining permission.
@@ -299,7 +307,7 @@ class History:
                 result=forecast(self.csv_history(code,season),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
                 if result["model_status"]=="ready":return result
                 if partial is None:partial=result
-        af=self.af.forecast(m,min(kickoff,self.now))
+        af=self.af.forecast(m,min(kickoff,self.now),tier=tier)
         if af and af["model_status"]=="ready":return af
         return af or partial or unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
 
@@ -346,16 +354,17 @@ def prob(lh,la):
     return [sum(p for i,j,p in pairs if cond(i,j))/total for cond in
             (lambda i,j:i>j,lambda i,j:i==j,lambda i,j:i<j)],max(pairs,key=lambda x:x[2])[:2]
 
-def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
+def forecast(records,h,a,cutoff,source,strict_date=False,names=None,tier=1):
     valid=sorted((r for r in records if r["date"]<cutoff and (not strict_date or r["date"].date()<cutoff.date())),key=lambda x:x["date"],reverse=True)
-    hr=[perspective(r,h) for r in valid if r["home"]==h][:10]
-    ar=[perspective(r,a) for r in valid if r["away"]==a][:10]
+    hr=[perspective(r,h) for r in valid if (r["home"]==h if tier==1 else h in (r["home"],r["away"]))][:10]
+    ar=[perspective(r,a) for r in valid if (r["away"]==a if tier==1 else a in (r["home"],r["away"]))][:10]
     hs,as_=summary(hr,(names or (h,a))[0]),summary(ar,(names or (h,a))[1])
-    if min(len(hr),len(ar))<MIN_MATCHES:return unavailable("Aynı sezon ve organizasyonda ev sahibinin en az 1 iç saha, rakibinin en az 1 deplasman maçı gerekli.",hs,as_)
+    minimum=5 if tier==3 else 1
+    if min(len(hr),len(ar))<minimum:return unavailable(f"Kademe {tier}: her takım için en az {minimum} uygun maç gerekli.",hs,as_)
     # Use only the matching venue, up to ten prior fixtures per team.
     def expected(kf,ka):
-        return ((goal_rate(hr,"Ev",kf)+goal_rate(ar,"Dep",ka))/2,
-                (goal_rate(ar,"Dep",kf)+goal_rate(hr,"Ev",ka))/2)
+        return ((weighted(hr,kf)+weighted(ar,ka))/2,
+                (weighted(ar,kf)+weighted(hr,ka))/2)
     lh,la=expected("gf","ga")
     probs,score=prob(lh,la)
     total=lh+la
@@ -367,13 +376,13 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
         fh=(1-math.exp(-h1))*(1-math.exp(-a1))
         sh=(1-math.exp(-h2))*(1-math.exp(-a2))
     h2h=[r for r in valid if {r["home"],r["away"]}=={h,a}][:5]
-    return dict(model_status="ready",model_label="Aynı sezon/organizasyon · İç/dış saha · Poisson",history_source=source,
+    return dict(model_status="ready",model_label={1:"Aynı sezon/organizasyon · İç/dış saha",2:"Aynı sezon/organizasyon · Tüm sahalar",3:"Tüm organizasyonlar · Tüm sahalar"}[tier],history_source=source,history_tier=tier,
                 history_home=hs,history_away=as_,home_win=probs[0],draw=probs[1],away_win=probs[2],
                 over_2_5=over,first_half_btts=fh,second_half_btts=sh,
                 predicted_score=f"{score[0]}-{score[1]}",confidence=None,
                 expected_goals_home=lh,expected_goals_away=la,h2h_count=len(h2h),
                 sample_coverage=min(hs["matches"],as_["matches"])/10,
-                sample_warning="Az maç verisi; tahmin belirsizliği yüksek." if min(hs["matches"],as_["matches"])<5 else None)
+                sample_warning=("Genişletilmiş örneklem; organizasyonlar farklı olabilir." if tier==3 else "Saha filtresi kaldırıldı." if tier==2 else "Az maç verisi; tahmin belirsizliği yüksek." if min(hs["matches"],as_["matches"])<5 else None))
 
 def selftest():
     now=datetime(2026,12,3,tzinfo=UTC)
@@ -403,6 +412,10 @@ def selftest():
     assert forecast(wrong_venue,"a","b",now,"test")["model_status"]=="insufficient"
     assert all(r["venue"]=="Ev" for r in result["history_home"]["recent"])
     assert all(r["venue"]=="Dep" for r in result["history_away"]["recent"])
+    assert forecast(wrong_venue,"a","b",now,"test",tier=2)["history_tier"]==2
+    assert forecast(wrong_venue,"a","b",now,"test",tier=3)["model_status"]=="insufficient"
+    assert forecast(rows,"a","b",now,"test",tier=3)["history_tier"]==3
+    assert forecast(rows[:4]+rows[12:16],"a","b",now,"test",tier=3)["model_status"]=="insufficient"
     print("History model unit checks passed")
 
 if __name__=="__main__":
