@@ -205,7 +205,22 @@ def mean(values):
     return sum(vals) / len(vals) if vals else None
 
 
+def archive_started(previous, upcoming, cutoff):
+    """Preserve previously published pre-match predictions, never recompute after kickoff."""
+    archive = {str(m["match_id"]): m for m in previous.get("archive", [])}
+    for m in previous.get("matches", []):
+        try:
+            if datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00")) <= cutoff:
+                archive.setdefault(str(m["match_id"]), m)
+        except (KeyError, ValueError, TypeError):
+            continue
+    future = [m for m in upcoming if datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00")) > cutoff and str(m["match_id"]) not in archive]
+    return sorted(archive.values(), key=lambda m: m["kickoff"], reverse=True), future
+
+
 def main():
+    previous = json.loads(OUTS[1].read_text(encoding="utf-8")) if OUTS[1].exists() else {}
+
     events_json = get_json(f"{SB}/events", {"st": 1, "type": 0, "version": 0})
     comps_json = get_json(f"{SB}/competitions")
     if not events_json or not events_json.get("isSuccess"):
@@ -238,8 +253,7 @@ def main():
     with ThreadPoolExecutor(max_workers=8) as pool:
         matches = [row for row in pool.map(work, events) if row]
 
-    if not matches:
-        raise SystemExit("iddaa bülteninden analiz edilebilir maç bulunamadı; mevcut veri korunuyor.")
+    # Empty future bulletin is valid; retain the previous archive.
 
     history = History()
     history.prepare(matches)
@@ -250,6 +264,7 @@ def main():
             # No credentials or API response details in logs.
             print("History error:", type(exc).__name__)
             m.update(unavailable("Geçmiş veri işlenemedi."))
+    archive, matches = archive_started(previous, matches, datetime.now(timezone.utc))
     covered = sum(m["model_status"] == "ready" for m in matches)
     print(f"History model: {covered}/{len(matches)} matches, Sportmonks configured: {bool(history.token)}")
     print("API-Football configured:", bool(history.af.token), "| requests:", history.af.calls)
@@ -272,6 +287,7 @@ def main():
             "horizon_hours": HORIZON_HOURS,
         },
         "matches": matches,
+        "archive": archive,
         "leagues": leagues,
     }
 
