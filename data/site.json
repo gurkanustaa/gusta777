@@ -1,9 +1,9 @@
 {
   "mode": "live",
   "source": "iddaa.com",
-  "generated_at": "2026-12-03T08:54:56.901394+00:00",
+  "generated_at": "2026-12-03T08:59:48.116614+00:00",
   "model": "history-weighted-poisson-v1",
-  "history_coverage": 68,
+  "history_coverage": 77,
   "history_sources": [
     "API-Football"
   ],
@@ -11,9 +11,9 @@
   "bulletin": {
     "matches": 117,
     "leagues": 53,
-    "over_2_5_avg": 0.4817253741206295,
-    "first_half_btts_avg": 0.18080282909088533,
-    "second_half_btts_avg": 0.2544784174398934,
+    "over_2_5_avg": 0.49777650228120895,
+    "first_half_btts_avg": 0.19233327450469623,
+    "second_half_btts_avg": 0.2527121810859676,
     "horizon_hours": 48
   },
   "matches": [
@@ -24,17 +24,17 @@
       "away_team": "Shan Utd",
       "kickoff": "2026-12-03T09:00:00Z",
       "market": {
-        "home_win": 0.09661538461538462,
-        "draw": 0.1304615384615385,
-        "away_win": 0.7729230769230769,
+        "home_win": 0.10427566997746594,
+        "draw": 0.13682917629764313,
+        "away_win": 0.758895153724891,
         "over_2_5": null,
         "first_half_btts": null,
         "second_half_btts": null
       },
       "iddaa_odds": {
-        "1": 8.48,
-        "X": 6.28,
-        "2": 1.06,
+        "1": 7.86,
+        "X": 5.99,
+        "2": 1.08,
         "over_2_5": null,
         "under_2_5": null
       },
@@ -96,16 +96,16 @@
       "away_team": "Wofoo Tai PO",
       "kickoff": "2026-12-03T10:00:00Z",
       "market": {
-        "home_win": 0.8759912265901805,
-        "draw": 0.07423654462628648,
-        "away_win": 0.04977222878353298,
+        "home_win": 0.8719093100062483,
+        "draw": 0.0785503882888512,
+        "away_win": 0.04954030170490047,
         "over_2_5": null,
         "first_half_btts": null,
         "second_half_btts": null
       },
       "iddaa_odds": {
         "1": 1.0,
-        "X": 11.8,
+        "X": 11.1,
         "2": 17.6,
         "over_2_5": null,
         "under_2_5": null
@@ -229,7 +229,8 @@
       "expected_goals_home": 1.94,
       "expected_goals_away": 1.826111111111111,
       "h2h_count": 1,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3348566",
@@ -299,7 +300,8 @@
       "expected_goals_home": 2.382222222222222,
       "expected_goals_away": 0.6672222222222222,
       "h2h_count": 1,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3356424",
@@ -358,18 +360,19 @@
         "form": "G M M G M M G M B B",
         "recent": []
       },
-      "home_win": 0.412481465576445,
-      "draw": 0.24277277509395154,
-      "away_win": 0.3447457593296035,
-      "over_2_5": 0.5741341454829774,
-      "first_half_btts": 0.2267633531118145,
-      "second_half_btts": 0.31310113354657887,
+      "home_win": 0.4120457877437621,
+      "draw": 0.23940213173107888,
+      "away_win": 0.34855208052515907,
+      "over_2_5": 0.5910859453713017,
+      "first_half_btts": 0.2249725459099673,
+      "second_half_btts": 0.3267223587968914,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.5709770114942527,
-      "expected_goals_away": 1.4171034482758622,
+      "expected_goals_home": 1.6051388888888887,
+      "expected_goals_away": 1.459277777777778,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3442412",
@@ -439,7 +442,8 @@
       "expected_goals_home": 1.1791935483870968,
       "expected_goals_away": 0.8812096774193549,
       "h2h_count": 0,
-      "sample_coverage": 0.9
+      "sample_coverage": 0.9,
+      "sample_warning": null
     },
     {
       "match_id": "3348275",
@@ -509,7 +513,8 @@
       "expected_goals_home": 0.9552777777777777,
       "expected_goals_away": 1.4436111111111112,
       "h2h_count": 1,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3348719",
@@ -554,17 +559,17 @@
       "away_team": "Gangwon FC",
       "kickoff": "2026-12-03T12:15:00Z",
       "market": {
-        "home_win": 0.19468728727350604,
-        "draw": 0.23078099783544817,
-        "away_win": 0.5745317148910458,
+        "home_win": 0.20226859468352237,
+        "draw": 0.23387306260282278,
+        "away_win": 0.5638583427136549,
         "over_2_5": 0.5870206489675516,
-        "first_half_btts": 0.23361040805959282,
-        "second_half_btts": 0.3028416268437308
+        "first_half_btts": 0.23556906225786137,
+        "second_half_btts": 0.3055131227444087
       },
       "iddaa_odds": {
-        "1": 4.22,
-        "X": 3.56,
-        "2": 1.43,
+        "1": 4.07,
+        "X": 3.52,
+        "2": 1.46,
         "over_2_5": 1.4,
         "under_2_5": 1.99
       },
@@ -615,7 +620,8 @@
       "expected_goals_home": 1.3166666666666664,
       "expected_goals_away": 1.2255555555555555,
       "h2h_count": 1,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3348198",
@@ -685,7 +691,8 @@
       "expected_goals_home": 1.4157223001402521,
       "expected_goals_away": 1.0177699859747547,
       "h2h_count": 0,
-      "sample_coverage": 0.8
+      "sample_coverage": 0.8,
+      "sample_warning": null
     },
     {
       "match_id": "3386757",
@@ -744,18 +751,19 @@
         "form": "G B B G B G B B B G",
         "recent": []
       },
-      "home_win": 0.3697597355177644,
-      "draw": 0.3380780892520366,
-      "away_win": 0.29216217523019894,
-      "over_2_5": 0.24538847539973863,
-      "first_half_btts": 0.0038925194228864733,
-      "second_half_btts": 0.23803440949732604,
+      "home_win": 0.3823075355769306,
+      "draw": 0.3319306051140205,
+      "away_win": 0.28576185930904896,
+      "over_2_5": 0.2576941111463785,
+      "first_half_btts": 0.004102803389621132,
+      "second_half_btts": 0.240018199029617,
       "predicted_score": "0-0",
       "confidence": null,
-      "expected_goals_home": 0.9245704022988506,
-      "expected_goals_away": 0.785314655172414,
+      "expected_goals_home": 0.9657222222222223,
+      "expected_goals_away": 0.7905277777777778,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3349063",
@@ -825,7 +833,8 @@
       "expected_goals_home": 1.854101449275362,
       "expected_goals_away": 1.6361478260869564,
       "h2h_count": 0,
-      "sample_coverage": 0.6
+      "sample_coverage": 0.6,
+      "sample_warning": null
     },
     {
       "match_id": "3348534",
@@ -931,7 +940,8 @@
       "expected_goals_home": 0.900282258064516,
       "expected_goals_away": 0.9098387096774193,
       "h2h_count": 1,
-      "sample_coverage": 0.9
+      "sample_coverage": 0.9,
+      "sample_warning": null
     },
     {
       "match_id": "3416072",
@@ -1001,7 +1011,8 @@
       "expected_goals_home": 0.9817612747389746,
       "expected_goals_away": 2.026273266323827,
       "h2h_count": 0,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3377873",
@@ -1096,18 +1107,19 @@
         "form": "G G G B G G B G G G",
         "recent": []
       },
-      "home_win": 0.16718346915513796,
-      "draw": 0.1890585742824002,
-      "away_win": 0.6437579565624618,
-      "over_2_5": 0.6564348963137849,
-      "first_half_btts": 0.3005820605065924,
-      "second_half_btts": 0.2678971133655744,
+      "home_win": 0.181951550998084,
+      "draw": 0.18967347480678864,
+      "away_win": 0.6283749741951273,
+      "over_2_5": 0.6811956190443613,
+      "first_half_btts": 0.32396228632145574,
+      "second_half_btts": 0.28700169371596995,
       "predicted_score": "1-2",
       "confidence": null,
-      "expected_goals_home": 1.088,
-      "expected_goals_away": 2.29225,
+      "expected_goals_home": 1.185367741935484,
+      "expected_goals_away": 2.3257032258064516,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3416071",
@@ -1177,7 +1189,8 @@
       "expected_goals_home": 0.9286713632431096,
       "expected_goals_away": 1.1206181312569523,
       "h2h_count": 0,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3349230",
@@ -1283,7 +1296,8 @@
       "expected_goals_home": 1.7602195652173913,
       "expected_goals_away": 0.9458673913043478,
       "h2h_count": 0,
-      "sample_coverage": 0.8
+      "sample_coverage": 0.8,
+      "sample_warning": null
     },
     {
       "match_id": "3411733",
@@ -1353,7 +1367,8 @@
       "expected_goals_home": 1.3670021739130434,
       "expected_goals_away": 1.4744260869565218,
       "h2h_count": 0,
-      "sample_coverage": 0.8
+      "sample_coverage": 0.8,
+      "sample_warning": null
     },
     {
       "match_id": "3389749",
@@ -1423,7 +1438,8 @@
       "expected_goals_home": 1.2474193548387098,
       "expected_goals_away": 1.359032258064516,
       "h2h_count": 1,
-      "sample_coverage": 0.9
+      "sample_coverage": 0.9,
+      "sample_warning": null
     },
     {
       "match_id": "3377852",
@@ -1518,18 +1534,19 @@
         "form": "G B G M B M G G B B",
         "recent": []
       },
-      "home_win": 0.39787714310145733,
-      "draw": 0.2863298803007013,
-      "away_win": 0.31579297659784145,
-      "over_2_5": 0.3900603766393722,
-      "first_half_btts": 0.23170391036641,
-      "second_half_btts": 0.12197888233473247,
+      "home_win": 0.37355434525721737,
+      "draw": 0.2907703936308935,
+      "away_win": 0.33567526111188917,
+      "over_2_5": 0.3782150428944371,
+      "first_half_btts": 0.22890644099753865,
+      "second_half_btts": 0.11962616106748519,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.2062499999999998,
-      "expected_goals_away": 1.0415,
+      "expected_goals_home": 1.139389964157706,
+      "expected_goals_away": 1.0640743727598567,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3349069",
@@ -1588,18 +1605,19 @@
         "form": "G M G G G M G G G M",
         "recent": []
       },
-      "home_win": 0.2451511057910153,
-      "draw": 0.24315689570905397,
-      "away_win": 0.5116919984999307,
-      "over_2_5": 0.5170614811777328,
-      "first_half_btts": 0.18834102145429216,
-      "second_half_btts": 0.2616867484683282,
+      "home_win": 0.2559463263977556,
+      "draw": 0.2444938763439687,
+      "away_win": 0.49955979725827565,
+      "over_2_5": 0.5205866007390629,
+      "first_half_btts": 0.19819194148352998,
+      "second_half_btts": 0.2558956337453566,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.0764999999999998,
-      "expected_goals_away": 1.667375,
+      "expected_goals_home": 1.1092231182795698,
+      "expected_goals_away": 1.649239605734767,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348175",
@@ -1694,18 +1712,19 @@
         "form": "M G G M B M M B M B",
         "recent": []
       },
-      "home_win": 0.5829212725162792,
-      "draw": 0.24805598171762547,
-      "away_win": 0.16902274576609533,
-      "over_2_5": 0.4141442485928405,
-      "first_half_btts": 0.1286041842299925,
-      "second_half_btts": 0.20878317421466366,
+      "home_win": 0.560880486885388,
+      "draw": 0.25528857938931354,
+      "away_win": 0.1838309337252985,
+      "over_2_5": 0.40829182355176985,
+      "first_half_btts": 0.1257781700412071,
+      "second_half_btts": 0.21566647914448794,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.605875,
-      "expected_goals_away": 0.7326250000000001,
+      "expected_goals_home": 1.5518451612903226,
+      "expected_goals_away": 0.7645032258064516,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3355771",
@@ -1908,18 +1927,19 @@
         "form": "G B M B G B M M M M",
         "recent": []
       },
-      "home_win": 0.4532665054000639,
-      "draw": 0.24598910768518187,
-      "away_win": 0.3007443869147542,
-      "over_2_5": 0.5433768942971295,
-      "first_half_btts": 0.2365110472947428,
-      "second_half_btts": 0.27235676780841567,
+      "home_win": 0.46771734067922627,
+      "draw": 0.24765316901991977,
+      "away_win": 0.2846294903008539,
+      "over_2_5": 0.5272024048394974,
+      "first_half_btts": 0.2378789998646539,
+      "second_half_btts": 0.24577840254152594,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.5975,
-      "expected_goals_away": 1.25675,
+      "expected_goals_home": 1.5957499999999998,
+      "expected_goals_away": 1.19025,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3438384",
@@ -1978,18 +1998,19 @@
         "form": "M M B B G G M G G B",
         "recent": []
       },
-      "home_win": 0.41927206469760914,
-      "draw": 0.24349377598510216,
-      "away_win": 0.3372341593172887,
-      "over_2_5": 0.5688810159627105,
-      "first_half_btts": 0.29941801550576314,
-      "second_half_btts": 0.24557218263647088,
+      "home_win": 0.42159870455838333,
+      "draw": 0.2462612774504248,
+      "away_win": 0.33214001799119186,
+      "over_2_5": 0.5545925311275798,
+      "first_half_btts": 0.30358996944137784,
+      "second_half_btts": 0.22569250165879884,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.575304347826087,
-      "expected_goals_away": 1.3895108695652174,
+      "expected_goals_home": 1.5515694444444446,
+      "expected_goals_away": 1.3508333333333333,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3389727",
@@ -2013,8 +2034,9 @@
         "under_2_5": null
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Yeni Zelanda (K)",
         "matches": 3,
@@ -2047,15 +2069,19 @@
         "form": "M G M G M",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.5258453299592993,
+      "draw": 0.27205213859198013,
+      "away_win": 0.20210253144872067,
+      "over_2_5": 0.3737088776808034,
+      "first_half_btts": 0.2979668143004444,
+      "second_half_btts": 0.054510504592794114,
+      "predicted_score": "1-0",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 1.4205555555555556,
+      "expected_goals_away": 0.7661111111111111,
+      "h2h_count": 1,
+      "sample_coverage": 0.3,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3430212",
@@ -2079,8 +2105,9 @@
         "under_2_5": null
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Arnavutluk (K)",
         "matches": 2,
@@ -2113,15 +2140,19 @@
         "form": "M M B G G G",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.4290139390898799,
+      "draw": 0.21095955004977057,
+      "away_win": 0.36002651086034954,
+      "over_2_5": 0.7374589236675796,
+      "first_half_btts": 0.3417596093315252,
+      "second_half_btts": 0.41659750856907685,
+      "predicted_score": "2-1",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 2.0076944444444442,
+      "expected_goals_away": 1.8320277777777778,
+      "h2h_count": 0,
+      "sample_coverage": 0.2,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3436871",
@@ -2191,7 +2222,8 @@
       "expected_goals_home": 1.7925527777777779,
       "expected_goals_away": 1.4023833333333335,
       "h2h_count": 0,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3352272",
@@ -2323,8 +2355,9 @@
         "under_2_5": 1.71
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Odisha FC",
         "matches": 4,
@@ -2357,15 +2390,19 @@
         "form": "G G B G G",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.19171766028090104,
+      "draw": 0.2412560606600841,
+      "away_win": 0.5670262790590149,
+      "over_2_5": 0.46732405190432136,
+      "first_half_btts": 0.11013489351181244,
+      "second_half_btts": 0.24443084382073083,
+      "predicted_score": "0-1",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 0.8636111111111111,
+      "expected_goals_away": 1.6800000000000002,
+      "h2h_count": 0,
+      "sample_coverage": 0.4,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3430218",
@@ -2435,7 +2472,8 @@
       "expected_goals_home": 2.1670911419290357,
       "expected_goals_away": 1.541787231384308,
       "h2h_count": 0,
-      "sample_coverage": 0.7
+      "sample_coverage": 0.7,
+      "sample_warning": null
     },
     {
       "match_id": "3348439",
@@ -2505,7 +2543,8 @@
       "expected_goals_home": 1.2817395833333332,
       "expected_goals_away": 1.6593159722222222,
       "h2h_count": 0,
-      "sample_coverage": 0.6
+      "sample_coverage": 0.6,
+      "sample_warning": null
     },
     {
       "match_id": "3351907",
@@ -2564,18 +2603,19 @@
         "form": "B M G G M M G M B M",
         "recent": []
       },
-      "home_win": 0.5203720055983373,
-      "draw": 0.2556707890922603,
-      "away_win": 0.22395720530940247,
-      "over_2_5": 0.4485331600595468,
-      "first_half_btts": 0.1475535866065133,
-      "second_half_btts": 0.22162631219457135,
+      "home_win": 0.5400702942623183,
+      "draw": 0.25891522794423993,
+      "away_win": 0.20101447779344175,
+      "over_2_5": 0.41478893763428226,
+      "first_half_btts": 0.1420790038810154,
+      "second_half_btts": 0.17430041825109407,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.5498750000000001,
-      "expected_goals_away": 0.9203749999999999,
+      "expected_goals_home": 1.524111111111111,
+      "expected_goals_away": 0.8168333333333333,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3352625",
@@ -2681,7 +2721,8 @@
       "expected_goals_home": 1.0223617816091954,
       "expected_goals_away": 1.1754793103448278,
       "h2h_count": 1,
-      "sample_coverage": 0.6
+      "sample_coverage": 0.6,
+      "sample_warning": null
     },
     {
       "match_id": "3352319",
@@ -2740,18 +2781,19 @@
         "form": "B M M G G M M G G B",
         "recent": []
       },
-      "home_win": 0.47773911500394756,
-      "draw": 0.29183060415680906,
-      "away_win": 0.23043028083924344,
-      "over_2_5": 0.3371248287892321,
-      "first_half_btts": 0.11166762305647088,
-      "second_half_btts": 0.1667746497479294,
+      "home_win": 0.49954295588414765,
+      "draw": 0.29120373065941085,
+      "away_win": 0.20925331345644152,
+      "over_2_5": 0.32494842696719284,
+      "first_half_btts": 0.1071629423945646,
+      "second_half_btts": 0.15321574099630697,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.26675,
-      "expected_goals_away": 0.7842499999999999,
+      "expected_goals_home": 1.2848007168458782,
+      "expected_goals_away": 0.7212023297491039,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348414",
@@ -2810,18 +2852,19 @@
         "form": "G B G M G G M G G G",
         "recent": []
       },
-      "home_win": 0.23216545773928038,
-      "draw": 0.24634753814171612,
-      "away_win": 0.5214870041190036,
-      "over_2_5": 0.49202103817139853,
-      "first_half_btts": 0.1173996135128497,
-      "second_half_btts": 0.325389939559651,
+      "home_win": 0.22506143246053759,
+      "draw": 0.23922970755337467,
+      "away_win": 0.5357088599860879,
+      "over_2_5": 0.5139213881781086,
+      "first_half_btts": 0.1195809923412011,
+      "second_half_btts": 0.3379823178396854,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.00475,
-      "expected_goals_away": 1.6370833333333334,
+      "expected_goals_home": 1.0200258064516128,
+      "expected_goals_away": 1.7109032258064514,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348919",
@@ -2927,7 +2970,8 @@
       "expected_goals_home": 1.2045555555555556,
       "expected_goals_away": 1.7193611111111111,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3347984",
@@ -2986,18 +3030,19 @@
         "form": "B G M M M B B M M B",
         "recent": []
       },
-      "home_win": 0.5534542213341357,
-      "draw": 0.21066406942631596,
-      "away_win": 0.23588170923954846,
-      "over_2_5": 0.6561822348793074,
-      "first_half_btts": 0.2676717362161869,
-      "second_half_btts": 0.3494457458909549,
+      "home_win": 0.5740031339359745,
+      "draw": 0.20497931183052323,
+      "away_win": 0.22101755423350236,
+      "over_2_5": 0.6656740804393521,
+      "first_half_btts": 0.28689492402076155,
+      "second_half_btts": 0.333913256989119,
       "predicted_score": "2-1",
       "confidence": null,
-      "expected_goals_home": 2.078788043478261,
-      "expected_goals_away": 1.300163043478261,
+      "expected_goals_home": 2.152097580645161,
+      "expected_goals_away": 1.276133064516129,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3353087",
@@ -3056,18 +3101,19 @@
         "form": "B B M M M B G M G B",
         "recent": []
       },
-      "home_win": 0.4857156530800962,
-      "draw": 0.2919700114329325,
-      "away_win": 0.22231433548697135,
-      "over_2_5": 0.3316695839902627,
-      "first_half_btts": 0.10460842401136349,
-      "second_half_btts": 0.19198215303281516,
+      "home_win": 0.48484174279893455,
+      "draw": 0.2887340381533934,
+      "away_win": 0.2264242190476721,
+      "over_2_5": 0.34331633165334685,
+      "first_half_btts": 0.09877405439322105,
+      "second_half_btts": 0.21049798816799745,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.2717065217391303,
-      "expected_goals_away": 0.7591304347826088,
+      "expected_goals_home": 1.2904774193548385,
+      "expected_goals_away": 0.7834193548387096,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348857",
@@ -3173,7 +3219,8 @@
       "expected_goals_home": 1.3098325670498085,
       "expected_goals_away": 1.1183509578544062,
       "h2h_count": 0,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3348608",
@@ -3243,7 +3290,8 @@
       "expected_goals_home": 1.589134593993326,
       "expected_goals_away": 1.2349161104931405,
       "h2h_count": 0,
-      "sample_coverage": 0.6
+      "sample_coverage": 0.6,
+      "sample_warning": null
     },
     {
       "match_id": "3348121",
@@ -3374,18 +3422,19 @@
         "form": "M M M B M B G B B M",
         "recent": []
       },
-      "home_win": 0.558772731561394,
-      "draw": 0.27980454001003346,
-      "away_win": 0.1614227284285726,
-      "over_2_5": 0.313947505792881,
-      "first_half_btts": 0.06269224473335114,
-      "second_half_btts": 0.1905651091789489,
+      "home_win": 0.5378326967180621,
+      "draw": 0.2858152596887369,
+      "away_win": 0.17635204359320106,
+      "over_2_5": 0.31285897182765177,
+      "first_half_btts": 0.06885492517475589,
+      "second_half_btts": 0.19370879722509307,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.3706408045977012,
-      "expected_goals_away": 0.5947155172413793,
+      "expected_goals_home": 1.3314166666666667,
+      "expected_goals_away": 0.6299166666666667,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3347856",
@@ -3480,18 +3529,19 @@
         "form": "M G G B B M B M M G",
         "recent": []
       },
-      "home_win": 0.3835037398548044,
-      "draw": 0.276679058373836,
-      "away_win": 0.3398172017713597,
-      "over_2_5": 0.42872413177256075,
-      "first_half_btts": 0.19871280354934695,
-      "second_half_btts": 0.2046620633566984,
+      "home_win": 0.3914195121519594,
+      "draw": 0.27193210715033034,
+      "away_win": 0.3366483806977103,
+      "over_2_5": 0.44644024209253375,
+      "first_half_btts": 0.23036189228681456,
+      "second_half_btts": 0.18775664438766776,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.2419983870967743,
-      "expected_goals_away": 1.1520064516129032,
+      "expected_goals_home": 1.2881833333333335,
+      "expected_goals_away": 1.173961111111111,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348518",
@@ -3658,18 +3708,19 @@
         "form": "G B M B G B M M M B",
         "recent": []
       },
-      "home_win": 0.31914126862306913,
-      "draw": 0.3070605703438962,
-      "away_win": 0.3737981610330347,
-      "over_2_5": 0.3258366020142086,
-      "first_half_btts": 0.055457403760487745,
-      "second_half_btts": 0.26709941283690447,
+      "home_win": 0.3071268672489863,
+      "draw": 0.3033227113225056,
+      "away_win": 0.3895504214285081,
+      "over_2_5": 0.33472767076745225,
+      "first_half_btts": 0.05011380436618855,
+      "second_half_btts": 0.28253735652635087,
       "predicted_score": "0-1",
       "confidence": null,
-      "expected_goals_home": 0.95233908045977,
-      "expected_goals_away": 1.0569454022988505,
+      "expected_goals_home": 0.9416111111111111,
+      "expected_goals_away": 1.1005277777777778,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3416082",
@@ -3775,7 +3826,8 @@
       "expected_goals_home": 1.534075,
       "expected_goals_away": 2.2962,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3352592",
@@ -3978,18 +4030,19 @@
         "form": "G M B B M M B M B M",
         "recent": []
       },
-      "home_win": 0.5276311399125628,
-      "draw": 0.28075958194013495,
-      "away_win": 0.19160927814730225,
-      "over_2_5": 0.3393449244732013,
-      "first_half_btts": 0.14488188703700702,
-      "second_half_btts": 0.1456678586853909,
+      "home_win": 0.5200776253803954,
+      "draw": 0.28105207415029787,
+      "away_win": 0.19887030046930687,
+      "over_2_5": 0.34466538613819886,
+      "first_half_btts": 0.14275868435730207,
+      "second_half_btts": 0.15552023058282652,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.3612222222222221,
-      "expected_goals_away": 0.6979861111111112,
+      "expected_goals_home": 1.357110035842294,
+      "expected_goals_away": 0.7217779569892473,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348713",
@@ -4048,18 +4101,19 @@
         "form": "B G B M M M G B M G",
         "recent": []
       },
-      "home_win": 0.5631098321659715,
-      "draw": 0.2372534743825684,
-      "away_win": 0.19963669345145998,
-      "over_2_5": 0.49271127479667853,
-      "first_half_btts": 0.06183823886555078,
-      "second_half_btts": 0.3590016678158877,
+      "home_win": 0.5617082357036184,
+      "draw": 0.23766043949490118,
+      "away_win": 0.2006313248014805,
+      "over_2_5": 0.49232760535377884,
+      "first_half_btts": 0.052561419145455035,
+      "second_half_btts": 0.35731020224792076,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.7237777777777779,
-      "expected_goals_away": 0.9208333333333333,
+      "expected_goals_home": 1.7201059139784944,
+      "expected_goals_away": 0.9229609318996416,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348940",
@@ -4201,7 +4255,8 @@
       "expected_goals_home": 1.125718458781362,
       "expected_goals_away": 1.0996322580645161,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3432545",
@@ -4271,7 +4326,8 @@
       "expected_goals_home": 0.7631870967741936,
       "expected_goals_away": 0.9131483870967743,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3432546",
@@ -4341,7 +4397,8 @@
       "expected_goals_home": 1.202638888888889,
       "expected_goals_away": 1.1237777777777778,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3432541",
@@ -4411,7 +4468,8 @@
       "expected_goals_home": 1.392088888888889,
       "expected_goals_away": 0.9708797491039427,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3349127",
@@ -4481,7 +4539,8 @@
       "expected_goals_home": 0.8616793458781362,
       "expected_goals_away": 1.3988578853046594,
       "h2h_count": 0,
-      "sample_coverage": 0.9
+      "sample_coverage": 0.9,
+      "sample_warning": null
     },
     {
       "match_id": "3347864",
@@ -4540,18 +4599,19 @@
         "form": "M B G G G G M B B B",
         "recent": []
       },
-      "home_win": 0.24613786082350153,
-      "draw": 0.24740139696493987,
-      "away_win": 0.5064607422115587,
-      "over_2_5": 0.5003446826834294,
-      "first_half_btts": 0.27899330549078916,
-      "second_half_btts": 0.17508197118125207,
-      "predicted_score": "1-1",
+      "home_win": 0.20253944283385958,
+      "draw": 0.24020586334963448,
+      "away_win": 0.557254693816506,
+      "over_2_5": 0.4846110738529352,
+      "first_half_btts": 0.2695233001238934,
+      "second_half_btts": 0.15047245067879905,
+      "predicted_score": "0-1",
       "confidence": null,
-      "expected_goals_home": 1.05259375,
-      "expected_goals_away": 1.6228645833333335,
+      "expected_goals_home": 0.916941935483871,
+      "expected_goals_away": 1.6951870967741935,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3347879",
@@ -4621,7 +4681,8 @@
       "expected_goals_home": 0.7930876577840111,
       "expected_goals_away": 1.6470171809256662,
       "h2h_count": 0,
-      "sample_coverage": 0.8
+      "sample_coverage": 0.8,
+      "sample_warning": null
     },
     {
       "match_id": "3416079",
@@ -4691,7 +4752,8 @@
       "expected_goals_home": 1.040123387096774,
       "expected_goals_away": 0.7928588709677419,
       "h2h_count": 0,
-      "sample_coverage": 0.6
+      "sample_coverage": 0.6,
+      "sample_warning": null
     },
     {
       "match_id": "3307420",
@@ -4786,18 +4848,19 @@
         "form": "G G G G B G M M G M",
         "recent": []
       },
-      "home_win": 0.3731906254117279,
-      "draw": 0.20627069086236907,
-      "away_win": 0.4205386837259031,
-      "over_2_5": 0.7639442376921796,
-      "first_half_btts": 0.40309171176273684,
-      "second_half_btts": 0.39751533709358977,
+      "home_win": 0.3790818126328948,
+      "draw": 0.20654565720630924,
+      "away_win": 0.41437253016079595,
+      "over_2_5": 0.7632934812034745,
+      "first_half_btts": 0.4108936920592746,
+      "second_half_btts": 0.3868445013265416,
       "predicted_score": "1-2",
       "confidence": null,
-      "expected_goals_home": 1.945511244377811,
-      "expected_goals_away": 2.0685118690654676,
+      "expected_goals_home": 1.9589722222222223,
+      "expected_goals_away": 2.0505833333333334,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3349281",
@@ -4856,18 +4919,19 @@
         "form": "G G B M B G B G G G",
         "recent": []
       },
-      "home_win": 0.22394392621566206,
-      "draw": 0.21663763152036417,
-      "away_win": 0.5594184422639737,
-      "over_2_5": 0.6131085507414442,
-      "first_half_btts": 0.24907880437148644,
-      "second_half_btts": 0.30488177646079584,
-      "predicted_score": "1-1",
+      "home_win": 0.21053103625216857,
+      "draw": 0.20912976975952619,
+      "away_win": 0.5803391939883052,
+      "over_2_5": 0.6312287583883044,
+      "first_half_btts": 0.25695728284779473,
+      "second_half_btts": 0.31112481350405335,
+      "predicted_score": "1-2",
       "confidence": null,
-      "expected_goals_home": 1.1831120689655172,
-      "expected_goals_away": 1.9836135057471265,
+      "expected_goals_home": 1.1777471326164874,
+      "expected_goals_away": 2.0761401433691753,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3355533",
@@ -4926,18 +4990,19 @@
         "form": "B G M G M G G G B G",
         "recent": []
       },
-      "home_win": 0.407106767617738,
-      "draw": 0.28029587072823664,
-      "away_win": 0.31259736165402546,
-      "over_2_5": 0.4102501015157084,
-      "first_half_btts": 0.17287712379856635,
-      "second_half_btts": 0.21275929480961117,
+      "home_win": 0.40246450098402753,
+      "draw": 0.2861357202430754,
+      "away_win": 0.3113997787728971,
+      "over_2_5": 0.3897092748369898,
+      "first_half_btts": 0.15505610333861167,
+      "second_half_btts": 0.2107087617214897,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.2581120689655174,
-      "expected_goals_away": 1.065640804597701,
+      "expected_goals_home": 1.214608422939068,
+      "expected_goals_away": 1.0318259856630825,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348821",
@@ -5079,7 +5144,8 @@
       "expected_goals_home": 0.5663314176245211,
       "expected_goals_away": 1.9788122605363982,
       "h2h_count": 0,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3402638",
@@ -5149,7 +5215,8 @@
       "expected_goals_home": 1.098111111111111,
       "expected_goals_away": 2.7395555555555555,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348116",
@@ -5255,7 +5322,8 @@
       "expected_goals_home": 0.6936422413793103,
       "expected_goals_away": 1.5998839080459772,
       "h2h_count": 1,
-      "sample_coverage": 0.6
+      "sample_coverage": 0.6,
+      "sample_warning": null
     },
     {
       "match_id": "3359467",
@@ -5279,8 +5347,9 @@
         "under_2_5": 1.33
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Durban City FC 2024",
         "matches": 5,
@@ -5313,15 +5382,19 @@
         "form": "M G B",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.48693262834243317,
+      "draw": 0.2546221233111099,
+      "away_win": 0.258445248346457,
+      "over_2_5": 0.4809370494454295,
+      "first_half_btts": 0.21806545765387458,
+      "second_half_btts": 0.19742225601795144,
+      "predicted_score": "1-1",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 1.5449777777777778,
+      "expected_goals_away": 1.0525,
+      "h2h_count": 0,
+      "sample_coverage": 0.3,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3389748",
@@ -5391,7 +5464,8 @@
       "expected_goals_home": 0.6718951612903226,
       "expected_goals_away": 0.8331451612903226,
       "h2h_count": 1,
-      "sample_coverage": 0.9
+      "sample_coverage": 0.9,
+      "sample_warning": null
     },
     {
       "match_id": "3307470",
@@ -5461,7 +5535,8 @@
       "expected_goals_home": 1.4217777777777778,
       "expected_goals_away": 0.5246111111111111,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348786",
@@ -5520,18 +5595,19 @@
         "form": "M B M M B B M M M B",
         "recent": []
       },
-      "home_win": 0.45693868235234986,
-      "draw": 0.27444431493686644,
-      "away_win": 0.2686170027107837,
-      "over_2_5": 0.4134700115799702,
-      "first_half_btts": 0.09623331053171214,
-      "second_half_btts": 0.32241373320338906,
+      "home_win": 0.4606486651287823,
+      "draw": 0.2741351025659997,
+      "away_win": 0.265216232305218,
+      "over_2_5": 0.4127001991804172,
+      "first_half_btts": 0.09598518689201171,
+      "second_half_btts": 0.32852944120857136,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.3611388888888891,
-      "expected_goals_away": 0.9748055555555555,
+      "expected_goals_home": 1.3669722222222223,
+      "expected_goals_away": 0.9660555555555556,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3446574",
@@ -5626,18 +5702,19 @@
         "form": "M M G M M B M B B B",
         "recent": []
       },
-      "home_win": 0.4114737467555088,
-      "draw": 0.2586694455216075,
-      "away_win": 0.32985680772288367,
-      "over_2_5": 0.49903311841877196,
-      "first_half_btts": 0.19501236403820318,
-      "second_half_btts": 0.2746976870508118,
+      "home_win": 0.41646127040185543,
+      "draw": 0.2596372667916606,
+      "away_win": 0.3239014628064839,
+      "over_2_5": 0.4933355362605534,
+      "first_half_btts": 0.19108364360150312,
+      "second_half_btts": 0.2709547782378678,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.423298913043478,
-      "expected_goals_away": 1.2468423913043476,
+      "expected_goals_home": 1.4232777777777776,
+      "expected_goals_away": 1.2238472222222223,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3359471",
@@ -5707,7 +5784,8 @@
       "expected_goals_home": 1.1275,
       "expected_goals_away": 0.9730555555555553,
       "h2h_count": 0,
-      "sample_coverage": 0.5
+      "sample_coverage": 0.5,
+      "sample_warning": null
     },
     {
       "match_id": "3381636",
@@ -5731,8 +5809,9 @@
         "under_2_5": null
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Wimborne",
         "matches": 5,
@@ -5765,15 +5844,19 @@
         "form": "G",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.03130840450118741,
+      "draw": 0.07067152581609386,
+      "away_win": 0.8980200696827187,
+      "over_2_5": 0.8009969639895524,
+      "first_half_btts": 0.17074260072153177,
+      "second_half_btts": 0.2755739948247853,
+      "predicted_score": "0-3",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 0.6442666666666667,
+      "expected_goals_away": 3.642638888888889,
+      "h2h_count": 0,
+      "sample_coverage": 0.1,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3348876",
@@ -5832,18 +5915,19 @@
         "form": "B M M G M B B M G G",
         "recent": []
       },
-      "home_win": 0.44058440807668187,
-      "draw": 0.22956727490162301,
-      "away_win": 0.3298483170216952,
-      "over_2_5": 0.6337590204446988,
-      "first_half_btts": 0.26003609674349615,
-      "second_half_btts": 0.34846510385239204,
+      "home_win": 0.45249209731800144,
+      "draw": 0.2215488635333507,
+      "away_win": 0.32595903914864793,
+      "over_2_5": 0.6723082649746829,
+      "first_half_btts": 0.27841748710581016,
+      "second_half_btts": 0.37942104793225423,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.7642777777777778,
-      "expected_goals_away": 1.502013888888889,
+      "expected_goals_home": 1.88565,
+      "expected_goals_away": 1.5776333333333334,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348479",
@@ -5902,18 +5986,19 @@
         "form": "G M G M B G M M G M",
         "recent": []
       },
-      "home_win": 0.46859267878499544,
-      "draw": 0.2475097661344918,
-      "away_win": 0.2838975550805128,
-      "over_2_5": 0.5273832546248229,
-      "first_half_btts": 0.11416357887653124,
-      "second_half_btts": 0.36571310467066065,
+      "home_win": 0.47864650578791923,
+      "draw": 0.24313765117869163,
+      "away_win": 0.27821584303338925,
+      "over_2_5": 0.5428863049759372,
+      "first_half_btts": 0.10699030358052691,
+      "second_half_btts": 0.38539533714898655,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.5979568965517243,
-      "expected_goals_away": 1.1887988505747127,
+      "expected_goals_home": 1.650670071684588,
+      "expected_goals_away": 1.2014896057347668,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348572",
@@ -5972,18 +6057,19 @@
         "form": "G G M G M B G B G B",
         "recent": []
       },
-      "home_win": 0.24143881576045492,
-      "draw": 0.1916079579807247,
-      "away_win": 0.5669532262588205,
-      "over_2_5": 0.7575317324713627,
-      "first_half_btts": 0.4358936874300637,
-      "second_half_btts": 0.30184637228804784,
+      "home_win": 0.25867773782244824,
+      "draw": 0.19311292282331308,
+      "away_win": 0.5482093393542388,
+      "over_2_5": 0.7680754328642454,
+      "first_half_btts": 0.4576844173699335,
+      "second_half_btts": 0.30774867986284815,
       "predicted_score": "1-2",
       "confidence": null,
-      "expected_goals_home": 1.5546350574712644,
-      "expected_goals_away": 2.4157942278860567,
+      "expected_goals_home": 1.637066935483871,
+      "expected_goals_away": 2.405554032258064,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3348253",
@@ -6042,18 +6128,19 @@
         "form": "M M M M M B M G B M",
         "recent": []
       },
-      "home_win": 0.5768342778340703,
-      "draw": 0.2060237638995275,
-      "away_win": 0.2171419582664023,
-      "over_2_5": 0.6553747246613757,
-      "first_half_btts": 0.21588354562952966,
-      "second_half_btts": 0.36203162441666187,
+      "home_win": 0.6092690887555853,
+      "draw": 0.19902240960694106,
+      "away_win": 0.19170850163747377,
+      "over_2_5": 0.6516737367758891,
+      "first_half_btts": 0.20785599579003888,
+      "second_half_btts": 0.34138161751276525,
       "predicted_score": "2-1",
       "confidence": null,
-      "expected_goals_home": 2.130967391304348,
-      "expected_goals_away": 1.243836956521739,
+      "expected_goals_home": 2.1969782258064514,
+      "expected_goals_away": 1.1589096774193548,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3355564",
@@ -6112,18 +6199,19 @@
         "form": "B G G G B B B M G G",
         "recent": []
       },
-      "home_win": 0.4307018512536754,
-      "draw": 0.2326130685014737,
-      "away_win": 0.336685080244851,
-      "over_2_5": 0.6210798280792957,
-      "first_half_btts": 0.287244553704721,
-      "second_half_btts": 0.3170296170747286,
+      "home_win": 0.42760131466103035,
+      "draw": 0.23337344067788443,
+      "away_win": 0.33902524466108525,
+      "over_2_5": 0.618056677984921,
+      "first_half_btts": 0.28828070516040116,
+      "second_half_btts": 0.3132784332775042,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.7126580459770115,
-      "expected_goals_away": 1.492058908045977,
+      "expected_goals_home": 1.6988055555555555,
+      "expected_goals_away": 1.491439605734767,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3356915",
@@ -6193,7 +6281,8 @@
       "expected_goals_home": 1.22207688172043,
       "expected_goals_away": 1.0664163082437277,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3428345",
@@ -6217,8 +6306,9 @@
         "under_2_5": null
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "İspanya (K)",
         "matches": 3,
@@ -6251,15 +6341,19 @@
         "form": "M M M M B G",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.6947419775512065,
+      "draw": 0.17146602091156857,
+      "away_win": 0.13379200153722492,
+      "over_2_5": 0.669193405998824,
+      "first_half_btts": 0.32201884433171335,
+      "second_half_btts": 0.22986496015549074,
+      "predicted_score": "2-0",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 2.455322580645161,
+      "expected_goals_away": 0.9914387096774193,
+      "h2h_count": 0,
+      "sample_coverage": 0.3,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3441707",
@@ -6318,18 +6412,19 @@
         "form": "G G B G M B B G B B",
         "recent": []
       },
-      "home_win": 0.30008766088266065,
-      "draw": 0.2680527077210702,
-      "away_win": 0.43185963139626915,
-      "over_2_5": 0.45143264223293,
-      "first_half_btts": 0.23756439451203068,
-      "second_half_btts": 0.1648641870937148,
+      "home_win": 0.3067092667027006,
+      "draw": 0.2682212931593959,
+      "away_win": 0.4250694401379035,
+      "over_2_5": 0.45323358034789507,
+      "first_half_btts": 0.239427945283637,
+      "second_half_btts": 0.16121166150747784,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.1025,
-      "expected_goals_away": 1.379,
+      "expected_goals_home": 1.12,
+      "expected_goals_away": 1.3685,
       "h2h_count": 4,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3368275",
@@ -6353,8 +6448,9 @@
         "under_2_5": null
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Almanya (K)",
         "matches": 3,
@@ -6387,15 +6483,19 @@
         "form": "G G M G M M",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.4286052225846596,
+      "draw": 0.23842457584115867,
+      "away_win": 0.33297020157418167,
+      "over_2_5": 0.5916592128898646,
+      "first_half_btts": 0.3953924815542905,
+      "second_half_btts": 0.16877318008463582,
+      "predicted_score": "1-1",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 1.643522222222222,
+      "expected_goals_away": 1.423511111111111,
+      "h2h_count": 0,
+      "sample_coverage": 0.3,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3430219",
@@ -6419,8 +6519,9 @@
         "under_2_5": 1.78
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Arjantin (K)",
         "matches": 3,
@@ -6453,15 +6554,19 @@
         "form": "G G B G",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.10697785969271303,
+      "draw": 0.13119178213362917,
+      "away_win": 0.7618303581736577,
+      "over_2_5": 0.8060556966031024,
+      "first_half_btts": 0.37669876537332303,
+      "second_half_btts": 0.31535753421845275,
+      "predicted_score": "1-3",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 1.1762516129032259,
+      "expected_goals_away": 3.1511354838709673,
+      "h2h_count": 0,
+      "sample_coverage": 0.3,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3436870",
@@ -6485,8 +6590,9 @@
         "under_2_5": 2.12
       },
       "mbs": null,
-      "model_status": "insufficient",
-      "model_reason": "Her takım için en az 5 doğrulanmış maç gerekli.",
+      "model_status": "ready",
+      "model_label": "Aynı sezon · Son 10 maç · Poisson",
+      "history_source": "API-Football",
       "history_home": {
         "team": "Broadmeadow Magic FC",
         "matches": 6,
@@ -6519,15 +6625,19 @@
         "form": "G M G G",
         "recent": []
       },
-      "home_win": null,
-      "draw": null,
-      "away_win": null,
-      "over_2_5": null,
-      "first_half_btts": null,
-      "second_half_btts": null,
-      "predicted_score": null,
+      "home_win": 0.3848411587417436,
+      "draw": 0.2429566599062561,
+      "away_win": 0.37220218135200034,
+      "over_2_5": 0.5768904968215343,
+      "first_half_btts": 0.22420493370359537,
+      "second_half_btts": 0.31521377905332126,
+      "predicted_score": "1-1",
       "confidence": null,
-      "model_label": "Yetersiz geçmiş veri"
+      "expected_goals_home": 1.5145491935483872,
+      "expected_goals_away": 1.4858104838709678,
+      "h2h_count": 0,
+      "sample_coverage": 0.4,
+      "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek."
     },
     {
       "match_id": "3353060",
@@ -6586,18 +6696,19 @@
         "form": "G G B M M G M B M M",
         "recent": []
       },
-      "home_win": 0.3382733863940213,
-      "draw": 0.26805752407041916,
-      "away_win": 0.39366908953555957,
-      "over_2_5": 0.4620091985071676,
-      "first_half_btts": 0.16917774759716805,
-      "second_half_btts": 0.26017366190586433,
+      "home_win": 0.3151229836739069,
+      "draw": 0.2658206574689637,
+      "away_win": 0.4190563588571295,
+      "over_2_5": 0.4654363162655435,
+      "first_half_btts": 0.17476937986620927,
+      "second_half_btts": 0.25320718867995234,
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.2029999999999998,
-      "expected_goals_away": 1.31975,
+      "expected_goals_home": 1.1581548387096774,
+      "expected_goals_away": 1.3780362903225805,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3352500",
@@ -6692,18 +6803,19 @@
         "form": "B G M M M M M G M B",
         "recent": []
       },
-      "home_win": 0.6696482998195835,
-      "draw": 0.21125546894502104,
-      "away_win": 0.1190962312353955,
-      "over_2_5": 0.45900810235247613,
-      "first_half_btts": 0.18663988718269908,
-      "second_half_btts": 0.12822905166986953,
+      "home_win": 0.6959865023842471,
+      "draw": 0.20249214422048026,
+      "away_win": 0.10152135339527268,
+      "over_2_5": 0.45146482338239446,
+      "first_half_btts": 0.16882390028037403,
+      "second_half_btts": 0.12046574779943962,
       "predicted_score": "1-0",
       "confidence": null,
-      "expected_goals_home": 1.8734687500000002,
-      "expected_goals_away": 0.6375416666666667,
+      "expected_goals_home": 1.9129749999999999,
+      "expected_goals_away": 0.56865,
       "h2h_count": 1,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     },
     {
       "match_id": "3353732",
@@ -6809,7 +6921,8 @@
       "expected_goals_home": 1.3113888888888887,
       "expected_goals_away": 1.6137222222222223,
       "h2h_count": 0,
-      "sample_coverage": 1.0
+      "sample_coverage": 1.0,
+      "sample_warning": null
     }
   ],
   "leagues": [
