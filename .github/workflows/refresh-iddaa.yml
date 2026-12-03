@@ -35,6 +35,28 @@ jobs:
       - name: Install
         run: pip install requests
 
+      - name: Verify Football-Data.org connection
+        env:
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          token = os.environ.get("FOOTBALL_DATA_API_TOKEN", "").strip()
+          if not token:
+              print("Football-Data.org: secret not configured")
+          else:
+              try:
+                  r = requests.get("https://api.football-data.org/v4/competitions/PL/matches",
+                      params={"status":"FINISHED"}, headers={"X-Auth-Token":token}, timeout=20)
+                  print("Football-Data.org PL connection: HTTP", r.status_code)
+                  if r.ok:
+                      rows = r.json().get("matches", [])
+                      halves = sum(all(type((m.get("score",{}).get("halfTime") or {}).get(k)) is int for k in ("home","away")) for m in rows)
+                      print("Football-Data.org PL finished matches:", len(rows), "| halftime available:", halves)
+              except (requests.RequestException, ValueError, TypeError):
+                  print("Football-Data.org connection check unavailable")
+          PY
+
       - name: Test history model
         run: python scripts/history_model.py
 
