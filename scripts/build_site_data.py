@@ -3,174 +3,297 @@ from __future__ import annotations
 import json
 import math
 import os
-from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+import re
+import time
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
-from etl.sportmonks_api import SportmonksClient, date_chunks
+import requests
 
-OUT = Path("docs/data/site.json")
+SB = "https://sportsbookv2.iddaa.com/sportsbook"
+UA = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+    "Accept": "application/json,text/plain,*/*",
+}
+HORIZON_HOURS = int(os.getenv("IDDAA_HORIZON_HOURS", "48"))
+MAX_EVENTS = int(os.getenv("IDDAA_MAX_EVENTS", "120"))
+OUTS = [Path("data/site.json"), Path("docs/data/site.json")]
+session = requests.Session()
 
 
-def participant(f, location):
-    return next((p for p in f.get("participants", []) if p.get("meta", {}).get("location") == location), None)
-
-
-def score(f, description, location):
-    for row in f.get("scores", []):
-        s = row.get("score", {})
-        if row.get("description") == description and s.get("participant") == location:
-            return s.get("goals")
+def get_json(url: str, params=None, tries: int = 3):
+    for attempt in range(tries):
+        try:
+            response = session.get(url, headers=UA, params=params, timeout=25)
+            if response.status_code == 200:
+                return response.json()
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(1.2 * (attempt + 1))
     return None
 
 
-def kickoff_iso(value):
-    """Normalize Sportmonks kickoff time as timezone-aware ISO text."""
-    if not value:
-        return None
-    text = str(value).strip().replace("Z", "+00:00")
+def norm(value) -> str:
+    text = str(value or "").replace("İ", "I").replace("ı", "i")
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def as_odd(value):
     try:
-        dt = datetime.fromisoformat(text)
-    except ValueError:
-        try:
-            dt = datetime.strptime(text, "%Y-%m-%d %H:%M:%S")
-        except ValueError:
-            return str(value)
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        odd = float(value)
+        return odd if odd > 0 else None
+    except (TypeError, ValueError):
+        return None
 
 
-def load(client, start, end):
-    rows = []
-    for a, b in date_chunks(start, end, 100):
-        rows += client.get_fixtures(a, b)
-    return sorted({x["id"]: x for x in rows}.values(), key=lambda x: x.get("starting_at", ""))
+def normalize_market(odds):
+    valid = {k: v for k, v in odds.items() if v and v > 0}
+    if not valid:
+        return {}
+    inv = {k: 1.0 / v for k, v in valid.items()}
+    total = sum(inv.values())
+    return {k: v / total for k, v in inv.items()} if total else {}
 
 
-def snapshot(rows):
-    rows = rows[-10:]
-    n = len(rows)
-    if not n:
-        return {"n": 0, "gf": 0, "ga": 0, "ppg": 1.2, "fh": .25, "sh": .35, "full": .5, "form": "-"}
-    points = sum(3 if r["gf"] > r["ga"] else 1 if r["gf"] == r["ga"] else 0 for r in rows)
-    form = " ".join("G" if r["gf"] > r["ga"] else "B" if r["gf"] == r["ga"] else "M" for r in rows[-5:])
+def market_name(market):
+    values = [market.get(k) for k in ("n", "name", "sn", "mn", "gn", "title")]
+    return norm(" ".join(str(v) for v in values if v))
+
+
+def outcomes_map(market):
+    result = {}
+    for row in market.get("o") or []:
+        odd = as_odd(row.get("odd"))
+        if odd:
+            result[norm(row.get("n"))] = odd
+    return result
+
+
+def parse_markets(markets):
+    found = {
+        "ms": {},
+        "o25": {},
+        "full_btts": {},
+        "fh_btts": {},
+        "sh_btts": {},
+        "joint_half_btts": {},
+    }
+
+    for m in markets or []:
+        t, st = m.get("t"), m.get("st")
+        sov = str(m.get("sov") or "").replace(",", ".")
+        om = outcomes_map(m)
+        name = market_name(m)
+
+        if t == 1 and st == 1:
+            for raw, key in (("1", "1"), ("0", "X"), ("2", "2")):
+                if raw in om:
+                    found["ms"][key] = om[raw]
+
+        if t == 2 and st == 101 and sov == "2.5":
+            if "ust" in om:
+                found["o25"]["over"] = om["ust"]
+            if "alt" in om:
+                found["o25"]["under"] = om["alt"]
+
+        if t == 2 and st == 89:
+            if "var" in om:
+                found["full_btts"]["yes"] = om["var"]
+            if "yok" in om:
+                found["full_btts"]["no"] = om["yok"]
+
+        if t == 2 and st == 720:
+            if "var" in om:
+                found["fh_btts"]["yes"] = om["var"]
+            if "yok" in om:
+                found["fh_btts"]["no"] = om["yok"]
+
+        joint_keys = {"evet / evet", "evet / hayir", "hayir / evet", "hayir / hayir"}
+        if joint_keys.issubset(set(om)):
+            found["joint_half_btts"] = {k: om[k] for k in joint_keys}
+
+        if ("ikinci yari" in name or "2. yari" in name) and "karsilikli gol" in name:
+            if "var" in om:
+                found["sh_btts"]["yes"] = om["var"]
+            if "yok" in om:
+                found["sh_btts"]["no"] = om["yok"]
+
+    return found
+
+
+def probability_two_way(odds, yes_key, no_key):
+    probs = normalize_market({yes_key: odds.get(yes_key), no_key: odds.get(no_key)})
+    return probs.get(yes_key)
+
+
+def poisson_lambda_from_over25(p_over):
+    if p_over is None:
+        return 2.55
+    target = min(0.94, max(0.06, p_over))
+    lo, hi = 0.4, 6.0
+    for _ in range(36):
+        mid = (lo + hi) / 2
+        p = 1 - math.exp(-mid) * (1 + mid + mid * mid / 2)
+        if p < target:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def model_half_btts(total_lambda, home_p, away_p, half_share):
+    edge = max(-0.6, min(0.6, home_p - away_p))
+    home_share = max(0.30, min(0.70, 0.5 + 0.22 * edge))
+    lh = total_lambda * half_share * home_share
+    la = total_lambda * half_share * (1 - home_share)
+    return (1 - math.exp(-lh)) * (1 - math.exp(-la))
+
+
+def analyze_event(event, league_name):
+    detail = get_json(f"{SB}/event/{event['i']}")
+    markets = ((detail or {}).get("data") or {}).get("m") if detail and detail.get("isSuccess") else event.get("m")
+    parsed = parse_markets(markets or [])
+
+    ms = normalize_market(parsed["ms"])
+    home_p, draw_p, away_p = ms.get("1"), ms.get("X"), ms.get("2")
+
+    o25_probs = normalize_market(parsed["o25"])
+    over25 = o25_probs.get("over")
+
+    joint = normalize_market(parsed["joint_half_btts"])
+    if joint:
+        fh_btts = joint.get("evet / evet", 0) + joint.get("evet / hayir", 0)
+        sh_btts = joint.get("evet / evet", 0) + joint.get("hayir / evet", 0)
+        half_source = "İddaa yarı-KG marketi"
+    else:
+        fh_btts = probability_two_way(parsed["fh_btts"], "yes", "no")
+        sh_btts = probability_two_way(parsed["sh_btts"], "yes", "no")
+        half_source = "İddaa marketi"
+
+    hp = home_p if home_p is not None else 0.34
+    ap = away_p if away_p is not None else 0.33
+    total_lambda = poisson_lambda_from_over25(over25)
+
+    if fh_btts is None:
+        fh_btts = model_half_btts(total_lambda, hp, ap, 0.45)
+        half_source = "Poisson tahmini"
+    if sh_btts is None:
+        sh_btts = model_half_btts(total_lambda, hp, ap, 0.55)
+        half_source = "İddaa + Poisson" if half_source != "Poisson tahmini" else "Poisson tahmini"
+
+    edge = max(-0.6, min(0.6, hp - ap))
+    home_share = max(0.30, min(0.70, 0.5 + 0.22 * edge))
+    exp_home = total_lambda * home_share
+    exp_away = total_lambda * (1 - home_share)
+
+    available = sum([
+        home_p is not None and draw_p is not None and away_p is not None,
+        over25 is not None,
+        bool(parsed["joint_half_btts"]) or bool(parsed["fh_btts"]),
+        bool(parsed["joint_half_btts"]) or bool(parsed["sh_btts"]),
+    ])
+    confidence = min(0.88, 0.54 + available * 0.075)
+
+    kickoff = datetime.fromtimestamp(float(event["d"]), tz=timezone.utc).isoformat().replace("+00:00", "Z")
+    raw_odds = {
+        "1": parsed["ms"].get("1"),
+        "X": parsed["ms"].get("X"),
+        "2": parsed["ms"].get("2"),
+        "over_2_5": parsed["o25"].get("over"),
+        "under_2_5": parsed["o25"].get("under"),
+    }
+
     return {
-        "n": n,
-        "gf": sum(r["gf"] for r in rows) / n,
-        "ga": sum(r["ga"] for r in rows) / n,
-        "ppg": points / n,
-        "fh": sum(r["fh"] for r in rows) / n,
-        "sh": sum(r["sh"] for r in rows) / n,
-        "full": sum(r["full"] for r in rows) / n,
-        "form": form,
+        "match_id": str(event.get("i")),
+        "league": league_name,
+        "home_team": event.get("hn") or "",
+        "away_team": event.get("an") or "",
+        "kickoff": kickoff,
+        "home_win": home_p,
+        "draw": draw_p,
+        "away_win": away_p,
+        "over_2_5": over25,
+        "first_half_btts": fh_btts,
+        "second_half_btts": sh_btts,
+        "predicted_score": f"{max(0, round(exp_home))}-{max(0, round(exp_away))}",
+        "confidence": confidence,
+        "model_label": "İddaa + Poisson",
+        "half_btts_source": half_source,
+        "iddaa_odds": raw_odds,
+        "mbs": event.get("mbs") or event.get("mb"),
     }
 
 
-def over_25_probability(home, away):
-    """Estimate P(total goals >= 3) using a Poisson total-goals model."""
-    home_xg = max(0.2, (home["gf"] + away["ga"]) / 2)
-    away_xg = max(0.2, (away["gf"] + home["ga"]) / 2)
-    total_lambda = min(5.0, max(0.8, home_xg + away_xg))
-    under_or_equal_2 = math.exp(-total_lambda) * (
-        1 + total_lambda + (total_lambda ** 2) / 2
-    )
-    return max(0.05, min(0.95, 1 - under_or_equal_2))
-
-
-def probs(home, away, league_fh, league_sh):
-    strength = max(-2, min(2, (home["ppg"] - away["ppg"]) + .2 * ((home["gf"] - home["ga"]) - (away["gf"] - away["ga"]))))
-    raw = [max(.12, .44 + .085 * strength), max(.16, .27 - .025 * abs(strength)), max(.10, .29 - .075 * strength)]
-    total = sum(raw)
-    p = [x / total for x in raw]
-    fh = max(.05, min(.90, .45 * home["fh"] + .45 * away["fh"] + .10 * league_fh))
-    sh = max(.05, min(.92, .45 * home["sh"] + .45 * away["sh"] + .10 * league_sh))
-    over25 = over_25_probability(home, away)
-    confidence = max(.50, min(.86, .50 + .024 * min(home["n"], away["n"], 10) + .12 * max(abs(fh - .5), abs(sh - .5), abs(over25 - .5))))
-    return p, fh, sh, over25, confidence
+def mean(values):
+    vals = [v for v in values if isinstance(v, (int, float))]
+    return sum(vals) / len(vals) if vals else None
 
 
 def main():
-    if not os.getenv("SPORTMONKS_API_TOKEN"):
-        print("No API token; existing site data kept.")
-        return
+    events_json = get_json(f"{SB}/events", {"st": 1, "type": 0, "version": 0})
+    comps_json = get_json(f"{SB}/competitions")
+    if not events_json or not events_json.get("isSuccess"):
+        raise SystemExit("iddaa bülteni alınamadı; mevcut site verisi korunuyor.")
 
-    today = date.today()
-    fixtures = load(SportmonksClient(), today - timedelta(days=365), today + timedelta(days=14))
-    history, names, completed = defaultdict(list), {}, []
+    competitions = {str(c.get("i")): c.get("n") for c in (comps_json or {}).get("data") or []}
+    now = time.time()
+    horizon = now + HORIZON_HOURS * 3600
 
-    for f in fixtures:
-        h, a = participant(f, "home"), participant(f, "away")
-        if not h or not a:
+    events = []
+    for event in ((events_json.get("data") or {}).get("events") or []):
+        start = float(event.get("d") or 0)
+        if event.get("il") or not (now < start <= horizon):
             continue
-        names[h["id"]], names[a["id"]] = h.get("name"), a.get("name")
-        hf, af = score(f, "CURRENT", "home"), score(f, "CURRENT", "away")
-        hh, ah = score(f, "1ST_HALF", "home"), score(f, "1ST_HALF", "away")
-        if hf is None or af is None or hh is None or ah is None or f.get("starting_at", "")[:10] >= today.isoformat():
+        if not event.get("hn") or not event.get("an"):
             continue
-        fh = int(hh > 0 and ah > 0)
-        sh = int((hf - hh) > 0 and (af - ah) > 0)
-        full = int(hf > 0 and af > 0)
-        history[h["id"]].append({"gf": hf, "ga": af, "fh": fh, "sh": sh, "full": full})
-        history[a["id"]].append({"gf": af, "ga": hf, "fh": fh, "sh": sh, "full": full})
-        completed.append({"gf": hf, "ga": af, "fh": fh, "sh": sh})
+        events.append(event)
 
-    snaps = {k: snapshot(v) for k, v in history.items()}
-    n = len(completed)
-    lfh = sum(x["fh"] for x in completed) / n if n else .25
-    lsh = sum(x["sh"] for x in completed) / n if n else .35
+    events.sort(key=lambda e: e.get("d", 0))
+    events = events[:MAX_EVENTS]
 
-    upcoming = []
-    for f in fixtures:
-        if f.get("starting_at", "")[:10] < today.isoformat():
-            continue
-        h, a = participant(f, "home"), participant(f, "away")
-        if not h or not a:
-            continue
-        hp, ap = snaps.get(h["id"], snapshot([])), snaps.get(a["id"], snapshot([]))
-        p, fh, sh, over25, conf = probs(hp, ap, lfh, lsh)
-        upcoming.append({
-            "match_id": f.get("id"),
-            "home_team": h.get("name"),
-            "away_team": a.get("name"),
-            "kickoff": kickoff_iso(f.get("starting_at")),
-            "home_win": p[0],
-            "draw": p[1],
-            "away_win": p[2],
-            "over_2_5": over25,
-            "first_half_btts": fh,
-            "second_half_btts": sh,
-            "confidence": conf,
-            "model_label": "Trend + Poisson",
-        })
-        if len(upcoming) == 10:
-            break
+    def work(event):
+        league = competitions.get(str(event.get("ci")), str(event.get("ci") or "Diğer"))
+        try:
+            return analyze_event(event, league)
+        except Exception as exc:
+            print(f"event {event.get('i')} skipped: {exc}")
+            return None
 
-    teams = [{
-        "team": names.get(k, str(k)),
-        "matches": v["n"],
-        "goals_for_avg": v["gf"],
-        "goals_against_avg": v["ga"],
-        "first_half_btts_rate": v["fh"],
-        "second_half_btts_rate": v["sh"],
-        "full_match_btts_rate": v["full"],
-        "form": v["form"],
-    } for k, v in sorted(snaps.items(), key=lambda x: names.get(x[0], ""))]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        matches = [row for row in pool.map(work, events) if row]
 
+    if not matches:
+        raise SystemExit("iddaa bülteninden analiz edilebilir maç bulunamadı; mevcut veri korunuyor.")
+
+    leagues = sorted({m["league"] for m in matches})
     payload = {
         "mode": "live",
+        "source": "iddaa.com",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "trend-poisson-v1",
-        "league": {
-            "matches": n,
-            "goals_per_match": sum(x["gf"] + x["ga"] for x in completed) / n if n else 0,
-            "first_half_btts_rate": lfh,
-            "second_half_btts_rate": lsh,
+        "model": "iddaa-implied-poisson-v1",
+        "source_note": "Maç listesi ve maç önü oranları iddaa.com bülteninden; yüzdeler oran marjı normalize edilerek ve eksik yarı marketlerinde Poisson modeliyle hesaplanır.",
+        "bulletin": {
+            "matches": len(matches),
+            "leagues": len(leagues),
+            "over_2_5_avg": mean([m["over_2_5"] for m in matches]),
+            "first_half_btts_avg": mean([m["first_half_btts"] for m in matches]),
+            "second_half_btts_avg": mean([m["second_half_btts"] for m in matches]),
+            "horizon_hours": HORIZON_HOURS,
         },
-        "matches": upcoming,
-        "teams": teams,
+        "matches": matches,
+        "leagues": leagues,
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    text = json.dumps(payload, ensure_ascii=False, indent=2)
+    for path in OUTS:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    print(f"iddaa: {len(matches)} maç / {len(leagues)} lig yazıldı")
 
 
 if __name__ == "__main__":
