@@ -13,6 +13,7 @@ from pathlib import Path
 
 import requests
 from history_model import History, unavailable, KEYS
+from performance import update_performance
 
 SB = "https://sportsbookv2.iddaa.com/sportsbook"
 UA = {
@@ -257,6 +258,10 @@ def main():
 
     history = History()
     history.prepare(matches)
+    # Settle archived predictions before the history requests consume the run budget.
+    past, _ = archive_started(previous, [], datetime.now(timezone.utc))
+    update_performance(past, history.af, datetime.now(timezone.utc))
+    previous = {**previous, "archive": past}
     for m in matches:
         try:
             m.update(history.match(m))

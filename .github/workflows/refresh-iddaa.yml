@@ -6,6 +6,7 @@ on:
     branches: ["main"]
     paths:
       - "scripts/build_site_data.py"
+      - "scripts/performance.py"
       - "scripts/history_model.py"
       - "scripts/api_football.py"
       - "scripts/refresh_history.py"
@@ -62,7 +63,9 @@ jobs:
           PY
 
       - name: Test history model
-        run: python scripts/history_model.py
+        run: |
+          python scripts/history_model.py
+          python scripts/performance.py
 
       - name: Refresh daily OpenFootball archive
         if: ${{ github.event_name != 'schedule' || github.event.schedule == '15 5 * * *' || hashFiles('data/history/manifest.json') == '' }}
