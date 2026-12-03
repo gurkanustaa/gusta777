@@ -36,7 +36,7 @@ function renderMeta(d){
  const n=q('#mode-note');
  if(n){
   const source=d.source==='iddaa.com'?'iddaa.com maç önü bülteni':'veri kaynağı';
-  n.innerHTML=`<div class="source-note">Kaynak: <strong>${esc(source)}</strong>. Ana yüzdeler gerçek geçmiş maçlara dayalı modeldir. İddaa piyasa olasılıkları ayrı gösterilir. Geçmiş veri bulunmazsa model tahmini boş kalır.</div>`;
+  n.innerHTML=`<div class="source-note">Kaynak: <strong>${esc(source)}</strong>. Ana yüzdeler gerçek geçmiş maçlara dayalı modeldir. İddaa piyasa olasılıkları ayrı gösterilir. Geçmiş veri bulunmazsa model tahmini boş kalır. <br>Football data provided by the <a href="https://www.football-data.org/" rel="noopener noreferrer" target="_blank" style="color:var(--blue)">Football-Data.org API</a>.</div>`;
  }
 }
 
