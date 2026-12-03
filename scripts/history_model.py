@@ -1,0 +1,265 @@
+"""Independent, pre-match form model; no bookmaker inputs."""
+import csv
+import io
+import math
+import os
+import re
+import unicodedata
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+
+import requests
+
+UTC = timezone.utc
+WEIGHTS = (20,16,14,12,10,8,7,5,4,4)
+KEYS = ("home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts")
+MIN_MATCHES = 5
+
+def key(s):
+    s = unicodedata.normalize("NFKD", str(s or "").lower().replace("ı","i"))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    s = " ".join(x for x in s.split() if x not in ("fc","cf","sc","fk","afc"))
+    return s
+
+ALIASES = {"manchester united":"man united","manchester city":"man city",
+           "tottenham hotspur":"tottenham","brighton hove albion":"brighton",
+           "brighton and hove albion":"brighton","wolverhampton wanderers":"wolves",
+           "nottingham forest":"nott m forest","newcastle united":"newcastle",
+           "west ham united":"west ham","leeds united":"leeds",
+           "bayern munchen":"bayern munich","borussia monchengladbach":"m gladbach",
+           "atletico madrid":"ath madrid","athletic bilbao":"ath bilbao",
+           "internazionale":"inter","paris saint germain":"paris sg",
+           "olympique marseille":"marseille","olympique lyonnais":"lyon",
+           "sporting cp":"sporting lisbon","besiktas jk":"besiktas",
+           "fenerbahce sk":"fenerbahce","galatasaray sk":"galatasaray"}
+def teamkey(s):
+    k=key(s)
+    return ALIASES.get(k,k)
+
+# Explicit competition mapping: never fuzzy-match a team across leagues.
+LEAGUES = {
+    "ingiltere premier lig":"E0","ingiltere premier league":"E0",
+    "ingiltere championship":"E1","ingiltere 1 lig":"E2","ingiltere 2 lig":"E3",
+    "ispanya la liga":"SP1","ispanya primera division":"SP1","ispanya la liga 2":"SP2",
+    "almanya bundesliga":"D1","almanya 2 bundesliga":"D2","almanya bundesliga 2":"D2",
+    "italya serie a":"I1","italya serie b":"I2",
+    "fransa lig 1":"F1","fransa ligue 1":"F1","fransa lig 2":"F2","fransa ligue 2":"F2",
+    "turkiye super lig":"T1","turkiye super ligi":"T1",
+    "hollanda eredivisie":"N1","hollanda 1 lig":"N1",
+    "portekiz premier lig":"P1","portekiz primeira liga":"P1","portekiz super lig":"P1",
+    "belcika pro lig":"B1","belcika 1 lig":"B1","yunanistan super lig":"G1",
+    "iskocya premier lig":"SC0","iskocya premiership":"SC0",
+}
+
+def dt(s):
+    return datetime.fromisoformat(str(s).replace("Z","+00:00")).astimezone(UTC)
+
+def record(home,away,hg,ag,hh,ah,when,source,league):
+    if min(hg,ag)<0: return None
+    if hh is None or ah is None or not (0<=hh<=hg and 0<=ah<=ag):
+        hh=ah=None
+    return dict(home=home,away=away,hg=hg,ag=ag,hh=hh,ah=ah,date=when,source=source,league=league)
+
+def pair(f):
+    p={x.get("meta",{}).get("location"):x for x in f.get("participants",[])}
+    return p.get("home"),p.get("away")
+
+def fixture_time(f):
+    try:
+        return datetime.fromtimestamp(float(f["starting_at_timestamp"]),UTC)
+    except (KeyError,ValueError,TypeError):
+        return datetime.fromisoformat(f["starting_at"]).replace(tzinfo=UTC)
+
+def sm_record(f):
+    # Only regular-time finished fixtures; exclude ET, penalties, awarded games.
+    if f.get("state_id")!=5:return None
+    h,a=pair(f)
+    if not h or not a:return None
+    scores={(s.get("description"),s.get("score",{}).get("participant")):s.get("score",{}).get("goals") for s in f.get("scores",[])}
+    try:
+        hg,ag=(int(scores[("CURRENT",side)]) for side in ("home","away"))
+    except (KeyError,ValueError,TypeError):return None
+    hh,ah=(scores.get(("1ST_HALF",side)) for side in ("home","away"))
+    if not isinstance(hh,int) or not isinstance(ah,int):hh=ah=None
+    return record(str(h["id"]),str(a["id"]),hg,ag,hh,ah,fixture_time(f),"Sportmonks",str(f.get("league_id")))
+
+class History:
+    def __init__(self):
+        self.token=os.getenv("SPORTMONKS_API_TOKEN","").strip()
+        self.sm_enabled=bool(self.token and self.token!="YOUR_TOKEN_HERE")
+        self.session=requests.Session()
+        self.session.headers["User-Agent"]="football-history-model/1.0"
+        self.now=datetime.now(UTC)
+        self.errors=set()
+
+    @lru_cache(maxsize=512)
+    def sm(self,path):
+        if not self.sm_enabled:return []
+        result=[]
+        for page in range(1,31):
+            try:
+                r=self.session.get("https://api.sportmonks.com/v3/football/"+path,
+                    params={"include":"participants;scores","per_page":50,"page":page},
+                    headers={"Authorization":self.token,"Accept":"application/json"},timeout=15)
+                if r.status_code!=200:
+                    self.errors.add("Sportmonks HTTP "+str(r.status_code))
+                    if r.status_code in (401,403,429):self.sm_enabled=False
+                    return []
+                j=r.json()
+                if not isinstance(j.get("data"),list):return []
+                result.extend(j["data"])
+                if not j.get("pagination",{}).get("has_more"):return result
+            except (requests.RequestException,ValueError):
+                self.errors.add("Sportmonks erişim hatası")
+                return []
+        self.errors.add("Sportmonks sayfalama sınırı")
+        return []
+
+    @lru_cache(maxsize=256)
+    def sm_history(self,team):
+        start=(self.now-timedelta(days=365)).date()
+        end=self.now.date()
+        return [r for f in self.sm(f"fixtures/between/{start}/{end}/{team}") if (r:=sm_record(f)) is not None]
+
+    @lru_cache(maxsize=32)
+    def csv_history(self,code):
+        year=self.now.year-(self.now.month<7)
+        records={}
+        for y in (year-1,year):
+            season=f"{y%100:02d}{(y+1)%100:02d}"
+            try:
+                r=self.session.get(f"https://www.football-data.co.uk/mmz4281/{season}/{code}.csv",timeout=15)
+                r.raise_for_status()
+                for row in csv.DictReader(io.StringIO(r.content.decode("utf-8-sig",errors="replace"))):
+                    try:
+                        date=datetime.strptime(row["Date"],"%d/%m/%Y").replace(tzinfo=UTC)
+                    except (ValueError,KeyError):
+                        try:date=datetime.strptime(row["Date"],"%d/%m/%y").replace(tzinfo=UTC)
+                        except (ValueError,KeyError):continue
+                    try:
+                        h,a=teamkey(row["HomeTeam"]),teamkey(row["AwayTeam"])
+                        hg,ag=int(row["FTHG"]),int(row["FTAG"])
+                        hh,ah=int(row["HTHG"]),int(row["HTAG"])
+                    except (KeyError,ValueError,TypeError):continue
+                    if not h or not a or date.date()>=self.now.date():continue
+                    rec=record(h,a,hg,ag,hh,ah,date,"Football-Data.co.uk",code)
+                    if rec:records[(date,h,a)]=rec
+            except requests.RequestException:
+                self.errors.add("Football-Data erişim hatası: "+code)
+        return list(records.values())
+
+    def match(self,m):
+        kickoff=dt(m["kickoff"])
+        h,a=teamkey(m["home_team"]),teamkey(m["away_team"])
+        if self.sm_enabled:
+            fixtures=self.sm("fixtures/date/"+str(kickoff.date()))
+            candidates=[]
+            for f in fixtures:
+                ph,pa=pair(f)
+                if not ph or not pa:continue
+                if teamkey(ph.get("name"))==h and teamkey(pa.get("name"))==a and abs((fixture_time(f)-kickoff).total_seconds())<=5400:
+                    candidates.append(f)
+            if len(candidates)==1:
+                ph,pa=pair(candidates[0]);hi,ai=str(ph["id"]),str(pa["id"])
+                hist=self.sm_history(hi)+self.sm_history(ai)
+                uniq={(r["date"],r["home"],r["away"],r["league"]):r for r in hist}
+                if hist:
+                    result=forecast(list(uniq.values()),hi,ai,min(kickoff,self.now),"Sportmonks",names=(m["home_team"],m["away_team"]))
+                    if result["model_status"]=="ready":return result
+        code=LEAGUES.get(key(m.get("league")))
+        if code:
+            return forecast(self.csv_history(code),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
+        return unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
+
+def unavailable(reason,home=None,away=None):
+    return dict(model_status="insufficient",model_reason=reason,history_home=home,history_away=away,
+                **{k:None for k in KEYS},predicted_score=None,confidence=None,model_label="Yetersiz geçmiş veri")
+
+def perspective(r,t):
+    h=r["home"]==t
+    gf,ga=(r["hg"],r["ag"]) if h else (r["ag"],r["hg"])
+    hf,ha=(r["hh"],r["ah"]) if h else (r["ah"],r["hh"])
+    return dict(date=r["date"].date().isoformat(),opponent=r["away"] if h else r["home"],
+                venue="Ev" if h else "Dep",gf=gf,ga=ga,hf=hf,ha=ha,
+                sf=None if hf is None else gf-hf,sa=None if ha is None else ga-ha,
+                outcome="G" if gf>ga else "B" if gf==ga else "M",
+                over=int(gf+ga>=3),btts=int(gf>0 and ga>0),
+                fh_btts=None if hf is None else int(hf>0 and ha>0),
+                sh_btts=None if hf is None else int(gf>hf and ga>ha))
+
+def weighted(rows,k):
+    vals=[(WEIGHTS[i],r[k]) for i,r in enumerate(rows[:10]) if r[k] is not None]
+    return sum(w*v for w,v in vals)/sum(w for w,v in vals) if vals else None
+
+def summary(rows,name):
+    r=rows[:10];n=len(r)
+    return dict(team=name,matches=n,half_matches=sum(x["hf"] is not None for x in r),
+                wins=sum(x["outcome"]=="G" for x in r),draws=sum(x["outcome"]=="B" for x in r),
+                losses=sum(x["outcome"]=="M" for x in r),gf_avg=weighted(r,"gf"),ga_avg=weighted(r,"ga"),
+                over_rate=weighted(r,"over"),btts_rate=weighted(r,"btts"),
+                fh_rate=weighted(r,"fh_btts"),sh_rate=weighted(r,"sh_btts"),form=" ".join(x["outcome"] for x in r),
+                recent=r)
+
+def goal_rate(rows,venue,k):
+    allrate=weighted(rows,k)
+    v=[r for r in rows if r["venue"]==venue][:10]
+    valid=sum(r[k] is not None for r in v)
+    local=weighted(v,k)
+    if allrate is None:return None
+    alpha=0.35*min(valid/5,1)
+    return (1-alpha)*allrate+alpha*local if local is not None else allrate
+
+def prob(lh,la):
+    # Independent Poisson scores, normalized after negligible tail truncation.
+    def dist(l):
+        p=[math.exp(-l)]
+        for i in range(1,25):p.append(p[-1]*l/i)
+        return p
+    pairs=[(i,j,x*y) for i,x in enumerate(dist(lh)) for j,y in enumerate(dist(la))]
+    total=sum(p for _,_,p in pairs)
+    return [sum(p for i,j,p in pairs if cond(i,j))/total for cond in
+            (lambda i,j:i>j,lambda i,j:i==j,lambda i,j:i<j)],max(pairs,key=lambda x:x[2])[:2]
+
+def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
+    valid=sorted((r for r in records if r["date"]<cutoff and (not strict_date or r["date"].date()<cutoff.date()) and r["date"]>=cutoff-timedelta(days=365)),key=lambda x:x["date"],reverse=True)
+    hr=[perspective(r,h) for r in valid if h in (r["home"],r["away"])]
+    ar=[perspective(r,a) for r in valid if a in (r["home"],r["away"])]
+    hs,as_=summary(hr,(names or (h,a))[0]),summary(ar,(names or (h,a))[1])
+    if min(len(hr),len(ar))<MIN_MATCHES:return unavailable("Her takım için en az 5 doğrulanmış maç gerekli.",hs,as_)
+    # Explicitly use the last 10 overall and last 10 venue-specific matches.
+    def expected(kf,ka):
+        return ((goal_rate(hr,"Ev",kf)+goal_rate(ar,"Dep",ka))/2,
+                (goal_rate(ar,"Dep",kf)+goal_rate(hr,"Ev",ka))/2)
+    lh,la=expected("gf","ga")
+    probs,score=prob(lh,la)
+    total=lh+la
+    over=1-math.exp(-total)*(1+total+total*total/2)
+    fh=sh=None
+    if min(hs["half_matches"],as_["half_matches"])>=MIN_MATCHES:
+        h1,a1=expected("hf","ha")
+        h2,a2=expected("sf","sa")
+        fh=(1-math.exp(-h1))*(1-math.exp(-a1))
+        sh=(1-math.exp(-h2))*(1-math.exp(-a2))
+    h2h=[r for r in valid if {r["home"],r["away"]}=={h,a}][:5]
+    return dict(model_status="ready",model_label="Son 10 maç · Poisson",history_source=source,
+                history_home=hs,history_away=as_,home_win=probs[0],draw=probs[1],away_win=probs[2],
+                over_2_5=over,first_half_btts=fh,second_half_btts=sh,
+                predicted_score=f"{score[0]}-{score[1]}",confidence=None,
+                expected_goals_home=lh,expected_goals_away=la,h2h_count=len(h2h),
+                sample_coverage=min(hs["matches"],as_["matches"])/10)
+
+def selftest():
+    now=datetime(2026,12,3,tzinfo=UTC)
+    rows=[record(t,"other"+str(i),2,1,1,0,now-timedelta(days=i+1),"test","test") for t in ("a","b") for i in range(12)]
+    result=forecast(rows,"a","b",now,"test")
+    assert result["model_status"]=="ready" and result["history_home"]["matches"]==10
+    assert abs(sum(result[k] for k in KEYS[:3])-1)<1e-9
+    assert 0<=result["over_2_5"]<=1 and 0<=result["second_half_btts"]<=1
+    assert forecast(rows,"a","missing",now,"test")["model_status"]=="insufficient"
+    assert forecast(rows+[record("a","b",99,99,1,1,now+timedelta(days=1),"test","test")],"a","b",now,"test")==result
+    print("History model unit checks passed")
+
+if __name__=="__main__":
+    selftest()
