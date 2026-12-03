@@ -56,11 +56,11 @@ LEAGUES = {
     "belcika pro lig":"B1","belcika 1 lig":"B1","yunanistan super lig":"G1",
     "iskocya premier lig":"SC0","iskocya premiership":"SC0",
     "brezilya serie a":"BR1","brezilya serie b":"BR2","arjantin primera division":"AR1",
-    "japonya j1 lig":"JP1","japonya j1 ligi":"JP1","japonya j league":"JP1",
+    "japonya j1 lig":"JP1","japonya j1 ligi":"JP1","japonya j league":"JP1","japonya j lig":"JP1",
     "abd mls":"MLS","cin super lig":"CN1","kolombiya primera a":"CO1",
     "avusturya bundesliga":"AT1","avusturya 2 lig":"AT2","avustralya a ligi":"AU1",
     "misir premier lig":"EG1","misir premier ligi":"EG1","fas botola pro":"MA1",
-    "cezayir lig 1":"DZ1","meksika liga mx":"MX1","uefa sampiyonlar ligi":"CL",
+    "cezayir lig 1":"DZ1","cezayir 1 lig":"DZ1","meksika liga mx":"MX1","uefa sampiyonlar ligi":"CL",
     "ingiltere federasyon kupasi":"FAC","ingiltere fa cup":"FAC","ingiltere league one":"E2","ingiltere league two":"E3","ispanya segunda division":"SP2",
     "almanya bundesliga 1":"D1","almanya 3 lig":"D3","italya seri a":"I1","italya seri b":"I2",
 }
@@ -344,6 +344,8 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
     ar=[perspective(r,a) for r in valid if a in (r["home"],r["away"])]
     hs,as_=summary(hr,(names or (h,a))[0]),summary(ar,(names or (h,a))[1])
     if min(len(hr),len(ar))<MIN_MATCHES:return unavailable("Her takım için en az 5 doğrulanmış maç gerekli.",hs,as_)
+    if any(not any(t in (r["home"],r["away"]) and r["date"]>=cutoff-timedelta(days=120) for r in valid) for t in (h,a)):
+        return unavailable("Son 120 gün içinde iki takım için de doğrulanmış maç bulunamadı.",hs,as_)
     # Explicitly use the last 10 overall and last 10 venue-specific matches.
     def expected(kf,ka):
         return ((goal_rate(hr,"Ev",kf)+goal_rate(ar,"Dep",ka))/2,
@@ -380,6 +382,8 @@ def selftest():
     assert rec["hg"]==3 and rec["ah"]==1 and rec["home"]=="1"
     match["status"]="SCHEDULED"
     assert fd_record(match,"E0") is None
+    stale=[{**r,"date":r["date"]-timedelta(days=150)} for r in rows]
+    assert forecast(stale,"a","b",now,"test")["model_status"]=="insufficient"
     print("History model unit checks passed")
 
 if __name__=="__main__":
