@@ -129,3 +129,8 @@ body::after{right:0;transform:scaleX(-1)}
 .form-empty,.form-caption{font-size:10px;color:var(--muted)}
 .form-caption{text-align:center;margin:4px 0 14px}
 @media(max-width:760px){.form-badge{width:22px;height:23px;font-size:11px}.form-row{gap:3px}.league-flag{font-size:16px}}
+
+/* SVG country flags */
+.league-flag-img{display:inline-block;width:24px;height:18px;object-fit:contain;flex:0 0 auto;vertical-align:middle;border:1px solid rgba(37,59,102,.14);border-radius:3px;background:#fff}
+.league-filter-label{display:flex;align-items:center;gap:6px}
+@media(max-width:760px){.league-flag-img{width:22px;height:16.5px}}
