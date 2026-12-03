@@ -115,3 +115,17 @@ body::after{right:0;transform:scaleX(-1)}
   }
 }
 @media(prefers-contrast:more){body::before,body::after{opacity:.045}}
+
+/* Team form and competition flags */
+.league-tag,.league-inline{display:inline-flex;align-items:center;gap:6px}
+.league-flag{font-size:18px;line-height:1;flex-shrink:0;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.teams{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;margin-bottom:6px}
+.team-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.team-block.home .team{text-align:left}.team-block.away .team{text-align:right}
+.team-block.away{align-items:flex-end}
+.form-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:100%}
+.form-badge{display:inline-grid;place-items:center;width:24px;height:25px;border-radius:5px;color:#fff;font-size:12px;font-weight:750;flex:none}
+.form-G{background:#38794c}.form-B{background:#777f8d}.form-M{background:#b84747}
+.form-empty,.form-caption{font-size:10px;color:var(--muted)}
+.form-caption{text-align:center;margin:4px 0 14px}
+@media(max-width:760px){.form-badge{width:22px;height:23px;font-size:11px}.form-row{gap:3px}.league-flag{font-size:16px}}

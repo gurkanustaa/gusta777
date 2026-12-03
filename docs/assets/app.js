@@ -2,6 +2,25 @@
 const q=(s)=>document.querySelector(s);
 const pct=(n)=>n==null?'-':`${Math.round(Number(n)*100)}%`;
 const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const countryFlags={
+"england":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","ingiltere":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","scotland":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","iskocya":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","wales":"🏴󠁧󠁢󠁷󠁬󠁳󠁿","galler":"🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+"turkey":"🇹🇷","turkiye":"🇹🇷","spain":"🇪🇸","ispanya":"🇪🇸","italy":"🇮🇹","italya":"🇮🇹","germany":"🇩🇪","almanya":"🇩🇪","france":"🇫🇷","fransa":"🇫🇷","netherlands":"🇳🇱","hollanda":"🇳🇱","portugal":"🇵🇹","portekiz":"🇵🇹","belgium":"🇧🇪","belcika":"🇧🇪","brazil":"🇧🇷","brezilya":"🇧🇷","argentina":"🇦🇷","arjantin":"🇦🇷","austria":"🇦🇹","avusturya":"🇦🇹","switzerland":"🇨🇭","isvicre":"🇨🇭","greece":"🇬🇷","yunanistan":"🇬🇷","denmark":"🇩🇰","danimarka":"🇩🇰","norway":"🇳🇴","norvec":"🇳🇴","sweden":"🇸🇪","isvec":"🇸🇪","finland":"🇫🇮","finlandiya":"🇫🇮","poland":"🇵🇱","polonya":"🇵🇱","czech republic":"🇨🇿","czechia":"🇨🇿","cekya":"🇨🇿","croatia":"🇭🇷","hirvatistan":"🇭🇷","serbia":"🇷🇸","sirbistan":"🇷🇸","romania":"🇷🇴","romanya":"🇷🇴","bulgaria":"🇧🇬","bulgaristan":"🇧🇬","hungary":"🇭🇺","macaristan":"🇭🇺","slovakia":"🇸🇰","slovakya":"🇸🇰","slovenia":"🇸🇮","slovenya":"🇸🇮","ukraine":"🇺🇦","ukrayna":"🇺🇦","russia":"🇷🇺","rusya":"🇷🇺","ireland":"🇮🇪","irlanda":"🇮🇪","northern ireland":"🇬🇧","kuzey irlanda":"🇬🇧","usa":"🇺🇸","abd":"🇺🇸","mexico":"🇲🇽","meksika":"🇲🇽","japan":"🇯🇵","japonya":"🇯🇵","south korea":"🇰🇷","guney kore":"🇰🇷","china":"🇨🇳","cin":"🇨🇳","australia":"🇦🇺","avustralya":"🇦🇺","saudi arabia":"🇸🇦","suudi arabistan":"🇸🇦","qatar":"🇶🇦","katar":"🇶🇦","egypt":"🇪🇬","misir":"🇪🇬","morocco":"🇲🇦","fas":"🇲🇦","algeria":"🇩🇿","cezayir":"🇩🇿","tunisia":"🇹🇳","tunus":"🇹🇳","colombia":"🇨🇴","kolombiya":"🇨🇴","chile":"🇨🇱","sili":"🇨🇱","uruguay":"🇺🇾","peru":"🇵🇪","ecuador":"🇪🇨","ekvador":"🇪🇨","bolivia":"🇧🇴","bolivya":"🇧🇴","paraguay":"🇵🇾","venezuela":"🇻🇪","iceland":"🇮🇸","izlanda":"🇮🇸","israel":"🇮🇱","israil":"🇮🇱","cyprus":"🇨🇾","kibris":"🇨🇾","georgia":"🇬🇪","gurcistan":"🇬🇪","azerbaijan":"🇦🇿","azerbaycan":"🇦🇿","kazakhstan":"🇰🇿","kazakistan":"🇰🇿","uzbekistan":"🇺🇿","ozbekistan":"🇺🇿","india":"🇮🇳","hindistan":"🇮🇳","indonesia":"🇮🇩","endonezya":"🇮🇩","thailand":"🇹🇭","tayland":"🇹🇭","vietnam":"🇻🇳","malaysia":"🇲🇾","malezya":"🇲🇾","singapore":"🇸🇬","singapur":"🇸🇬","iran":"🇮🇷","iraq":"🇮🇶","irak":"🇮🇶","jordan":"🇯🇴","urdun":"🇯🇴","lebanon":"🇱🇧","lubnan":"🇱🇧","oman":"🇴🇲","umman":"🇴🇲","bahrain":"🇧🇭","bahreyn":"🇧🇭","kuwait":"🇰🇼","kuveyt":"🇰🇼","south africa":"🇿🇦","guney afrika":"🇿🇦","nigeria":"🇳🇬","nijerya":"🇳🇬","kenya":"🇰🇪","tanzania":"🇹🇿","tanzanya":"🇹🇿","rwanda":"🇷🇼","ruanda":"🇷🇼","ethiopia":"🇪🇹","etiyopya":"🇪🇹","myanmar":"🇲🇲","honduras":"🇭🇳","guatemala":"🇬🇹","montenegro":"🇲🇪","karadag":"🇲🇪","albania":"🇦🇱","arnavutluk":"🇦🇱","malta":"🇲🇹","belarus":"🇧🇾","botswana":"🇧🇼","new zealand":"🇳🇿","yeni zelanda":"🇳🇿","canada":"🇨🇦","kanada":"🇨🇦","europe":"🇪🇺","uefa":"🇪🇺","avrupa":"🇪🇺","caf":"🌍","afc":"🌏","conmebol":"🌎","concacaf":"🌎","world":"🌐","uluslararasi":"🌐"
+};
+function leagueFlag(name){
+ const n=String(name||"").toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+ for(const k of Object.keys(countryFlags).sort((a,b)=>b.length-a.length)){if(n===k||n.startsWith(k+" ")||n.startsWith(k+"·"))return countryFlags[k]}
+ return "🌐";
+}
+
+function formBadges(h){
+ const items=String(h?.form||"").trim().split(/\s+/).filter(x=>["G","B","M"].includes(x)).slice(0,10);
+ if(!items.length)return '<div class="form-empty">Form verisi yok</div>';
+ const labels={G:"Galibiyet",B:"Beraberlik",M:"Mağlubiyet"};
+ return '<div class="form-row" aria-label="Son maçlar, en yeni solda">'+items.map((x,i)=>'<span class="form-badge form-'+x+'" title="'+(i+1)+'. maç: '+labels[x]+'" aria-label="'+labels[x]+'">'+x+'</span>').join("")+'</div>';
+}
+function leagueLabel(name){return '<span class="league-flag" aria-hidden="true">'+leagueFlag(name)+'</span><span>'+esc(name||"Futbol")+'</span>'}
+
 const cls=(p)=>p==null?'':p>=.65?'hot':p>=.5?'mid':'';
 const fmtOdd=(n)=>n==null?'-':Number(n).toFixed(2);
 const turkeyDate=(value,fallback='')=>{if(!value)return fallback||'';const d=new Date(value);if(Number.isNaN(d.getTime()))return fallback||String(value);const parts=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'short',year:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);const get=(t)=>parts.find(p=>p.type===t)?.value||'';return `${get('day')} ${get('month')} ${get('year')} ${get('weekday')} • ${get('hour')}:${get('minute')} (TSİ)`;};
@@ -14,7 +33,7 @@ function dayLabel(k){if(k==='unknown')return 'Tarihi bilinmeyen maçlar';const l
 const leagueOf=m=>m.league||'Diğer';
 function groupBy(ms,key){const result=new Map();for(const m of ms){const k=key(m);if(!result.has(k))result.set(k,[]);result.get(k).push(m);}return result;}
 function groups(ms){const sorted=[...ms].sort((a,b)=>(Date.parse(a.kickoff)||Infinity)-(Date.parse(b.kickoff)||Infinity));return [...groupBy(sorted,m=>dayKey(m.kickoff))].sort(([a],[b])=>document.body.dataset.page==='archive'?b.localeCompare(a):a.localeCompare(b)).map(([day,rows])=>({day,rows}));}
-function filters(d){const ms=d.matches||[];const target=q('#matches')||q('#match-stats')?.closest('.table-wrap');if(!target)return;const dates=[...new Set(ms.map(m=>dayKey(m.kickoff)))].sort();const panel=document.createElement('div');panel.className='fixture-filters';panel.innerHTML='<label>Tarih<select id="date-filter"><option value="">Tüm günler</option>'+dates.map(k=>'<option value="'+esc(k)+'">'+esc(dayLabel(k))+' ('+ms.filter(m=>dayKey(m.kickoff)===k).length+')</option>').join('')+'</select></label><label>Lig<select id="league-filter"></select></label><button type="button" id="reset-filters">Tümünü göster</button><span id="filter-count" aria-live="polite"></span>';target.before(panel);const day=q('#date-filter'),league=q('#league-filter');function leagues(){const prev=league.value;const subset=ms.filter(m=>!day.value||dayKey(m.kickoff)===day.value);const names=[...new Set(subset.map(leagueOf))].sort((a,b)=>a.localeCompare(b,'tr'));league.innerHTML='<option value="">Tüm ligler</option>'+names.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' ('+subset.filter(m=>leagueOf(m)===k).length+')</option>').join('');if(names.includes(prev))league.value=prev;}function refresh(){const rows=ms.filter(m=>(!day.value||dayKey(m.kickoff)===day.value)&&(!league.value||leagueOf(m)===league.value));q('#filter-count').textContent=rows.length+' / '+ms.length+' maç';if(q('#matches'))renderMatches(rows);if(q('#bulletin-stats'))renderStats(d,rows);}day.addEventListener('change',()=>{leagues();refresh()});league.addEventListener('change',refresh);q('#reset-filters').addEventListener('click',()=>{day.value='';league.value='';leagues();refresh()});leagues();refresh();}
+function filters(d){const ms=d.matches||[];const target=q('#matches')||q('#match-stats')?.closest('.table-wrap');if(!target)return;const dates=[...new Set(ms.map(m=>dayKey(m.kickoff)))].sort();const panel=document.createElement('div');panel.className='fixture-filters';panel.innerHTML='<label>Tarih<select id="date-filter"><option value="">Tüm günler</option>'+dates.map(k=>'<option value="'+esc(k)+'">'+esc(dayLabel(k))+' ('+ms.filter(m=>dayKey(m.kickoff)===k).length+')</option>').join('')+'</select></label><label>Lig<select id="league-filter"></select></label><button type="button" id="reset-filters">Tümünü göster</button><span id="filter-count" aria-live="polite"></span>';target.before(panel);const day=q('#date-filter'),league=q('#league-filter');function leagues(){const prev=league.value;const subset=ms.filter(m=>!day.value||dayKey(m.kickoff)===day.value);const names=[...new Set(subset.map(leagueOf))].sort((a,b)=>a.localeCompare(b,'tr'));league.innerHTML='<option value="">Tüm ligler</option>'+names.map(k=>'<option value="'+esc(k)+'">'+esc(leagueFlag(k)+" "+k)+' ('+subset.filter(m=>leagueOf(m)===k).length+')</option>').join('');if(names.includes(prev))league.value=prev;}function refresh(){const rows=ms.filter(m=>(!day.value||dayKey(m.kickoff)===day.value)&&(!league.value||leagueOf(m)===league.value));q('#filter-count').textContent=rows.length+' / '+ms.length+' maç';if(q('#matches'))renderMatches(rows);if(q('#bulletin-stats'))renderStats(d,rows);}day.addEventListener('change',()=>{leagues();refresh()});league.addEventListener('change',refresh);q('#reset-filters').addEventListener('click',()=>{day.value='';league.value='';leagues();refresh()});leagues();refresh();}
 
 
 async function load(){
@@ -68,9 +87,9 @@ function renderHistory(h){if(!h||!h.matches)return '<p class="muted">Doğrulanm�
 function renderCard(m){
   const odds=m.iddaa_odds||{};const market=m.market||{};const ready=m.model_status==='ready';
   return `<article class="card">
-   <div class="match-top"><div><div class="league-tag">${esc(m.league||'Futbol')}</div><div class="muted">${esc(m.fixture_source||"iddaa.com")}</div><div class="date">${esc(turkeyDate(m.kickoff,m.kickoff_label))}</div></div><div class="badge">${esc(ready?m.model_label:'Yetersiz geçmiş veri')}</div></div>
+   <div class="match-top"><div><div class="league-tag">${leagueLabel(m.league)}</div><div class="muted">${esc(m.fixture_source||"iddaa.com")}</div><div class="date">${esc(turkeyDate(m.kickoff,m.kickoff_label))}</div></div><div class="badge">${esc(ready?m.model_label:'Yetersiz geçmiş veri')}</div></div>
    ${document.body.dataset.page==='archive'?'<div class="source-note">Başlama saati geçti · Maç önü tahmini</div>':''}
-   <div class="teams"><div class="team">${esc(m.home_team)}</div><div class="vs">VS</div><div class="team">${esc(m.away_team)}</div></div>
+   <div class="teams"><div class="team-block home"><div class="team">${esc(m.home_team)}</div>${formBadges(m.history_home)}</div><div class="vs">VS</div><div class="team-block away"><div class="team">${esc(m.away_team)}</div>${formBadges(m.history_away)}</div></div><div class="form-caption">Son maç formu · en yeni solda · G: Galibiyet · B: Beraberlik · M: Mağlubiyet</div>
    <div class="prob-row">
     <div class="prob"><span>1 <small>${fmtOdd(odds['1'])}</small></span><strong>${pct(m.model_status==='ready'?m.home_win:null)}</strong></div>
     <div class="prob"><span>X <small>${fmtOdd(odds['X'])}</small></span><strong>${pct(m.model_status==='ready'?m.draw:null)}</strong></div>
@@ -99,7 +118,7 @@ function renderStats(d,rows){
  ].map(([k,v])=>`<div class="stat"><div class="n">${esc(v??'-')}</div><div class="k">${esc(k)}</div></div>`).join('');
 
  q('#match-stats').innerHTML=rows.length?groups(rows).map(g=>`<tr class="day-row"><th colspan="9">${esc(dayLabel(g.day))} · ${g.rows.length} maç</th></tr>${g.rows.map(m=>`<tr>
-  <td><strong>${esc(m.league||'-')}</strong></td>
+  <td><strong class="league-inline">${leagueLabel(m.league)}</strong></td>
   <td>${esc(m.home_team)}<br><span class="muted">vs ${esc(m.away_team)}</span><br><span class="muted">${esc(m.model_status==='ready'?'Geçmiş: '+m.history_source:'Yetersiz geçmiş veri')}</span></td>
   <td>${esc(turkeyDate(m.kickoff))}</td>
   <td>${pct(m.model_status==='ready'?m.home_win:null)}</td>
