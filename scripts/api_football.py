@@ -193,9 +193,9 @@ class ApiFootball:
         return self.request("fixtures",{"league":league,"season":season,"status":"FT","timezone":"UTC"})
 
     @lru_cache(maxsize=512)
-    def team_history(self,team):
+    def team_history(self,team,league,season):
         # API supports team + last; use only finished, regular-time results.
-        return self.request("fixtures",{"team":team,"last":30,"status":"FT","timezone":"UTC"})
+        return self.request("fixtures",{"team":team,"league":league,"season":season,"status":"FT","timezone":"UTC"})
 
     def forecast(self,m,cutoff):
         from history_model import dt,record,forecast,unavailable
@@ -225,11 +225,11 @@ class ApiFootball:
         rows=self.league_history(league,season)
         ingest(rows)
         def count(team,half=False):
-            return sum(team in (r["home"],r["away"]) and r["date"]>=cutoff-timedelta(days=365) and (not half or r["hh"] is not None) for r in records.values())
+            return sum(team in (r["home"],r["away"]) and (not half or r["hh"] is not None) for r in records.values())
         # Supplement only with fixtures in the same competition and season.
         for team in (h,a):
             if count(team)<10 or count(team,True)<5:
-                ingest(self.team_history(team))
+                ingest(self.team_history(team,league,season))
         if not records:
             self.insufficient+=1
             return unavailable("API-Football fikstürü eşleşti, geçmiş maç bulunamadı.")
