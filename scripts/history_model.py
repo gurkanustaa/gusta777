@@ -6,6 +6,7 @@ from pathlib import Path
 import math
 import os
 import re
+import time
 import unicodedata
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -59,9 +60,29 @@ LEAGUES = {
     "avusturya bundesliga":"AT1","avusturya 2 lig":"AT2","avustralya a ligi":"AU1",
     "misir premier lig":"EG1","misir premier ligi":"EG1","fas botola pro":"MA1",
     "cezayir lig 1":"DZ1","meksika liga mx":"MX1","uefa sampiyonlar ligi":"CL",
-    "ingiltere league one":"E2","ingiltere league two":"E3","ispanya segunda division":"SP2",
+    "ingiltere federasyon kupasi":"FAC","ingiltere fa cup":"FAC","ingiltere league one":"E2","ingiltere league two":"E3","ispanya segunda division":"SP2",
     "almanya bundesliga 1":"D1","almanya 3 lig":"D3","italya seri a":"I1","italya seri b":"I2",
 }
+
+# football-data.org API v4 competition codes, scoped to the actual league.
+FD_CODES={"E0":"PL","E1":"ELC","E2":"EL1","E3":"EL2","D1":"BL1","D2":"BL2",
+          "D3":"BL3","SP1":"PD","SP2":"SD","I1":"SA","I2":"SB","F1":"FL1",
+          "F2":"FL2","N1":"DED","P1":"PPL","B1":"BJL","G1":"GSL","SC0":"SPL",
+          "T1":"TSL","BR1":"BSA","CL":"CL","FAC":"FAC"}
+def fd_score(value):
+    if not isinstance(value,dict):return None
+    h,a=value.get("home"),value.get("away")
+    return (h,a) if type(h) is int and type(a) is int and min(h,a)>=0 else None
+
+def fd_record(m,code):
+    if m.get("status")!="FINISHED":return None
+    score=m.get("score") or {}
+    ft=fd_score(score.get("fullTime")) if score.get("duration")=="REGULAR" else fd_score(score.get("regularTime"))
+    if ft is None:return None
+    ht=fd_score(score.get("halfTime")) or (None,None)
+    h,a=m.get("homeTeam") or {},m.get("awayTeam") or {}
+    if not h.get("id") or not a.get("id") or not h.get("name") or not a.get("name"):return None
+    return record(str(h["id"]),str(a["id"]),*ft,*ht,dt(m["utcDate"]),"Football-Data.org",code,h["name"],a["name"])
 
 def dt(s):
     return datetime.fromisoformat(str(s).replace("Z","+00:00")).astimezone(UTC)
@@ -103,6 +124,9 @@ class History:
         self.session.headers["User-Agent"]="football-history-model/1.0"
         self.now=datetime.now(UTC)
         self.errors=set()
+        self.fd_token=os.getenv("FOOTBALL_DATA_API_TOKEN","").strip()
+        self.fd_enabled=bool(self.fd_token)
+        self.fd_last=0.0
 
     @lru_cache(maxsize=512)
     def sm(self,path):
@@ -179,6 +203,48 @@ class History:
                 self.errors.add("Football-Data erişim hatası: "+code)
         return list(records.values())
 
+    @lru_cache(maxsize=64)
+    def fd_matches(self,code):
+        api_code=FD_CODES.get(code)
+        if not self.fd_enabled or not api_code:return []
+        # One cached request per competition per refresh, below the free-plan rate limit.
+        time.sleep(max(0,6.5-(time.monotonic()-self.fd_last)))
+        self.fd_last=time.monotonic()
+        try:
+            r=self.session.get("https://api.football-data.org/v4/competitions/"+api_code+"/matches",
+                params={"status":"FINISHED"},headers={"X-Auth-Token":self.fd_token,"Accept":"application/json"},timeout=20)
+            if r.status_code!=200:
+                self.errors.add("Football-Data.org "+api_code+" HTTP "+str(r.status_code))
+                if r.status_code in (401,429):self.fd_enabled=False
+                return []
+            rows=r.json().get("matches",[])
+            return rows if isinstance(rows,list) else []
+        except (requests.RequestException,ValueError,TypeError):
+            self.errors.add("Football-Data.org erişim hatası: "+api_code)
+            return []
+
+    def fd_forecast(self,m,code,kickoff):
+        matches=self.fd_matches(code)
+        if not matches:return None
+        names=defaultdict(set)
+        for match in matches:
+            for field in ("homeTeam","awayTeam"):
+                team=match.get(field) or {}
+                if team.get("id"):
+                    for label in ("name","shortName"):
+                        if team.get(label):names[teamkey(team[label])].add(str(team["id"]))
+        h=names.get(teamkey(m["home_team"]),set())
+        a=names.get(teamkey(m["away_team"]),set())
+        if len(h)!=1 or len(a)!=1 or h==a:return None
+        records={}
+        for match in matches:
+            try:
+                row=fd_record(match,code)
+                if row:records[(row["date"],row["home"],row["away"])]=row
+            except (ValueError,TypeError,KeyError):continue
+        return forecast(list(records.values()),next(iter(h)),next(iter(a)),min(kickoff,self.now),
+                        "Football-Data.org",names=(m["home_team"],m["away_team"]))
+
     def match(self,m):
         kickoff=dt(m["kickoff"])
         h,a=teamkey(m["home_team"]),teamkey(m["away_team"])
@@ -201,6 +267,9 @@ class History:
                     partial=result
         code=LEAGUES.get(key(m.get("league")))
         if code:
+            fd=self.fd_forecast(m,code,kickoff)
+            if fd and fd["model_status"]=="ready":return fd
+            if fd and partial is None:partial=fd
             records=self.open_history(code)
             if records:
                 result=forecast(records,h,a,min(kickoff,self.now),"OpenFootball",strict_date=True,names=(m["home_team"],m["away_team"]))
@@ -299,6 +368,11 @@ def selftest():
     assert 0<=result["over_2_5"]<=1 and 0<=result["second_half_btts"]<=1
     assert forecast(rows,"a","missing",now,"test")["model_status"]=="insufficient"
     assert forecast(rows+[record("a","b",99,99,1,1,now+timedelta(days=1),"test","test")],"a","b",now,"test")==result
+    match={"status":"FINISHED","utcDate":"2026-12-01T20:00:00Z","homeTeam":{"id":1,"name":"Test A"},"awayTeam":{"id":2,"name":"Test B"},"score":{"duration":"REGULAR","fullTime":{"home":3,"away":2},"halfTime":{"home":1,"away":1}}}
+    rec=fd_record(match,"E0")
+    assert rec["hg"]==3 and rec["ah"]==1 and rec["home"]=="1"
+    match["status"]="SCHEDULED"
+    assert fd_record(match,"E0") is None
     print("History model unit checks passed")
 
 if __name__=="__main__":
