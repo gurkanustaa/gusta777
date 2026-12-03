@@ -1,13 +1,13 @@
 {
   "mode": "live",
   "source": "iddaa.com",
-  "generated_at": "2026-12-03T07:50:48.821550+00:00",
+  "generated_at": "2026-12-03T07:51:59.411790+00:00",
   "model": "history-weighted-poisson-v1",
   "history_coverage": 0,
   "history_sources": [],
   "source_note": "İddaa fikstürü ve piyasa olasılıkları; bağımsız model doğrulanmış son 10 maç ve saha performansından hesaplanır.",
   "bulletin": {
-    "matches": 103,
+    "matches": 108,
     "leagues": 45,
     "over_2_5_avg": null,
     "first_half_btts_avg": null,
@@ -1169,7 +1169,7 @@
     },
     {
       "match_id": "3389727",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "Yeni Zelanda (K)",
       "away_team": "Filipinler (K)",
       "kickoff": "2026-12-04T04:00:00Z",
@@ -1205,7 +1205,7 @@
     },
     {
       "match_id": "3430212",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "Arnavutluk (K)",
       "away_team": "Tayland (K)",
       "kickoff": "2026-12-04T07:00:00Z",
@@ -1313,7 +1313,7 @@
     },
     {
       "match_id": "3352272",
-      "league": "16326",
+      "league": "Gürcistan Erovnuli Ligi",
       "home_team": "FC Dila Gori",
       "away_team": "FC Spaeri",
       "kickoff": "2026-12-04T09:30:00Z",
@@ -1384,8 +1384,44 @@
       "model_label": "Yetersiz geçmiş veri"
     },
     {
+      "match_id": "3347734",
+      "league": "Irak U20 Şampiyonası Grup C",
+      "home_team": "AL Shorta Baghdad",
+      "away_team": "Duhok FC",
+      "kickoff": "2026-12-04T11:00:00Z",
+      "market": {
+        "home_win": 0.5479318338959612,
+        "draw": 0.25684304713873185,
+        "away_win": 0.1952251189653069,
+        "over_2_5": 0.4802431610942249,
+        "first_half_btts": 0.1945525291828794,
+        "second_half_btts": null
+      },
+      "iddaa_odds": {
+        "1": 1.5,
+        "X": 3.2,
+        "2": 4.21,
+        "over_2_5": 1.71,
+        "under_2_5": 1.58
+      },
+      "mbs": null,
+      "model_status": "insufficient",
+      "model_reason": "Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.",
+      "history_home": null,
+      "history_away": null,
+      "home_win": null,
+      "draw": null,
+      "away_win": null,
+      "over_2_5": null,
+      "first_half_btts": null,
+      "second_half_btts": null,
+      "predicted_score": null,
+      "confidence": null,
+      "model_label": "Yetersiz geçmiş veri"
+    },
+    {
       "match_id": "3430218",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "Çin (K)",
       "away_team": "Malavi (K)",
       "kickoff": "2026-12-04T11:35:00Z",
@@ -1565,7 +1601,7 @@
     },
     {
       "match_id": "3442968",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "Tanzanya (K)",
       "away_team": "Kenya (K)",
       "kickoff": "2026-12-04T12:00:00Z",
@@ -1924,6 +1960,42 @@
       "model_label": "Yetersiz geçmiş veri"
     },
     {
+      "match_id": "3386764",
+      "league": "İran Pro Ligi",
+      "home_team": "Nassaji Ma",
+      "away_team": "Chador Malu Yazd",
+      "kickoff": "2026-12-04T12:30:00Z",
+      "market": {
+        "home_win": 0.3424657534246575,
+        "draw": 0.3287671232876712,
+        "away_win": 0.3287671232876712,
+        "over_2_5": 0.28465346534653463,
+        "first_half_btts": 0.12476162712234846,
+        "second_half_btts": 0.17011665617801516
+      },
+      "iddaa_odds": {
+        "1": 2.4,
+        "X": 2.5,
+        "2": 2.5,
+        "over_2_5": 2.89,
+        "under_2_5": 1.15
+      },
+      "mbs": null,
+      "model_status": "insufficient",
+      "model_reason": "Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.",
+      "history_home": null,
+      "history_away": null,
+      "home_win": null,
+      "draw": null,
+      "away_win": null,
+      "over_2_5": null,
+      "first_half_btts": null,
+      "second_half_btts": null,
+      "predicted_score": null,
+      "confidence": null,
+      "model_label": "Yetersiz geçmiş veri"
+    },
+    {
       "match_id": "3348518",
       "league": "Mısır 2. LİG",
       "home_team": "Maleyat Kafr El Zayat",
@@ -2051,6 +2123,42 @@
         "2": 1.65,
         "over_2_5": 1.24,
         "under_2_5": 2.44
+      },
+      "mbs": null,
+      "model_status": "insufficient",
+      "model_reason": "Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.",
+      "history_home": null,
+      "history_away": null,
+      "home_win": null,
+      "draw": null,
+      "away_win": null,
+      "over_2_5": null,
+      "first_half_btts": null,
+      "second_half_btts": null,
+      "predicted_score": null,
+      "confidence": null,
+      "model_label": "Yetersiz geçmiş veri"
+    },
+    {
+      "match_id": "3348281",
+      "league": "Irak U20 Şampiyonası Grup C",
+      "home_team": "Erbil SC",
+      "away_team": "AL Zawraa",
+      "kickoff": "2026-12-04T13:15:00Z",
+      "market": {
+        "home_win": 0.38649577591468315,
+        "draw": 0.2919276605313032,
+        "away_win": 0.3215765635540137,
+        "over_2_5": 0.4504504504504504,
+        "first_half_btts": 0.19646365422396858,
+        "second_half_btts": null
+      },
+      "iddaa_odds": {
+        "1": 2.13,
+        "X": 2.82,
+        "2": 2.56,
+        "over_2_5": 1.83,
+        "under_2_5": 1.5
       },
       "mbs": null,
       "model_status": "insufficient",
@@ -2500,6 +2608,42 @@
       "model_label": "Yetersiz geçmiş veri"
     },
     {
+      "match_id": "3348222",
+      "league": "Irak U20 Şampiyonası Grup C",
+      "home_team": "AL Talaba",
+      "away_team": "Al-Garaf",
+      "kickoff": "2026-12-04T15:00:00Z",
+      "market": {
+        "home_win": 0.46780565936999463,
+        "draw": 0.28788040576615054,
+        "away_win": 0.24431393486385475,
+        "over_2_5": 0.4243323442136498,
+        "first_half_btts": 0.18281535648994515,
+        "second_half_btts": null
+      },
+      "iddaa_odds": {
+        "1": 1.76,
+        "X": 2.86,
+        "2": 3.37,
+        "over_2_5": 1.94,
+        "under_2_5": 1.43
+      },
+      "mbs": null,
+      "model_status": "insufficient",
+      "model_reason": "Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.",
+      "history_home": null,
+      "history_away": null,
+      "home_win": null,
+      "draw": null,
+      "away_win": null,
+      "over_2_5": null,
+      "first_half_btts": null,
+      "second_half_btts": null,
+      "predicted_score": null,
+      "confidence": null,
+      "model_label": "Yetersiz geçmiş veri"
+    },
+    {
       "match_id": "3349281",
       "league": "Azerbaycan Premier Lig",
       "home_team": "Zira FK",
@@ -2519,6 +2663,42 @@
         "2": 1.58,
         "over_2_5": 1.63,
         "under_2_5": 1.66
+      },
+      "mbs": null,
+      "model_status": "insufficient",
+      "model_reason": "Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.",
+      "history_home": null,
+      "history_away": null,
+      "home_win": null,
+      "draw": null,
+      "away_win": null,
+      "over_2_5": null,
+      "first_half_btts": null,
+      "second_half_btts": null,
+      "predicted_score": null,
+      "confidence": null,
+      "model_label": "Yetersiz geçmiş veri"
+    },
+    {
+      "match_id": "3348116",
+      "league": "Irak U20 Şampiyonası Grup C",
+      "home_team": "AL Karma",
+      "away_team": "AL Julan",
+      "kickoff": "2026-12-04T15:30:00Z",
+      "market": {
+        "home_win": 0.6359543382507373,
+        "draw": 0.22476194420368525,
+        "away_win": 0.13928371754557747,
+        "over_2_5": 0.4787878787878788,
+        "first_half_btts": 0.17921146953405018,
+        "second_half_btts": null
+      },
+      "iddaa_odds": {
+        "1": 1.29,
+        "X": 3.65,
+        "2": 5.89,
+        "over_2_5": 1.72,
+        "under_2_5": 1.58
       },
       "mbs": null,
       "model_status": "insufficient",
@@ -2609,7 +2789,7 @@
     },
     {
       "match_id": "3442967",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "Cezayir (K)",
       "away_team": "Nijerya (K)",
       "kickoff": "2026-12-04T16:00:00Z",
@@ -2681,7 +2861,7 @@
     },
     {
       "match_id": "3348786",
-      "league": "34090",
+      "league": "Botswana Premier Ligi",
       "home_team": "Township Rollers FC",
       "away_team": "Enesia FC",
       "kickoff": "2026-12-04T17:00:00Z",
@@ -3005,7 +3185,7 @@
     },
     {
       "match_id": "3428345",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "İspanya (K)",
       "away_team": "Venezuela (K)",
       "kickoff": "2026-12-04T20:00:00Z",
@@ -3077,7 +3257,7 @@
     },
     {
       "match_id": "3368275",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "Almanya (K)",
       "away_team": "Peru (K)",
       "kickoff": "2026-12-04T21:15:00Z",
@@ -3113,7 +3293,7 @@
     },
     {
       "match_id": "3430219",
-      "league": "1531",
+      "league": "Uluslararası Hazırlık, Kadınlar",
       "home_team": "Arjantin (K)",
       "away_team": "Uruguay (K)",
       "kickoff": "2026-12-04T22:00:00Z",
@@ -3725,11 +3905,8 @@
     }
   ],
   "leagues": [
-    "1531",
-    "16326",
     "245009",
     "245010",
-    "34090",
     "AFC Kupası",
     "Arnavutluk Süper Ligi",
     "Avustralya Australian Championship, Playo",
@@ -3737,6 +3914,7 @@
     "Bahreyn Premier Lig",
     "Belarus Kupası",
     "Bolivya Profesyonel Ligi",
+    "Botswana Premier Ligi",
     "Bulgaristan 2. Lig",
     "Bulgaristan Parva Ligi",
     "Cezayir 1. Lig",
@@ -3745,6 +3923,7 @@
     "Galler Championship",
     "Guatemala Ulusal Lig, Açılış, Playofflar",
     "Güney Afrika Championship",
+    "Gürcistan Erovnuli Ligi",
     "Honduras Ulusal Lig, Açılış Playofflar",
     "Hırvatistan 2. Ligi",
     "Hırvatistan 3. Ligi",
@@ -3762,6 +3941,7 @@
     "Romanya Kupası, 4. Grup",
     "Rusya Futbol Ulusal Ligi",
     "Suudi Arabistan Second Division, Group A",
+    "Uluslararası Hazırlık, Kadınlar",
     "Umman Ligi",
     "Zambiya Süper Lig, Grup A",
     "Ürdün Pro Ligi",
