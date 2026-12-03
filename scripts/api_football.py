@@ -212,7 +212,7 @@ class ApiFootball:
         def ingest(rows):
             for row in rows:
                 try:
-                    if row["fixture"]["status"]["short"]!="FT":continue
+                    if row["fixture"]["status"]["short"]!="FT" or row["league"]["season"]!=season or row["league"]["id"]!=league:continue
                     gh,ga=row["goals"]["home"],row["goals"]["away"]
                     if type(gh) is not int or type(ga) is not int:continue
                     ht=row["score"].get("halftime") or {}
@@ -226,8 +226,7 @@ class ApiFootball:
         ingest(rows)
         def count(team,half=False):
             return sum(team in (r["home"],r["away"]) and r["date"]>=cutoff-timedelta(days=365) and (not half or r["hh"] is not None) for r in records.values())
-        # Supplement league-only results with the team's other verified fixtures
-        # (especially cup matches and newly promoted teams).
+        # Supplement only with fixtures in the same competition and season.
         for team in (h,a):
             if count(team)<10 or count(team,True)<5:
                 ingest(self.team_history(team))

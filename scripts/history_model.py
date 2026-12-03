@@ -70,6 +70,14 @@ FD_CODES={"E0":"PL","E1":"ELC","E2":"EL1","E3":"EL2","D1":"BL1","D2":"BL2",
           "D3":"BL3","SP1":"PD","SP2":"SD","I1":"SA","I2":"SB","F1":"FL1",
           "F2":"FL2","N1":"DED","P1":"PPL","B1":"BJL","G1":"GSL","SC0":"SPL",
           "T1":"TSL","BR1":"BSA","CL":"CL","FAC":"FAC"}
+def target_season(code,kickoff):
+    if code in {"BR1","BR2","AR1","MLS","CN1","CO1"}:
+        return str(kickoff.year)
+    if code in {"JP1","MX1"}:
+        return None  # transitional or split competitions: use provider fixture season
+    year=kickoff.year-(kickoff.month<7)
+    return f"{year}-{(year+1)%100:02d}"
+
 def fd_score(value):
     if not isinstance(value,dict):return None
     h,a=value.get("home"),value.get("away")
@@ -115,7 +123,9 @@ def sm_record(f):
     except (KeyError,ValueError,TypeError):return None
     hh,ah=(scores.get(("1ST_HALF",side)) for side in ("home","away"))
     if not isinstance(hh,int) or not isinstance(ah,int):hh=ah=None
-    return record(str(h["id"]),str(a["id"]),hg,ag,hh,ah,fixture_time(f),"Sportmonks",str(f.get("league_id")),h.get("name"),a.get("name"))
+    r=record(str(h["id"]),str(a["id"]),hg,ag,hh,ah,fixture_time(f),"Sportmonks",str(f.get("league_id")),h.get("name"),a.get("name"))
+    if r:r["season_id"]=f.get("season_id")
+    return r
 
 class History:
     def __init__(self):
@@ -160,9 +170,9 @@ class History:
         return [r for f in self.sm(f"fixtures/between/{start}/{end}/{team}") if (r:=sm_record(f)) is not None]
 
     @lru_cache(maxsize=64)
-    def open_history(self,code):
+    def open_history(self,code,season):
         records={}
-        for path in Path("data/history").glob(code+"_*.json"):
+        for path in Path("data/history").glob(f"{code}_{season}.json"):
             try:
                 rows=json.loads(path.read_text(encoding="utf-8"))
                 for row in rows:
@@ -179,10 +189,10 @@ class History:
         return list(records.values())
 
     @lru_cache(maxsize=32)
-    def csv_history(self,code):
-        year=self.now.year-(self.now.month<7)
+    def csv_history(self,code,season_label):
+        year=int(season_label[:4])
         records={}
-        for y in (year-1,year):
+        for y in (year,):
             season=f"{y%100:02d}{(y+1)%100:02d}"
             try:
                 r=self.session.get(f"https://www.football-data.co.uk/mmz4281/{season}/{code}.csv",timeout=15)
@@ -206,7 +216,7 @@ class History:
         return list(records.values())
 
     @lru_cache(maxsize=64)
-    def fd_matches(self,code):
+    def fd_matches(self,code,season):
         api_code=FD_CODES.get(code)
         if not self.fd_enabled or not api_code:return []
         # One cached request per competition per refresh, below the free-plan rate limit.
@@ -214,7 +224,7 @@ class History:
         self.fd_last=time.monotonic()
         try:
             r=self.session.get("https://api.football-data.org/v4/competitions/"+api_code+"/matches",
-                params={"status":"FINISHED"},headers={"X-Auth-Token":self.fd_token,"Accept":"application/json"},timeout=20)
+                params={"status":"FINISHED","season":int(season[:4])},headers={"X-Auth-Token":self.fd_token,"Accept":"application/json"},timeout=20)
             if r.status_code!=200:
                 self.errors.add("Football-Data.org "+api_code+" HTTP "+str(r.status_code))
                 if r.status_code in (401,429):self.fd_enabled=False
@@ -226,7 +236,10 @@ class History:
             return []
 
     def fd_forecast(self,m,code,kickoff):
-        matches=self.fd_matches(code)
+        season=target_season(code,kickoff)
+        if not season:return None
+        matches=self.fd_matches(code,season)
+        matches=[x for x in matches if str((x.get("season") or {}).get("startDate",""))[:4]==season[:4]]
         if not matches:return None
         names=defaultdict(set)
         for match in matches:
@@ -264,25 +277,26 @@ class History:
                     candidates.append(f)
             if len(candidates)==1:
                 ph,pa=pair(candidates[0]);hi,ai=str(ph["id"]),str(pa["id"])
-                hist=self.sm_history(hi)+self.sm_history(ai)
+                season_id=candidates[0].get("season_id")
+                hist=[r for r in self.sm_history(hi)+self.sm_history(ai) if season_id is not None and r.get("season_id")==season_id]
                 uniq={(r["date"],r["home"],r["away"],r["league"]):r for r in hist}
                 if hist:
                     result=forecast(list(uniq.values()),hi,ai,min(kickoff,self.now),"Sportmonks",names=(m["home_team"],m["away_team"]))
                     if result["model_status"]=="ready":return result
                     partial=result
         code=LEAGUES.get(key(m.get("league")))
-        if code:
+        if code and (season:=target_season(code,kickoff)):
             fd=self.fd_forecast(m,code,kickoff)
             if fd and fd["model_status"]=="ready":return fd
             if fd and partial is None:partial=fd
-            records=self.open_history(code)
+            records=self.open_history(code,season)
             if records:
                 result=forecast(records,h,a,min(kickoff,self.now),"OpenFootball",strict_date=True,names=(m["home_team"],m["away_team"]))
                 if result["model_status"]=="ready":return result
                 partial=result
             # CSV use is deliberately opt-in only after obtaining permission.
             if os.getenv("FOOTBALL_DATA_CSV_AUTHORIZED")=="1":
-                result=forecast(self.csv_history(code),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
+                result=forecast(self.csv_history(code,season),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
                 if result["model_status"]=="ready":return result
                 if partial is None:partial=result
         af=self.af.forecast(m,min(kickoff,self.now))
@@ -361,7 +375,7 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
         fh=(1-math.exp(-h1))*(1-math.exp(-a1))
         sh=(1-math.exp(-h2))*(1-math.exp(-a2))
     h2h=[r for r in valid if {r["home"],r["away"]}=={h,a}][:5]
-    return dict(model_status="ready",model_label="Son 10 maç · Poisson",history_source=source,
+    return dict(model_status="ready",model_label="Aynı sezon · Son 10 maç · Poisson",history_source=source,
                 history_home=hs,history_away=as_,home_win=probs[0],draw=probs[1],away_win=probs[2],
                 over_2_5=over,first_half_btts=fh,second_half_btts=sh,
                 predicted_score=f"{score[0]}-{score[1]}",confidence=None,
@@ -370,6 +384,9 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
 
 def selftest():
     now=datetime(2026,12,3,tzinfo=UTC)
+    assert target_season("E0",now)=="2026-27"
+    assert target_season("BR1",now)=="2026"
+    assert target_season("E0",datetime(2027,2,1,tzinfo=UTC))=="2026-27"
     rows=[record(t,"other"+str(i),2,1,1,0,now-timedelta(days=i+1),"test","test") for t in ("a","b") for i in range(12)]
     result=forecast(rows,"a","b",now,"test")
     assert result["model_status"]=="ready" and result["history_home"]["matches"]==10
