@@ -242,6 +242,7 @@ def main():
         raise SystemExit("iddaa bülteninden analiz edilebilir maç bulunamadı; mevcut veri korunuyor.")
 
     history = History()
+    history.prepare(matches)
     for m in matches:
         try:
             m.update(history.match(m))
@@ -251,7 +252,8 @@ def main():
             m.update(unavailable("Geçmiş veri işlenemedi."))
     covered = sum(m["model_status"] == "ready" for m in matches)
     print(f"History model: {covered}/{len(matches)} matches, Sportmonks configured: {bool(history.token)}")
-    print("History source errors:", ", ".join(sorted(history.errors)) or "none")
+    print("API-Football configured:", bool(history.af.token), "| requests:", history.af.calls)
+    print("History source errors:", ", ".join(sorted(history.errors | history.af.errors)) or "none")
     leagues = sorted({m["league"] for m in matches})
     payload = {
         "mode": "live",
