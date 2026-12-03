@@ -18,7 +18,7 @@ from api_football import ApiFootball, selftest_matching
 UTC = timezone.utc
 WEIGHTS = (20,16,14,12,10,8,7,5,4,4)
 KEYS = ("home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts")
-MIN_MATCHES = 5
+MIN_MATCHES = 1
 
 def key(s):
     s = unicodedata.normalize("NFKD", str(s or "").lower().replace("ı","i"))
@@ -278,7 +278,7 @@ class History:
             if len(candidates)==1:
                 ph,pa=pair(candidates[0]);hi,ai=str(ph["id"]),str(pa["id"])
                 season_id=candidates[0].get("season_id")
-                hist=[r for r in self.sm_history(hi)+self.sm_history(ai) if season_id is not None and r.get("season_id")==season_id]
+                hist=[r for r in self.sm_history(hi)+self.sm_history(ai) if season_id is not None and r.get("season_id")==season_id and r["league"]==str(candidates[0].get("league_id"))]
                 uniq={(r["date"],r["home"],r["away"],r["league"]):r for r in hist}
                 if hist:
                     result=forecast(list(uniq.values()),hi,ai,min(kickoff,self.now),"Sportmonks",names=(m["home_team"],m["away_team"]))
@@ -334,7 +334,7 @@ def summary(rows,name):
 
 def goal_rate(rows,venue,k):
     allrate=weighted(rows,k)
-    v=[r for r in rows if r["venue"]==venue][:10]
+    v=[r for r in rows[:10] if r["venue"]==venue]
     valid=sum(r[k] is not None for r in v)
     local=weighted(v,k)
     if allrate is None:return None
@@ -353,13 +353,11 @@ def prob(lh,la):
             (lambda i,j:i>j,lambda i,j:i==j,lambda i,j:i<j)],max(pairs,key=lambda x:x[2])[:2]
 
 def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
-    valid=sorted((r for r in records if r["date"]<cutoff and (not strict_date or r["date"].date()<cutoff.date()) and r["date"]>=cutoff-timedelta(days=365)),key=lambda x:x["date"],reverse=True)
+    valid=sorted((r for r in records if r["date"]<cutoff and (not strict_date or r["date"].date()<cutoff.date())),key=lambda x:x["date"],reverse=True)
     hr=[perspective(r,h) for r in valid if h in (r["home"],r["away"])]
     ar=[perspective(r,a) for r in valid if a in (r["home"],r["away"])]
     hs,as_=summary(hr,(names or (h,a))[0]),summary(ar,(names or (h,a))[1])
-    if min(len(hr),len(ar))<MIN_MATCHES:return unavailable("Her takım için en az 5 doğrulanmış maç gerekli.",hs,as_)
-    if any(not any(t in (r["home"],r["away"]) and r["date"]>=cutoff-timedelta(days=120) for r in valid) for t in (h,a)):
-        return unavailable("Son 120 gün içinde iki takım için de doğrulanmış maç bulunamadı.",hs,as_)
+    if min(len(hr),len(ar))<MIN_MATCHES:return unavailable("Her takım için aynı sezon ve organizasyonda en az 1 doğrulanmış maç gerekli.",hs,as_)
     # Explicitly use the last 10 overall and last 10 venue-specific matches.
     def expected(kf,ka):
         return ((goal_rate(hr,"Ev",kf)+goal_rate(ar,"Dep",ka))/2,
@@ -380,7 +378,8 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None):
                 over_2_5=over,first_half_btts=fh,second_half_btts=sh,
                 predicted_score=f"{score[0]}-{score[1]}",confidence=None,
                 expected_goals_home=lh,expected_goals_away=la,h2h_count=len(h2h),
-                sample_coverage=min(hs["matches"],as_["matches"])/10)
+                sample_coverage=min(hs["matches"],as_["matches"])/10,
+                sample_warning="Az maç verisi; tahmin belirsizliği yüksek." if min(hs["matches"],as_["matches"])<5 else None)
 
 def selftest():
     now=datetime(2026,12,3,tzinfo=UTC)
@@ -400,7 +399,11 @@ def selftest():
     match["status"]="SCHEDULED"
     assert fd_record(match,"E0") is None
     stale=[{**r,"date":r["date"]-timedelta(days=150)} for r in rows]
-    assert forecast(stale,"a","b",now,"test")["model_status"]=="insufficient"
+    assert forecast(stale,"a","b",now,"test")["model_status"]=="ready"
+    for n in (1,2,3):
+        small=[record(t,"other"+str(i),2,1,1,0,now-timedelta(days=i+1),"test","cup") for t in ("a","b") for i in range(n)]
+        res=forecast(small,"a","b",now,"test")
+        assert res["model_status"]=="ready" and res["history_home"]["matches"]==n and res["first_half_btts"] is not None
     print("History model unit checks passed")
 
 if __name__=="__main__":
