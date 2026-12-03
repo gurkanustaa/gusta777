@@ -27,6 +27,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Python
         uses: actions/setup-python@v5
@@ -65,19 +68,6 @@ jobs:
         if: ${{ github.event_name != 'schedule' || github.event.schedule == '15 5 * * *' || hashFiles('data/history/manifest.json') == '' }}
         run: python scripts/refresh_history.py
 
-      - name: Save history archive
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d data/history ]; then
-            git add data/history
-            if ! git diff --cached --quiet; then
-              git commit -m "Refresh public-domain football history archive"
-              git pull --rebase origin main
-              git push
-            fi
-          fi
-
       - name: Build current iddaa bulletin
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
@@ -91,11 +81,24 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site.json docs/data/site.json
+          git add data/site.json docs/data/site.json data/history
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
           fi
-          git commit -m "Refresh iddaa bulletin data"
-          git pull --rebase origin main
-          git push
+          git commit -m "Refresh football history and iddaa bulletin"
+          # Checkout uses current main even for retries; publish both datasets together.
+          # If another writer changes the same generated files, preserve main rather
+          # than forcing an overwrite or leaving a partially published refresh.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "::warning::Generated files conflict with a newer commit; rerun on current main."
+              exit 1
+            fi
+          done
+          echo "::error::Could not publish after three attempts."
+          exit 1
