@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 
 import requests
+from api_football import ApiFootball
 
 UTC = timezone.utc
 WEIGHTS = (20,16,14,12,10,8,7,5,4,4)
@@ -127,6 +128,7 @@ class History:
         self.fd_token=os.getenv("FOOTBALL_DATA_API_TOKEN","").strip()
         self.fd_enabled=bool(self.fd_token)
         self.fd_last=0.0
+        self.af=ApiFootball()
 
     @lru_cache(maxsize=512)
     def sm(self,path):
@@ -245,6 +247,9 @@ class History:
         return forecast(list(records.values()),next(iter(h)),next(iter(a)),min(kickoff,self.now),
                         "Football-Data.org",names=(m["home_team"],m["away_team"]))
 
+    def prepare(self,matches):
+        self.af.prepare(matches)
+
     def match(self,m):
         kickoff=dt(m["kickoff"])
         h,a=teamkey(m["home_team"]),teamkey(m["away_team"])
@@ -280,7 +285,9 @@ class History:
                 result=forecast(self.csv_history(code),h,a,min(kickoff,self.now),"Football-Data.co.uk",strict_date=True,names=(m["home_team"],m["away_team"]))
                 if result["model_status"]=="ready":return result
                 if partial is None:partial=result
-        return partial or unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
+        af=self.af.forecast(m,min(kickoff,self.now))
+        if af and af["model_status"]=="ready":return af
+        return partial or af or unavailable("Geçmiş veri kaynağında doğrulanmış maç eşleşmesi yok.")
 
 def unavailable(reason,home=None,away=None):
     return dict(model_status="insufficient",model_reason=reason,history_home=home,history_away=away,
