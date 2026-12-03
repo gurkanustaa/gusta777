@@ -20,3 +20,5 @@
 .day-row th{position:static;background:#16334a;color:var(--text);font-size:15px;text-transform:none;letter-spacing:0;padding:16px}
 .league-row th{position:static;background:#12243a;color:var(--blue);font-size:13px;text-transform:none;letter-spacing:0;padding:12px 16px}
 @media(max-width:760px){.fixture-filters{gap:9px}.fixture-filters label{flex-basis:100%}.fixture-league{padding-left:8px;padding-right:8px}.day-heading{font-size:18px}.fixture-league .card{padding:14px}.fixture-league summary{font-size:14px}}
+
+.history-details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.history-details summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:700}.history-team{margin-top:16px}.history-team p{line-height:1.5}.history-table{min-width:450px}.history-table th,.history-table td{padding:8px 10px;font-size:12px}.history-table th{position:static}.match-top .badge{white-space:normal;max-width:46%;text-align:center}
