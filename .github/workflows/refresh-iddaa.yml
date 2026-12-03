@@ -6,12 +6,17 @@ on:
     branches: ["main"]
     paths:
       - "scripts/build_site_data.py"
+      - "scripts/history_model.py"
       - ".github/workflows/refresh-iddaa.yml"
   schedule:
     - cron: "23 */2 * * *"
 
 permissions:
   contents: write
+
+concurrency:
+  group: refresh-iddaa
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -28,8 +33,12 @@ jobs:
       - name: Install
         run: pip install requests
 
+      - name: Test history model
+        run: python scripts/history_model.py
+
       - name: Build current iddaa bulletin
         env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
           IDDAA_HORIZON_HOURS: "48"
           IDDAA_MAX_EVENTS: "120"
         run: python scripts/build_site_data.py
@@ -44,4 +53,5 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh iddaa bulletin data"
+          git pull --rebase origin main
           git push
