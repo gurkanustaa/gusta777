@@ -1,0 +1,61 @@
+name: Verify API-Football subscription
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/verify-api-football.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify account and current-season access
+        env:
+          API_FOOTBALL_TOKEN: ${{ secrets.API_FOOTBALL_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,urllib.error
+          from datetime import datetime,timezone
+          token=os.environ.get("API_FOOTBALL_TOKEN","").strip()
+          if not token:
+              raise SystemExit("API-Football secret missing")
+          def get(endpoint,params=None):
+              url="https://v3.football.api-sports.io/"+endpoint
+              if params:url+="?"+urllib.parse.urlencode(params)
+              req=urllib.request.Request(url,headers={"x-apisports-key":token})
+              try:
+                  with urllib.request.urlopen(req,timeout=20) as res:
+                      data=json.load(res)
+                      print(endpoint,"HTTP",res.status)
+              except urllib.error.HTTPError as e:
+                  raise SystemExit("API-Football HTTP "+str(e.code))
+              except (OSError,ValueError):
+                  raise SystemExit("API-Football request failed")
+              if data.get("errors"):
+                  errors=data["errors"]
+                  print("Provider error category:", "plan restriction" if isinstance(errors,dict) and "plan" in errors else "request rejected")
+                  raise SystemExit(1)
+              return data.get("response")
+          status=get("status")
+          subscription=status.get("subscription") or {}
+          quota=status.get("requests") or {}
+          plan=str(subscription.get("plan","")).lower()
+          print("Verified plan:",plan if plan in {"free","pro","ultra","mega"} else "other/unknown")
+          print("Subscription active:",subscription.get("active"))
+          print("Daily limit:",quota.get("limit_day"),"| Used:",quota.get("current"))
+          now=datetime.now(timezone.utc)
+          season=now.year-(now.month<7)
+          rows=get("fixtures",{"league":39,"season":season,"status":"FT"})
+          print("Premier League season:",season,"| Finished matches:",len(rows))
+          print("Halftime scores:",sum(all(type((x.get("score",{}).get("halftime") or {}).get(k)) is int for k in ("home","away")) for x in rows))
+          if not rows:raise SystemExit("No current-season finished matches returned")
+          PY
