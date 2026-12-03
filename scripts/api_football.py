@@ -19,7 +19,7 @@ def name_parts(value):
     k=re.sub(r"\b(?:utd)\b","united",k)
     k=re.sub(r"\b(?:rov)\b","rovers",k)
     k=re.sub(r"\b(?:club deportivo|deportivo club|football club|sport club|scsc|club|cd|nk|hnk|kf|ac|af|sk|pfc)\b"," ",k)
-    k=" ".join(k.split())
+    k=teamkey(" ".join(k.split()))
     return ALIASES.get(k,k)
 
 def category(value):
