@@ -13,7 +13,7 @@ function dayKey(value){const d=new Date(value);if(!value||!Number.isFinite(d.get
 function dayLabel(k){if(k==='unknown')return 'Tarihi bilinmeyen maçlar';const label=new Intl.DateTimeFormat('tr-TR',{timeZone:tz,day:'numeric',month:'long',year:'numeric',weekday:'long'}).format(new Date(k+'T12:00:00Z'));const today=dayKey(new Date());const tomorrow=dayKey(new Date(Date.now()+86400000));return (k===today?'Bugün · ':k===tomorrow?'Yarın · ':'')+label;}
 const leagueOf=m=>m.league||'Diğer';
 function groupBy(ms,key){const result=new Map();for(const m of ms){const k=key(m);if(!result.has(k))result.set(k,[]);result.get(k).push(m);}return result;}
-function groups(ms){const sorted=[...ms].sort((a,b)=>(Date.parse(a.kickoff)||Infinity)-(Date.parse(b.kickoff)||Infinity));return [...groupBy(sorted,m=>dayKey(m.kickoff))].sort(([a],[b])=>document.body.dataset.page==='archive'?b.localeCompare(a):a.localeCompare(b)).map(([day,rows])=>({day,rows,leagues:[...groupBy(rows,leagueOf)].sort(([a],[b])=>a.localeCompare(b,'tr'))}));}
+function groups(ms){const sorted=[...ms].sort((a,b)=>(Date.parse(a.kickoff)||Infinity)-(Date.parse(b.kickoff)||Infinity));return [...groupBy(sorted,m=>dayKey(m.kickoff))].sort(([a],[b])=>document.body.dataset.page==='archive'?b.localeCompare(a):a.localeCompare(b)).map(([day,rows])=>({day,rows}));}
 function filters(d){const ms=d.matches||[];const target=q('#matches')||q('#match-stats')?.closest('.table-wrap');if(!target)return;const dates=[...new Set(ms.map(m=>dayKey(m.kickoff)))].sort();const panel=document.createElement('div');panel.className='fixture-filters';panel.innerHTML='<label>Tarih<select id="date-filter"><option value="">Tüm günler</option>'+dates.map(k=>'<option value="'+esc(k)+'">'+esc(dayLabel(k))+' ('+ms.filter(m=>dayKey(m.kickoff)===k).length+')</option>').join('')+'</select></label><label>Lig<select id="league-filter"></select></label><button type="button" id="reset-filters">Tümünü göster</button><span id="filter-count" aria-live="polite"></span>';target.before(panel);const day=q('#date-filter'),league=q('#league-filter');function leagues(){const prev=league.value;const subset=ms.filter(m=>!day.value||dayKey(m.kickoff)===day.value);const names=[...new Set(subset.map(leagueOf))].sort((a,b)=>a.localeCompare(b,'tr'));league.innerHTML='<option value="">Tüm ligler</option>'+names.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' ('+subset.filter(m=>leagueOf(m)===k).length+')</option>').join('');if(names.includes(prev))league.value=prev;}function refresh(){const rows=ms.filter(m=>(!day.value||dayKey(m.kickoff)===day.value)&&(!league.value||leagueOf(m)===league.value));q('#filter-count').textContent=rows.length+' / '+ms.length+' maç';if(q('#matches'))renderMatches(rows);if(q('#bulletin-stats'))renderStats(d,rows);}day.addEventListener('change',()=>{leagues();refresh()});league.addEventListener('change',refresh);q('#reset-filters').addEventListener('click',()=>{day.value='';league.value='';leagues();refresh()});leagues();refresh();}
 
 
@@ -62,7 +62,7 @@ function renderMeta(d){
 function renderMatches(ms){
  const root=q('#matches');root.classList.remove('grid');root.classList.add('fixture-groups');
  if(!ms.length){root.innerHTML='<div class="card empty">Seçilen kategoride maç bulunamadı.</div>';return}
- root.innerHTML=groups(ms).map(g=>`<section class="fixture-day"><h3 class="day-heading">${esc(dayLabel(g.day))}<span>${g.rows.length} maç</span></h3>${g.leagues.map(([name,rows])=>`<details class="fixture-league" open><summary><strong>${esc(name)}</strong><span>${rows.length} maç</span></summary><div class="grid">${rows.map(renderCard).join('')}</div></details>`).join('')}</section>`).join('');
+ root.innerHTML=groups(ms).map(g=>`<section class="fixture-day"><h3 class="day-heading">${esc(dayLabel(g.day))}<span>${g.rows.length} maç</span></h3><div class="grid">${g.rows.map(renderCard).join('')}</div></section>`).join('');
 }
 function renderHistory(h){if(!h||!h.matches)return '<p class="muted">Doğrulanmış geçmiş maç yok.</p>';return `<div class="history-team"><strong>${esc(h.team)} · ${h.matches}/10 maç</strong><p class="muted">G ${h.wins} · B ${h.draws} · M ${h.losses} | Form: ${esc(h.form)}</p><p class="muted">Ağırlıklı gol: ${h.gf_avg==null?'-':Number(h.gf_avg).toFixed(2)} / ${h.ga_avg==null?'-':Number(h.ga_avg).toFixed(2)} · 2,5 Üst ${pct(h.over_rate)} · İY KG ${pct(h.fh_rate)} · 2Y KG ${pct(h.sh_rate)}</p><div class="table-wrap"><table class="history-table"><thead><tr><th>Tarih</th><th>Rakip</th><th>Saha</th><th>İY</th><th>MS</th></tr></thead><tbody>${(h.recent||[]).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.opponent)}</td><td>${esc(r.venue)}</td><td>${r.hf==null?'-':esc(r.hf+'-'+r.ha)}</td><td>${esc(r.gf+'-'+r.ga)}</td></tr>`).join('')}</tbody></table></div></div>`;}
 function renderCard(m){
@@ -98,7 +98,7 @@ function renderStats(d,rows){
   ['Ort. 2Y KG',pct(b.second_half_btts_avg)]
  ].map(([k,v])=>`<div class="stat"><div class="n">${esc(v??'-')}</div><div class="k">${esc(k)}</div></div>`).join('');
 
- q('#match-stats').innerHTML=rows.length?groups(rows).map(g=>`<tr class="day-row"><th colspan="9">${esc(dayLabel(g.day))} · ${g.rows.length} maç</th></tr>${g.leagues.map(([name,ms])=>`<tr class="league-row"><th colspan="9">${esc(name)} · ${ms.length} maç</th></tr>${ms.map(m=>`<tr>
+ q('#match-stats').innerHTML=rows.length?groups(rows).map(g=>`<tr class="day-row"><th colspan="9">${esc(dayLabel(g.day))} · ${g.rows.length} maç</th></tr>${g.rows.map(m=>`<tr>
   <td><strong>${esc(m.league||'-')}</strong></td>
   <td>${esc(m.home_team)}<br><span class="muted">vs ${esc(m.away_team)}</span><br><span class="muted">${esc(m.model_status==='ready'?'Geçmiş: '+m.history_source:'Yetersiz geçmiş veri')}</span></td>
   <td>${esc(turkeyDate(m.kickoff))}</td>
@@ -108,7 +108,7 @@ function renderStats(d,rows){
   <td><span class="pill">${pct(m.model_status==='ready'?m.over_2_5:null)}</span></td>
   <td>${pct(m.model_status==='ready'?m.first_half_btts:null)}</td>
   <td>${pct(m.model_status==='ready'?m.second_half_btts:null)}</td>
- </tr>`).join('')}`).join('')}`).join(''):'<tr><td colspan="9" class="empty">Seçilen kategoride maç bulunamadı.</td></tr>';
+ </tr>`).join('')}`).join(''):'<tr><td colspan="9" class="empty">Seçilen kategoride maç bulunamadı.</td></tr>';
 }
 load();
 })();
