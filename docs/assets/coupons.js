@@ -31,9 +31,9 @@ function updateLeagues(){optionList($("coupon-league"),[...new Set(options.filte
 const checks=()=>[...document.querySelectorAll('input[name="coupon-choice"]')];
 const selected=()=>checks().filter(el=>el.checked).map(el=>el.value);
 function updateCount(){const day=$("coupon-date").value,league=$("coupon-league").value,n=filteredOptions.filter(o=>o.day===day&&(!league||o.league===league)).reduce((a,o)=>a+Number(o.count),0);$("eligible-count").textContent=busy?"Veriler güncelleniyor…":!selected().length?"En az bir tahmin türü seç.":n?Math.min(10,n)+" maç kaydedilecek · En yüksek model olasılığı":"Seçilen filtrelere uygun tahmin yok.";$("create-coupon").disabled=busy||!selected().length||n===0;for(const el of [...checks(),$("choices-all"),$("choices-none"),$("coupon-date"),$("coupon-league"),...document.querySelectorAll(".coupon-delete")])el.disabled=busy;}
-const names={result:"Maç sonucu",over_2_5:"2,5 gol",first_half_btts:"İY KG",second_half_btts:"2Y KG"};
+const names={result:"Maç sonucu",over_2_5:"2,5 gol",first_half_btts:"İY KG",second_half_btts:"2Y KG",btts:"MS KG",total_goals:"Toplam gol"};
 const states={correct:"Doğru",wrong:"Yanlış",pending:"Bekliyor",void:"İptal",unavailable:"Yarı skoru eksik"};
-function label(d){return (names[d.market]||d.market)+": "+(d.market==="result"?d.selection:d.market==="over_2_5"?(d.selection==="yes"?"Üst":"Alt"):(d.selection==="yes"?"Var":"Yok"))}
+function label(d){return (names[d.market]||d.market)+": "+(d.market==="result"?d.selection:d.market==="total_goals"?d.selection+" gol":d.market==="over_2_5"?(d.selection==="yes"?"Üst":"Alt"):(d.selection==="yes"?"Var":"Yok"))}
 function sortCouponRows(rows,key="kickoff",direction="asc",predictionLabel=d=>d.market, stateLabel=d=>d.state){
  const text=(a,b)=>String(a??"").localeCompare(String(b??""),"tr",{numeric:true,sensitivity:"base"});
  const time=(a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff);

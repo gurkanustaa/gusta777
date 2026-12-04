@@ -48,11 +48,11 @@ async function load(){
   const d=await r.json();
   renderMeta(d);
   const archivePage=document.body.dataset.page==='archive';
-  const all=d.matches||[];
+  const all=(d.matches||[]).filter(m=>!d.scope_enabled||m.scope_active===true);
   let lastKey='';
   function sync(){
     const now=Date.now();
-    const past=new Map((d.archive||[]).map(m=>[String(m.match_id),m]));
+    const past=new Map((d.archive||[]).filter(m=>!d.scope_enabled||m.scope_active===true).map(m=>[String(m.match_id),m]));
     for(const m of all)if(Date.parse(m.kickoff)<=now&&!past.has(String(m.match_id)))past.set(String(m.match_id),m);
     const rows=archivePage?[...past.values()]:all.filter(m=>Date.parse(m.kickoff)>now&&!past.has(String(m.match_id)));
     const key=rows.map(m=>m.match_id).join(',');
@@ -69,7 +69,7 @@ async function load(){
   setInterval(sync,1000);
  }catch(e){
   const m=q('#matches');if(m)m.innerHTML='<div class="card empty">Veri dosyası yüklenemedi.</div>';
-  const t=q('#match-stats');if(t)t.innerHTML='<tr><td colspan="9" class="empty">İstatistik verisi yüklenemedi.</td></tr>';
+  const t=q('#match-stats');if(t)t.innerHTML='<tr><td colspan="12" class="empty">İstatistik verisi yüklenemedi.</td></tr>';
  }
 }
 
@@ -88,7 +88,7 @@ function renderMatches(ms){
  if(!ms.length){root.innerHTML='<div class="card empty">Seçilen kategoride maç bulunamadı.</div>';return}
  root.innerHTML=groups(ms).map(g=>`<section class="fixture-day"><h3 class="day-heading">${esc(dayLabel(g.day))}<span>${g.rows.length} maç</span></h3><div class="grid">${g.rows.map(renderCard).join('')}</div></section>`).join('');
 }
-function renderHistory(h){if(!h||!h.matches)return '<p class="muted">Doğrulanmış geçmiş maç yok.</p>';return `<div class="history-team"><strong>${esc(h.team)} · ${h.matches}/10 maç</strong><p class="muted">G ${h.wins} · B ${h.draws} · M ${h.losses} | Form: ${esc(h.form)}</p><p class="muted">Ağırlıklı gol: ${h.gf_avg==null?'-':Number(h.gf_avg).toFixed(2)} / ${h.ga_avg==null?'-':Number(h.ga_avg).toFixed(2)} · 2,5 Üst ${pct(h.over_rate)} · İY KG ${pct(h.fh_rate)} · 2Y KG ${pct(h.sh_rate)}</p><div class="table-wrap"><table class="history-table"><thead><tr><th>Tarih</th><th>Rakip</th><th>Saha</th><th>İY</th><th>MS</th></tr></thead><tbody>${(h.recent||[]).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.opponent)}</td><td>${esc(r.venue)}</td><td>${r.hf==null?'-':esc(r.hf+'-'+r.ha)}</td><td>${esc(r.gf+'-'+r.ga)}</td></tr>`).join('')}</tbody></table></div></div>`;}
+function renderHistory(h){if(!h||!h.matches)return '<p class="muted">Doğrulanmış geçmiş maç yok.</p>';return `<div class="history-team"><strong>${esc(h.team)} · ${h.matches}/10 maç</strong><p class="muted">G ${h.wins} · B ${h.draws} · M ${h.losses} | Form: ${esc(h.form)}</p><p class="muted">Ağırlıklı gol: ${h.gf_avg==null?'-':Number(h.gf_avg).toFixed(2)} / ${h.ga_avg==null?'-':Number(h.ga_avg).toFixed(2)} · 2,5 Üst ${pct(h.over_rate)} · MS KG ${pct(h.btts_rate)} · İY KG ${pct(h.fh_rate)} · 2Y KG ${pct(h.sh_rate)}</p><div class="table-wrap"><table class="history-table"><thead><tr><th>Tarih</th><th>Rakip</th><th>Saha</th><th>İY</th><th>MS</th></tr></thead><tbody>${(h.recent||[]).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.opponent)}</td><td>${esc(r.venue)}</td><td>${r.hf==null?'-':esc(r.hf+'-'+r.ha)}</td><td>${esc(r.gf+'-'+r.ga)}</td></tr>`).join('')}</tbody></table></div></div>`;}
 function renderCard(m){
   const odds=m.iddaa_odds||{};const market=m.market||{};const ready=m.model_status==='ready';
   return `<article class="card">
@@ -102,6 +102,12 @@ function renderCard(m){
    </div>
    <div class="featured-prob ${cls(m.over_2_5)}"><div><div class="label">2,5 Üst Gol Olasılığı</div><div class="hint">İddaa Üst oranı: ${fmtOdd(odds.over_2_5)}</div></div><div class="value">${pct(m.model_status==='ready'?m.over_2_5:null)}</div></div>
    <div class="kg-grid">
+    <div class="kg ${cls(m.btts)}"><div class="label">Maç Geneli KG Var</div><div class="value">${pct(ready?m.btts:null)}</div></div>
+    <div class="kg ${cls(typeof m.btts==='number'?1-m.btts:null)}"><div class="label">Maç Geneli KG Yok</div><div class="value">${pct(ready&&typeof m.btts==='number'?1-m.btts:null)}</div></div>
+   </div>
+   <div class="confidence"><span>Beklenen toplam gol</span><strong>${ready&&typeof m.expected_total_goals==='number'?m.expected_total_goals.toFixed(2).replace('.',','):'—'}</strong></div>
+   <div class="prob-row" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['0-1','2-3','4-5','6+'].map(k=>`<div class="prob"><span>${k} gol</span><strong>${pct(ready?m.total_goals?.[k]:null)}</strong></div>`).join('')}</div>
+   <div class="kg-grid">
     <div class="kg ${cls(m.first_half_btts)}"><div class="label">İlk Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.first_half_btts:null)}</div></div>
     <div class="kg ${cls(m.second_half_btts)}"><div class="label">2. Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.second_half_btts:null)}</div></div>
    </div>
@@ -114,15 +120,15 @@ function renderCard(m){
 
 function renderStats(d,rows){
  const avg=k=>{const v=rows.filter(m=>m.model_status==='ready').map(m=>m[k]).filter(x=>typeof x==='number'&&Number.isFinite(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
- const b={matches:rows.length,leagues:new Set(rows.map(leagueOf)).size,over_2_5_avg:avg('over_2_5'),second_half_btts_avg:avg('second_half_btts')};
+ const b={matches:rows.length,leagues:new Set(rows.map(leagueOf)).size,over_2_5_avg:avg('over_2_5'),second_half_btts_avg:avg('second_half_btts'),btts_avg:avg('btts'),total_avg:avg('expected_total_goals')};
  q('#bulletin-stats').innerHTML=[
   ['Bülten Maçı',b.matches],
   ['Model kapsamı',rows.filter(m=>m.model_status==='ready').length+' / '+rows.length],
   ['Ort. 2,5 Üst',pct(b.over_2_5_avg)],
-  ['Ort. 2Y KG',pct(b.second_half_btts_avg)]
+  ['Ort. 2Y KG',pct(b.second_half_btts_avg)],['Ort. MS KG',pct(b.btts_avg)],['Ort. beklenen gol',b.total_avg==null?'—':b.total_avg.toFixed(2).replace('.',',')]
  ].map(([k,v])=>`<div class="stat"><div class="n">${esc(v??'-')}</div><div class="k">${esc(k)}</div></div>`).join('');
 
- q('#match-stats').innerHTML=rows.length?groups(rows).map(g=>`<tr class="day-row"><th colspan="9">${esc(dayLabel(g.day))} · ${g.rows.length} maç</th></tr>${g.rows.map(m=>`<tr>
+ q('#match-stats').innerHTML=rows.length?groups(rows).map(g=>`<tr class="day-row"><th colspan="12">${esc(dayLabel(g.day))} · ${g.rows.length} maç</th></tr>${g.rows.map(m=>`<tr>
   <td><strong class="league-inline">${leagueLabel(m.league)}</strong></td>
   <td>${esc(m.home_team)}<br><span class="muted">vs ${esc(m.away_team)}</span><br><span class="muted">${esc(m.model_status==='ready'?'Geçmiş: '+m.history_source:'Yetersiz geçmiş veri')}</span></td>
   <td>${esc(turkeyDate(m.kickoff))}</td>
@@ -130,9 +136,12 @@ function renderStats(d,rows){
   <td>${pct(m.model_status==='ready'?m.draw:null)}</td>
   <td>${pct(m.model_status==='ready'?m.away_win:null)}</td>
   <td><span class="pill">${pct(m.model_status==='ready'?m.over_2_5:null)}</span></td>
+  <td>${pct(m.model_status==='ready'?m.btts:null)}</td>
+  <td>${m.model_status==='ready'&&typeof m.expected_total_goals==='number'?m.expected_total_goals.toFixed(2).replace('.',','):'—'}</td>
+  <td>${m.model_status==='ready'&&m.total_goals?['0-1','2-3','4-5','6+'].map(k=>k+': '+pct(m.total_goals[k])).join(' · '):'—'}</td>
   <td>${pct(m.model_status==='ready'?m.first_half_btts:null)}</td>
   <td>${pct(m.model_status==='ready'?m.second_half_btts:null)}</td>
- </tr>`).join('')}`).join(''):'<tr><td colspan="9" class="empty">Seçilen kategoride maç bulunamadı.</td></tr>';
+ </tr>`).join('')}`).join(''):'<tr><td colspan="12" class="empty">Seçilen kategoride maç bulunamadı.</td></tr>';
 }
 load();
 })();
