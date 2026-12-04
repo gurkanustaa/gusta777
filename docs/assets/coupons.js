@@ -1,0 +1,43 @@
+(() => {
+"use strict";
+const BASE="https://wegygsyourlsrkymwxlv.supabase.co", KEY="sb_publishable_stZVg1mXS6evmKg66C9hrQ_6JpOpoNK";
+const STORAGE="football-coupon-session-v1", $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=v=>new Intl.NumberFormat("tr-TR",{style:"percent",maximumFractionDigits:1}).format(v);
+const dt=v=>new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"short",timeStyle:"short"}).format(new Date(v));
+let session=null, refreshing=null, options=[], busy=false, generation=0;
+try{session=JSON.parse(sessionStorage.getItem(STORAGE)||"null")}catch(e){}
+function setSession(s){session=s;try{if(s)sessionStorage.setItem(STORAGE,JSON.stringify(s));else sessionStorage.removeItem(STORAGE)}catch(e){}}
+function message(t){$("coupon-message").textContent=t||""}
+async function request(path,body,token){
+ const headers={apikey:KEY,"Content-Type":"application/json"};
+ if(token)headers.Authorization="Bearer "+token;
+ const r=await fetch(BASE+path,{method:"POST",headers,body:JSON.stringify(body||{})});
+ const raw=await r.text();let data;try{data=JSON.parse(raw)}catch(e){data=null}
+ if(!r.ok){const error=new Error(data?.message||data?.msg||("HTTP "+r.status));error.status=r.status;throw error}return data;
+}
+function saveAuth(a){setSession({access_token:a.access_token,refresh_token:a.refresh_token,expires_at:a.expires_at||Math.floor(Date.now()/1000)+(a.expires_in||3600),email:a.user?.email||session?.email||""})}
+async function access(){
+ if(!session)throw new Error("Giriş yapmalısın.");
+ if(session.expires_at>Date.now()/1000+60)return session.access_token;
+ if(!refreshing){const g=generation;refreshing=request("/auth/v1/token?grant_type=refresh_token",{refresh_token:session.refresh_token}).then(a=>{if(g!==generation)throw new Error("Oturum kapatıldı");saveAuth(a);return session.access_token}).catch(e=>{if(g===generation){setSession(null);show();}throw e}).finally(()=>{refreshing=null})}return refreshing;
+}
+async function rpc(name,args={}){const token=await access();try{return await request("/rest/v1/rpc/"+name,args,token)}catch(e){if(e.status===401){generation++;setSession(null);show();throw new Error("Oturum süresi doldu, yeniden giriş yap.")}throw e}}
+function show(){$("login-form").hidden=!!session;$("coupon-app").hidden=!session;$("account-label").textContent=session?.email||"";if(!session){$("coupon-list").replaceChildren();options=[]}}
+function optionList(el,values,all){const prev=el.value;el.replaceChildren();if(all)el.add(new Option("Tüm ligler",""));for(const v of values)el.add(new Option(v,v));if([...el.options].some(o=>o.value===prev))el.value=prev;}
+function updateLeagues(){optionList($("coupon-league"),[...new Set(options.filter(o=>o.day===$("coupon-date").value).map(o=>o.league))].sort((a,b)=>a.localeCompare(b,"tr")),true);updateCount()}
+function updateCount(){const day=$("coupon-date").value,league=$("coupon-league").value,n=options.filter(o=>o.day===day&&(!league||o.league===league)).reduce((a,o)=>a+Number(o.count),0);$("eligible-count").textContent=n? n+" uygun maç · "+Math.min(10,n)+" tahmin kaydedilecek.":"Uygun tahmin yok. Veri güncellemesi gerekebilir.";$("create-coupon").disabled=busy||n===0}
+const names={result:"Maç sonucu",over_2_5:"2,5 gol",first_half_btts:"İY KG",second_half_btts:"2Y KG"};
+const states={correct:"Doğru",wrong:"Yanlış",pending:"Bekliyor",void:"İptal",unavailable:"Yarı skoru eksik"};
+function label(d){return (names[d.market]||d.market)+": "+(d.market==="result"?d.selection:d.market==="over_2_5"?(d.selection==="yes"?"Üst":"Alt"):(d.selection==="yes"?"Var":"Yok"))}
+function card(c){const a=c.details||[],n=a.length,count=k=>a.filter(x=>x.state===k).length,ok=count("correct"),bad=count("wrong"),wait=count("pending"),excluded=count("void")+count("unavailable");
+ const metrics=[["Doğru",ok,"correct"],["Yanlış",bad,"wrong"],["Bekleyen",wait,"pending"],["Hariç",excluded,"void"],["Başarı",ok+bad?pct(ok/(ok+bad)):"—",""]];
+ return '<article class="card coupon-card"><h3>Kupon #'+esc(c.id.slice(0,8))+'</h3><div class="coupon-sub">'+esc(dt(c.created_at))+' · '+esc(c.match_date)+' · '+esc(c.league_filter||"Tüm ligler")+' · '+n+' maç'+(n<10?' (10 maçtan az uygun veri)':'')+'</div><div class="coupon-metrics">'+metrics.map(([k,v,s])=>'<div class="coupon-metric"><small>'+k+'</small><strong class="coupon-'+s+'">'+esc(v)+'</strong></div>').join("")+'</div><div class="coupon-bar">'+[["correct",ok],["wrong",bad],["pending",wait],["void",excluded]].map(([s,v])=>'<span class="coupon-'+s+'" style="width:'+(n?100*v/n:0)+'%"></span>').join("")+'</div><div class="table-wrap"><table><thead><tr><th>Maç / Lig</th><th>TSİ</th><th>Tahmin</th><th>Olasılık</th><th>MS / İY</th><th>Durum</th></tr></thead><tbody>'+a.map(d=>'<tr><td><strong>'+esc(d.home_team)+' – '+esc(d.away_team)+'</strong><div class="coupon-sub">'+esc(d.league)+'</div></td><td>'+esc(dt(d.kickoff))+'</td><td>'+esc(label(d))+'</td><td>'+pct(Number(d.probability))+'</td><td>'+esc(d.score||"—")+' / '+esc(d.half_score||"—")+'</td><td class="coupon-'+esc(d.state)+'">'+esc(states[d.state]||d.state)+'</td></tr>').join("")+'</tbody></table></div></article>';
+}
+async function refresh(){if(!session||busy)return;const g=generation;busy=true;updateCount();try{const [o,c]=await Promise.all([rpc("football_coupon_options"),rpc("football_list_coupons")]);if(g!==generation)return;options=Array.isArray(o)?o:[];optionList($("coupon-date"),[...new Set(options.map(x=>x.day))].sort(),false);updateLeagues();$("coupon-list").innerHTML=c.length?c.map(card).join(""):'<div class="card coupon-card">Henüz kayıtlı kupon yok.</div>';message("")}catch(e){if(g===generation)message("Veri alınamadı: "+e.message)}finally{busy=false;updateCount()}}
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;message("");try{const a=await request("/auth/v1/token?grant_type=password",{email:$("email").value.trim(),password:$("password").value});generation++;saveAuth(a);$("password").value="";show();await refresh()}catch(err){message("Giriş başarısız: "+err.message)}finally{b.disabled=false}});
+$("signout").addEventListener("click",async()=>{const token=session?.access_token;generation++;setSession(null);show();message("");if(token)try{await request("/auth/v1/logout?scope=local",{},token)}catch(e){message("Yerel oturum kapatıldı; sunucu çıkışı doğrulanamadı.")}});
+$("coupon-date").addEventListener("change",updateLeagues);$("coupon-league").addEventListener("change",updateCount);
+$("coupon-form").addEventListener("submit",async e=>{e.preventDefault();if(busy||!session)return;busy=true;updateCount();const g=generation;let saved=false;try{await rpc("football_create_coupon",{p_day:$("coupon-date").value,p_league:$("coupon-league").value||null});saved=true}catch(err){if(g===generation)message("Kupon oluşturulamadı: "+err.message)}finally{busy=false;updateCount()}if(saved&&g===generation){await refresh();message("Kupon PostgreSQL'e kaydedildi.")}});
+$("refresh-coupons").addEventListener("click",refresh);show();if(session)refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);
+})();
