@@ -145,3 +145,29 @@ body.fixed-shell{height:100vh;height:100dvh;min-height:0;display:flex;flex-direc
 .fixed-footer .footer-copyright{text-align:center;font-weight:700;color:var(--accent);margin-top:5px;font-size:12px}
 @media(max-width:760px){.fixed-shell>.fixed-footer{font-size:10px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.fixed-footer .footer-copyright{font-size:11px;margin-top:4px}.fixed-shell>.topbar .nav{flex-wrap:wrap}.fixed-shell>.topbar .navlinks{flex-wrap:wrap}.fixed-shell>main{scrollbar-gutter:auto}}
 @media(max-height:420px){body.fixed-shell{height:auto;min-height:100vh;overflow:auto}.fixed-shell>main{overflow:visible}.fixed-shell>.topbar{position:sticky;top:0}.fixed-shell>.fixed-footer{position:sticky;bottom:0}}
+
+/* Shared header authentication, kept outside the scrolling content area. */
+[hidden]{display:none!important}
+.header-account{position:relative;flex:0 0 auto;max-width:220px;margin-left:auto;color:var(--navy,#253b66)}
+.header-account-toggle{display:flex;align-items:center;gap:7px;min-height:40px;padding:7px 10px;border:1px solid #dec97f;background:rgba(255,254,248,.85);border-radius:12px;cursor:pointer;font-size:13px;font-weight:700;list-style:none}
+.header-account-toggle::-webkit-details-marker{display:none}
+.header-account-toggle::marker{content:""}
+.header-user-icon,.header-user-chevron{flex:none}
+.header-user-icon{padding:3px;width:30px;height:30px;background:#f3e4ad;border-radius:50%}
+.header-account.is-signed-in .header-user-icon{color:#267343;background:#e1efdf}
+#header-user-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+.header-account[open] .header-user-chevron{transform:rotate(180deg)}
+.header-account-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(310px,calc(100vw - 24px));max-height:min(400px,65dvh);overflow:auto;padding:16px;box-sizing:border-box;border:1px solid #d9deea;border-radius:14px;background:#fffefa;box-shadow:0 12px 35px rgba(37,59,102,.18);z-index:40}
+.header-login-form,#header-signed-in{display:grid;gap:11px}
+.header-login-form label{display:grid;gap:5px;font-size:12px;font-weight:600}
+.header-login-form input{width:100%;min-width:0;padding:10px;border:1px solid #b5c0d0;border-radius:8px;background:#fff;color:#253b66;font:inherit;font-size:14px}
+.header-account-popover button{border:0;border-radius:8px;background:#253b66;color:#fff;font:inherit;font-size:13px;font-weight:700;padding:10px;cursor:pointer}
+.header-account-popover button:disabled{opacity:.55;cursor:wait}
+#header-account-name,#header-account-email{overflow-wrap:anywhere}
+#header-account-email{color:var(--muted)}
+#header-signout{background:#f9e8e7;color:#a62c38}
+#header-auth-message{font-size:12px;color:#a24747;margin:8px 0 0;overflow-wrap:anywhere}
+#header-auth-message:empty{display:none}
+.header-account-toggle:focus-visible,.header-account-popover button:focus-visible,.header-login-form input:focus-visible{outline:2px solid #526c96;outline-offset:2px}
+.coupon-login-notice{padding:18px 20px}.coupon-login-notice p{margin-bottom:0;color:var(--muted)}
+@media(max-width:950px){.fixed-shell>.topbar .nav{flex-wrap:wrap;gap:8px}.fixed-shell>.topbar .brand{order:0}.fixed-shell>.topbar .header-account{order:1}.fixed-shell>.topbar .navlinks{order:2;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.fixed-shell>.topbar .navlinks a{white-space:nowrap}.header-account-toggle{min-height:34px;padding:4px 7px}.header-user-icon{width:26px;height:26px}#header-user-name{max-width:100px}}
