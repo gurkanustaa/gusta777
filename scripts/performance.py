@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 from api_football import match_fixture
 
 TZ=ZoneInfo("Europe/Istanbul")
-MARKETS=("result","over_2_5","first_half_btts","second_half_btts","score")
+MARKETS=("result","over_2_5","first_half_btts","second_half_btts","btts","total_goals","score")
 def pair(score):
     if not isinstance(score,dict):return None
     h,a=score.get("home"),score.get("away")
@@ -24,15 +24,18 @@ def settle(m,f):
     h,a=ft
     actual={"result":"1" if h>a else "2" if a>h else "X","over_2_5":h+a>=3,
             "first_half_btts":bool(ht[0] and ht[1]) if ht else None,
-            "second_half_btts":h>ht[0] and a>ht[1] if ht else None,"score":f"{h}-{a}"}
+            "second_half_btts":h>ht[0] and a>ht[1] if ht else None,"btts":h>0 and a>0,"total_goals":"0-1" if h+a<=1 else "2-3" if h+a<=3 else "4-5" if h+a<=5 else "6+","score":f"{h}-{a}"}
     predicted={}
     if m.get("model_status")=="ready":
         probs=[m.get(k) for k in ("home_win","draw","away_win")]
         if all(type(p) in (float,int) and 0<=p<=1 for p in probs):
             predicted["result"]=("1","X","2")[max(range(3),key=lambda i:probs[i])]
-        for k in MARKETS[1:4]:
+        for k in MARKETS[1:5]:
             p=m.get(k)
             if type(p) in (float,int) and 0<=p<=1:predicted[k]=p>=.5
+        bands=m.get("total_goals")
+        if isinstance(bands,dict) and bands and all(type(v) in (int,float) and 0<=v<=1 for v in bands.values()):
+            predicted["total_goals"]=max(bands,key=bands.get)
         if m.get("predicted_score"):predicted["score"]=m["predicted_score"]
     checks={k:{"prediction":v,"actual":actual[k],"correct":v==actual[k]} for k,v in predicted.items() if actual[k] is not None}
     return {"status":"finished","source":"API-Football","score":actual["score"],"half_score":f"{ht[0]}-{ht[1]}" if ht else None,"checks":checks}

@@ -5,10 +5,11 @@ from pathlib import Path
 import requests
 
 FIELDS=("match_id","api_fixture_id","league","home_team","away_team","kickoff","model_status",
-        "home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts","predicted_score","settlement")
+        "home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts","predicted_score","settlement","api_league_id","scope_active","btts","expected_total_goals","total_goals")
 
 def payload(data):
-    rows=[]
+    history_file=Path("data/history_sync.json")
+    rows=json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
     for key in ("archive","matches"):
         for match in data.get(key,[]):
             row={k:match[k] for k in FIELDS if k in match}

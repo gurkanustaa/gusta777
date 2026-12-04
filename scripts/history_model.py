@@ -17,7 +17,7 @@ from api_football import ApiFootball, selftest_matching
 
 UTC = timezone.utc
 WEIGHTS = (20,16,14,12,10,8,7,5,4,4)
-KEYS = ("home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts")
+KEYS = ("home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts","btts","expected_total_goals","total_goals")
 MIN_MATCHES = 1
 
 def key(s):
@@ -369,6 +369,10 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None,tier=1):
     probs,score=prob(lh,la)
     total=lh+la
     over=1-math.exp(-total)*(1+total+total*total/2)
+    goal_p=[math.exp(-total)]
+    for i in range(1,6):goal_p.append(goal_p[-1]*total/i)
+    total_goals={"0-1":sum(goal_p[:2]),"2-3":sum(goal_p[2:4]),"4-5":sum(goal_p[4:6]),"6+":max(0.0,1-sum(goal_p))}
+    btts=(1-math.exp(-lh))*(1-math.exp(-la))
     fh=sh=None
     if min(hs["half_matches"],as_["half_matches"])>=MIN_MATCHES:
         h1,a1=expected("hf","ha")
@@ -378,7 +382,7 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None,tier=1):
     h2h=[r for r in valid if {r["home"],r["away"]}=={h,a}][:5]
     return dict(model_status="ready",model_label={1:"Aynı sezon/organizasyon · İç/dış saha",2:"Aynı sezon/organizasyon · Tüm sahalar",3:"Tüm organizasyonlar · Tüm sahalar"}[tier],history_source=source,history_tier=tier,
                 history_home=hs,history_away=as_,home_win=probs[0],draw=probs[1],away_win=probs[2],
-                over_2_5=over,first_half_btts=fh,second_half_btts=sh,
+                over_2_5=over,first_half_btts=fh,second_half_btts=sh,btts=btts,expected_total_goals=total,total_goals=total_goals,
                 predicted_score=f"{score[0]}-{score[1]}",confidence=None,
                 expected_goals_home=lh,expected_goals_away=la,h2h_count=len(h2h),
                 sample_coverage=min(hs["matches"],as_["matches"])/10,
@@ -394,6 +398,8 @@ def selftest():
     assert result["model_status"]=="ready" and result["history_home"]["matches"]==10
     assert abs(sum(result[k] for k in KEYS[:3])-1)<1e-9
     assert 0<=result["over_2_5"]<=1 and 0<=result["second_half_btts"]<=1
+    assert 0<=result["btts"]<=1 and abs(sum(result["total_goals"].values())-1)<1e-9
+    assert abs(result["expected_total_goals"]-result["expected_goals_home"]-result["expected_goals_away"])<1e-9
     assert forecast(rows,"a","missing",now,"test")["model_status"]=="insufficient"
     assert forecast(rows+[record("a","b",99,99,1,1,now+timedelta(days=1),"test","test")],"a","b",now,"test")==result
     match={"status":"FINISHED","utcDate":"2026-12-01T20:00:00Z","homeTeam":{"id":1,"name":"Test A"},"awayTeam":{"id":2,"name":"Test B"},"score":{"duration":"REGULAR","fullTime":{"home":3,"away":2},"halfTime":{"home":1,"away":1}}}

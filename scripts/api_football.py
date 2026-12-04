@@ -7,6 +7,7 @@ from collections import defaultdict
 from functools import lru_cache
 from datetime import datetime, timezone, timedelta
 import requests
+from league_scope import approved
 
 BASE="https://v3.football.api-sports.io/"
 # Conservative normalization for provider naming differences. Keep age, reserve
@@ -99,6 +100,9 @@ class ApiFootball:
         self.index=defaultdict(list)
         self.by_day=defaultdict(list)
         self.loaded_days=set()
+        self.successful_days=set()
+        self.last_ok=False
+        self.history_results={}
         self.unmatched=0
         self.insufficient=0
         self.checked=False
@@ -107,6 +111,7 @@ class ApiFootball:
         self.plan_name=None
 
     def request(self,path,params=None):
+        self.last_ok=False
         if not self.enabled:return []
         if self.calls>=self.limit:
             self.errors.add("API-Football run budget exhausted")
@@ -170,7 +175,22 @@ class ApiFootball:
             if (j.get("paging") or {}).get("total",1)>1:
                 self.errors.add("API-Football incomplete paginated result")
                 return []
-            return data if isinstance(data,list) else []
+            if not isinstance(data,list):return []
+            self.last_ok=True
+            if path=="fixtures" and (params or {}).get("status")=="FT":
+                for f in data:
+                    try:
+                        if not approved(f["league"]) or f["fixture"]["status"]["short"]!="FT":continue
+                        ft=f.get("score",{}).get("fulltime") or f.get("goals") or {}
+                        ht=f.get("score",{}).get("halftime") or {}
+                        h,a=ft.get("home"),ft.get("away")
+                        if type(h) is not int or type(a) is not int or min(h,a)<0:continue
+                        hh,ah=ht.get("home"),ht.get("away")
+                        half=f"{hh}-{ah}" if type(hh) is int and type(ah) is int and 0<=hh<=h and 0<=ah<=a else None
+                        fid=f["fixture"]["id"];league=f["league"]
+                        self.history_results[fid]={"match_id":"af:"+str(fid),"api_fixture_id":fid,"api_league_id":league.get("id"),"scope_active":True,"league":str(league.get("country") or "")+" · "+league["name"],"home_team":f["teams"]["home"]["name"],"away_team":f["teams"]["away"]["name"],"kickoff":f["fixture"]["date"],"upcoming":False,"settlement":{"status":"finished","score":f"{h}-{a}","half_score":half}}
+                    except (KeyError,ValueError,TypeError):continue
+            return data
         except (requests.RequestException,ValueError,TypeError):
             self.errors.add("API-Football connection error")
             return []
@@ -187,7 +207,9 @@ class ApiFootball:
             if self.plan_blocked:break
             if day in self.loaded_days:continue
             self.loaded_days.add(day)
-            for f in self.request("fixtures",{"date":day,"timezone":"UTC"}):
+            batch=self.request("fixtures",{"date":day,"timezone":"UTC"})
+            if self.last_ok:self.successful_days.add(day)
+            for f in batch:
                 try:
                     h,a=f["teams"]["home"],f["teams"]["away"]
                     k=(teamkey(h["name"]),teamkey(a["name"]))
@@ -228,7 +250,7 @@ class ApiFootball:
         def ingest(rows):
             for row in rows:
                 try:
-                    if row["fixture"]["status"]["short"]!="FT" or row["league"]["season"]!=season:continue
+                    if row["fixture"]["status"]["short"]!="FT" or row["league"]["season"]!=season or not approved(row["league"]):continue
                     if tier<3 and row["league"]["id"]!=league:continue
                     gh,ga=row["goals"]["home"],row["goals"]["away"]
                     if type(gh) is not int or type(ga) is not int:continue

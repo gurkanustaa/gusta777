@@ -14,15 +14,16 @@ from pathlib import Path
 import requests
 from history_model import History, unavailable, KEYS, key, dt
 from api_football import match_fixture
-from performance import update_performance
+from performance import update_performance, settle
+from league_scope import approved, approved_label, selftest as scope_selftest
 
 SB = "https://sportsbookv2.iddaa.com/sportsbook"
 UA = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
     "Accept": "application/json,text/plain,*/*",
 }
-HORIZON_HOURS = int(os.getenv("IDDAA_HORIZON_HOURS", "48"))
-MAX_EVENTS = int(os.getenv("IDDAA_MAX_EVENTS", "400"))
+HORIZON_HOURS = int(os.getenv("IDDAA_HORIZON_HOURS", "168"))
+MAX_EVENTS = 0  # All fixtures in the approved scope.
 OUTS = [Path("data/site.json"), Path("docs/data/site.json")]
 session = requests.Session()
 
@@ -220,87 +221,51 @@ def archive_started(previous, upcoming, cutoff):
     return sorted(archive.values(), key=lambda m: m["kickoff"], reverse=True), future
 
 
-# Prioritize major domestic divisions and cups, continental competitions and
-# Turkish football. Keep all priority fixtures even when the ordinary cap is reached.
-PRIORITY_LEAGUES = {
-    "england":{"premier league","championship","fa cup","league cup","efl cup"},
-    "spain":{"la liga","segunda division","copa del rey"},
-    "italy":{"serie a","serie b","coppa italia"},
-    "germany":{"bundesliga","2 bundesliga","dfb pokal"},
-    "france":{"ligue 1","ligue 2","coupe de france"},
-    "turkey":{"super lig","1 lig","cup","turkish cup"},
-    "netherlands":{"eredivisie","knvb beker"},
-    "portugal":{"primeira liga","taca de portugal","taca da liga"},
-    "belgium":{"jupiler pro league","cup"},
-    "scotland":{"premiership","fa cup","league cup"},
-    "brazil":{"serie a","copa do brasil"},
-    "argentina":{"liga profesional argentina","copa argentina"},
-}
-CONTINENTAL={"uefa champions league","uefa europa league","uefa europa conference league","uefa conference league","copa libertadores","copa sudamericana","world cup","uefa nations league"}
-def is_priority(f):
-    league=f.get("league") or {}
-    name=key(league.get("name"))
-    country=key(league.get("country"))
-    return name in CONTINENTAL or name in PRIORITY_LEAGUES.get(country,set())
-
-def iddaa_priority(name):
-    from history_model import LEAGUES
-    return LEAGUES.get(key(name)) in {"E0","E1","FAC","SP1","SP2","I1","I2","D1","D2","F1","F2","T1","N1","P1","B1","SC0","CL","BR1","AR1"} or any(x in key(name) for x in ("sampiyonlar ligi","avrupa ligi","konferans ligi","turkiye kupasi","italya kupasi","ispanya kral kupasi","almanya kupasi","fransa kupasi"))
-
 def api_row(f):
     league=f["league"];teams=f["teams"];fid=f["fixture"]["id"]
-    return {"match_id":"af:"+str(fid),"api_fixture_id":fid,"fixture_source":"API-Football",
+    return {"match_id":"af:"+str(fid),"api_fixture_id":fid,"api_league_id":league.get("id"),
+            "scope_active":True,"fixture_source":"API-Football",
             "league":str(league.get("country") or "")+" · "+str(league["name"]),
             "home_team":teams["home"]["name"],"away_team":teams["away"]["name"],
             "kickoff":dt(f["fixture"]["date"]).isoformat().replace("+00:00","Z"),
-            "priority":is_priority(f),"market":{},"iddaa_odds":{}}
+            "priority":True,"market":{},"iddaa_odds":{}}
 
-def merge_fixtures(iddaa, fixtures, previous, start, end, cap):
-    by_day={}
+def merge_fixtures(iddaa, fixtures, previous, start, end, cap=0):
     eligible={}
+    by_day={}
     for f in fixtures:
         try:
             when=dt(f["fixture"]["date"])
-            if not start<when<=end or f["fixture"]["status"]["short"] not in {"NS","TBD"}:continue
-            if f["fixture"]["status"]["short"]=="TBD":continue
+            if not approved(f["league"]) or not start<when<=end or f["fixture"]["status"]["short"]!="NS":continue
             fid=str(f["fixture"]["id"])
             eligible[fid]=f
             by_day.setdefault(when.date().isoformat(),[]).append(f)
         except (KeyError,ValueError,TypeError):continue
-    # Preserve previously issued IDs so archive/performance records stay stable.
     previous_ids={}
     for m in previous.get("matches",[]):
         try:
             f=match_fixture(m,by_day.get(dt(m["kickoff"]).date().isoformat(),[]))
             if f:previous_ids[str(f["fixture"]["id"])]=str(m["match_id"])
         except (KeyError,ValueError,TypeError):continue
-    rows=[];seen=set()
+    odds={}
     for m in iddaa:
-        m["fixture_source"]="iddaa.com"
-        m["priority"]=iddaa_priority(m["league"])
         f=match_fixture(m,by_day.get(dt(m["kickoff"]).date().isoformat(),[]))
-        if f:
-            fid=str(f["fixture"]["id"])
-            if fid in seen:continue
-            seen.add(fid)
-            m["api_fixture_id"]=f["fixture"]["id"]
-            m["fixture_source"]="iddaa.com + API-Football"
-            m["priority"]=m["priority"] or is_priority(f)
-            m["match_id"]=previous_ids.get(fid,m["match_id"])
-        rows.append(m)
-    # Include important missing fixtures first, then other scheduled games.
-    for fid,f in sorted(eligible.items(),key=lambda p:(not is_priority(p[1]),p[1]["fixture"]["date"])):
-        if fid in seen:continue
+        if f:odds[str(f["fixture"]["id"])]=m
+    rows=[]
+    for fid,f in eligible.items():
         try:
             row=api_row(f)
-            row["match_id"]=previous_ids.get(fid,row["match_id"])
+            row["match_id"]=previous_ids.get(fid,odds.get(fid,{}).get("match_id",row["match_id"]))
+            if fid in odds:
+                for k in ("market","iddaa_odds","mbs"):
+                    if k in odds[fid]:row[k]=odds[fid][k]
+                row["fixture_source"]="iddaa.com + API-Football"
             rows.append(row)
         except (KeyError,ValueError,TypeError):continue
-    rows.sort(key=lambda m:(not m.get("priority"),m["fixture_source"]=="API-Football",dt(m["kickoff"])))
-    # Do not cut priority fixtures, even on unusually busy days.
-    return rows[:max(cap,sum(bool(m.get("priority")) for m in rows))] if cap>0 else rows
+    return sorted(rows,key=lambda m:dt(m["kickoff"]))
 
 def fixture_selftest():
+    scope_selftest()
     start=dt("2026-12-03T18:00:00Z");end=start+timedelta(hours=48)
     f={"fixture":{"id":10,"date":"2026-12-03T20:00:00Z","status":{"short":"NS"}},"league":{"name":"Premier League","country":"England"},"teams":{"home":{"name":"Arsenal"},"away":{"name":"Chelsea"}}}
     m={"match_id":"abc","league":"İngiltere Premier Lig","home_team":"Arsenal","away_team":"Chelsea","kickoff":"2026-12-03T20:00:00Z"}
@@ -309,7 +274,9 @@ def fixture_selftest():
     rows=merge_fixtures([],[f],{},start,end,400)
     assert len(rows)==1 and rows[0]["match_id"]=="af:10" and rows[0]["market"]=={}
     assert not merge_fixtures([],[f],{},end,end+timedelta(days=1),400)
-    print("Merged fixture tests passed")
+    other={**f,"league":{"name":"Championship","country":"England"}}
+    assert not merge_fixtures([m],[other],{},start,end,0)
+    print("Scoped fixture tests passed")
 
 def main():
     previous = json.loads(OUTS[1].read_text(encoding="utf-8")) if OUTS[1].exists() else {}
@@ -324,53 +291,58 @@ def main():
     now = time.time()
     horizon = now + HORIZON_HOURS * 3600
 
-    events = []
-    for event in ((events_json.get("data") or {}).get("events") or []):
-        start = float(event.get("d") or 0)
-        if event.get("il") or not (now < start <= horizon):
-            continue
-        if not event.get("hn") or not event.get("an"):
-            continue
-        events.append(event)
-
-    events.sort(key=lambda e: (not iddaa_priority(competitions.get(str(e.get("ci")), "")), e.get("d", 0)))
-    if MAX_EVENTS>0:events=events[:max(MAX_EVENTS,sum(iddaa_priority(competitions.get(str(e.get("ci")), "")) for e in events))]
-
-    def work(event):
-        league = competitions.get(str(event.get("ci")), str(event.get("ci") or "Diğer"))
-        try:
-            return analyze_event(event, league)
-        except Exception as exc:
-            print(f"event {event.get('i')} skipped: {exc}")
-            return None
-
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        matches = [row for row in pool.map(work, events) if row]
-
-    # Empty future bulletin is valid; retain the previous archive.
-
     history = History()
     start=datetime.fromtimestamp(now,timezone.utc)
     end=datetime.fromtimestamp(horizon,timezone.utc)
     days=(end.date()-start.date()).days+1
+    required={(start+timedelta(days=i)).date().isoformat() for i in range(days)}
     history.prepare([{"kickoff":(start+timedelta(days=i)).isoformat()} for i in range(days)])
+    if not required.issubset(history.af.successful_days):
+        raise SystemExit("API-Football fixture dates incomplete; preserving last published feed")
     fixtures=[f for batch in history.af.by_day.values() for f in batch]
-    matches=merge_fixtures(matches,fixtures,previous,start,end,MAX_EVENTS)
-    if not matches and not events_json.get("isSuccess") and not fixtures:
-        raise SystemExit("Both fixture sources unavailable; preserving published data")
-    print("Combined fixtures:",len(matches),"| API-only:",sum(m.get("fixture_source")=="API-Football" for m in matches),"| priority:",sum(bool(m.get("priority")) for m in matches))
+    scoped_by_day={}
+    for f in fixtures:
+        try:
+            if approved(f["league"]) and f["fixture"]["status"]["short"]=="NS" and start<dt(f["fixture"]["date"])<=end:
+                scoped_by_day.setdefault(dt(f["fixture"]["date"]).date().isoformat(),[]).append(f)
+        except (KeyError,ValueError,TypeError):continue
+    events=[]
+    for event in ((events_json.get("data") or {}).get("events") or []):
+        try:
+            when=datetime.fromtimestamp(float(event.get("d") or 0),tz=timezone.utc)
+            if event.get("il") or not start<when<=end or not event.get("hn") or not event.get("an"):continue
+            league=competitions.get(str(event.get("ci")),str(event.get("ci") or ""))
+            candidate={"league":league,"home_team":event["hn"],"away_team":event["an"],"kickoff":when.isoformat()}
+            if match_fixture(candidate,scoped_by_day.get(when.date().isoformat(),[])):events.append(event)
+        except (ValueError,TypeError,KeyError,OverflowError):continue
+
+    def work(event):
+        league=competitions.get(str(event.get("ci")),str(event.get("ci") or "Diğer"))
+        try:return analyze_event(event,league)
+        except Exception:return None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        iddaa=[row for row in pool.map(work,events) if row]
+    matches=merge_fixtures(iddaa,fixtures,previous,start,end)
+    print("Scoped fixtures:",len(matches),"| leagues:",len({m["api_league_id"] for m in matches}),"| API fixture IDs:",len({m["api_fixture_id"] for m in matches}))
     # Settle archived predictions before the history requests consume the run budget.
     past, _ = archive_started(previous, [], datetime.now(timezone.utc))
     update_performance(past, history.af, datetime.now(timezone.utc))
     previous = {**previous, "archive": past}
     for m in matches:
         try:
-            m.update(history.match(m))
+            result=None
+            for tier in (1,2,3):
+                r=history.af.forecast(m,min(dt(m["kickoff"]),history.now),tier=tier)
+                if r:result=r
+                if r and r["model_status"]=="ready":break
+            m.update(result or unavailable("API-Football geçmiş veri yetersiz."))
         except Exception as exc:
             # No credentials or API response details in logs.
             print("History error:", type(exc).__name__)
             m.update(unavailable("Geçmiş veri işlenemedi."))
     archive, matches = archive_started(previous, matches, datetime.now(timezone.utc))
+    for m in archive:m["scope_active"]=approved_label(m.get("league"))
     matches.sort(key=lambda m:dt(m["kickoff"]))
     covered = sum(m["model_status"] == "ready" for m in matches)
     print(f"History model: {covered}/{len(matches)} matches, Sportmonks configured: {bool(history.token)}")
@@ -381,10 +353,11 @@ def main():
         "mode": "live",
         "source": "iddaa.com + API-Football",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "history-tiered-season-poisson-v3",
+        "model": "history-scoped-poisson-v4",
         "history_coverage": covered,
         "history_sources": sorted({m["history_source"] for m in matches if m.get("history_source")}),
-        "source_note": "İddaa ve API-Football fikstürleri; yalnızca İddaa maçlarında piyasa olasılıkları; bağımsız model aynı sezonda üç kademeli organizasyon ve saha filtresiyle en fazla son 10 maçtan hesaplanır.",
+        "source_note": "Onaylı üst ligler ve kupalar · API-Football fikstürü, eşleşen İddaa piyasa verisi · aynı sezon ve en fazla son 10 maç. KG ve toplam gol bağımsız Poisson modeli.",
+        "scope_enabled": True,
         "bulletin": {
             "matches": len(matches),
             "leagues": len(leagues),
@@ -403,6 +376,9 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
 
+    # Normalized result-only records stay out of the public website payload.
+    Path("data/history_sync.json").write_text(json.dumps(list(history.af.history_results.values()),ensure_ascii=False),encoding="utf-8")
+    print("Scoped historical result rows:",len(history.af.history_results))
     print(f"iddaa: {len(matches)} maç / {len(leagues)} lig yazıldı")
 
 
