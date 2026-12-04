@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/build_site_data.py"
       - "scripts/performance.py"
+      - "scripts/sync_supabase.py"
       - "scripts/history_model.py"
       - "scripts/api_football.py"
       - "scripts/refresh_history.py"
@@ -106,3 +107,9 @@ jobs:
           done
           echo "::error::Could not publish after three attempts."
           exit 1
+
+      - name: Sync PostgreSQL snapshot
+        env:
+          SUPABASE_URL: https://wegygsyourlsrkymwxlv.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/sync_supabase.py
