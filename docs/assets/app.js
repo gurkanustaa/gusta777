@@ -76,11 +76,7 @@ async function load(){
 function renderMeta(d){
  const u=q('#updated-at');
  if(u)u.textContent=d.generated_at?`Son güncelleme: ${turkeyDate(d.generated_at)}`:'Güncelleme zamanı bilinmiyor';
- const n=q('#mode-note');
- if(n){
-  const source=d.source||'veri kaynağı';
-  n.innerHTML=`<div class="source-note">Kaynak: <strong>${esc(source)}</strong>. Ana yüzdeler gerçek geçmiş maçlara dayalı modeldir. İddaa piyasa olasılıkları ayrı gösterilir. Geçmiş veri bulunmazsa model tahmini boş kalır. <br>Football data provided by the <a href="https://www.football-data.org/" rel="noopener noreferrer" target="_blank" style="color:var(--blue)">Football-Data.org API</a>.</div>`;
- }
+
 }
 
 function renderMatches(ms){

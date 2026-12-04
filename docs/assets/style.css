@@ -134,3 +134,14 @@ body::after{right:0;transform:scaleX(-1)}
 .league-flag-img{display:inline-block;width:24px;height:18px;object-fit:contain;flex:0 0 auto;vertical-align:middle;border:1px solid rgba(37,59,102,.14);border-radius:3px;background:#fff}
 .league-filter-label{display:flex;align-items:center;gap:6px}
 @media(max-width:760px){.league-flag-img{width:22px;height:16.5px}}
+
+/* Fixed application shell: independently scrollable central content. */
+body.fixed-shell{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.fixed-shell>.topbar{position:relative;top:auto;flex:0 0 auto;z-index:20}
+.fixed-shell>main{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+.fixed-shell>.fixed-footer{position:relative;flex:0 0 auto;z-index:20;background:#fcf1c3;border-top:1px solid #dfcc83;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));font-size:11px;line-height:1.45;color:var(--muted);box-shadow:0 -2px 10px rgba(37,59,102,.05)}
+.fixed-footer .footer-source{text-align:center;overflow-wrap:anywhere}
+.fixed-footer .footer-source a{color:var(--blue);text-decoration:underline}
+.fixed-footer .footer-copyright{text-align:center;font-weight:700;color:var(--accent);margin-top:5px;font-size:12px}
+@media(max-width:760px){.fixed-shell>.fixed-footer{font-size:10px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.fixed-footer .footer-copyright{font-size:11px;margin-top:4px}.fixed-shell>.topbar .nav{flex-wrap:wrap}.fixed-shell>.topbar .navlinks{flex-wrap:wrap}.fixed-shell>main{scrollbar-gutter:auto}}
+@media(max-height:420px){body.fixed-shell{height:auto;min-height:100vh;overflow:auto}.fixed-shell>main{overflow:visible}.fixed-shell>.topbar{position:sticky;top:0}.fixed-shell>.fixed-footer{position:sticky;bottom:0}}
