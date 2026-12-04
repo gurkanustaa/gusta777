@@ -200,3 +200,9 @@ body.fixed-shell::before,body.fixed-shell::after{display:none}
 .fixed-shell>main tbody tr:hover:not(.day-row):not(.league-row){background:#fff0c2}
 .fixed-shell>main .day-row th{background:#f3e4ac}
 .fixed-shell>main .league-row th{background:#f7e9b8}
+
+/* Restore the existing mirrored laurel design behind the scrolling white canvas. */
+body.fixed-shell::before,body.fixed-shell::after{display:block;opacity:.12}
+.fixed-shell>main{background:transparent}
+@media(max-width:760px){body.fixed-shell::before,body.fixed-shell::after{opacity:.09}}
+@media(prefers-contrast:more){body.fixed-shell::before,body.fixed-shell::after{opacity:.045}}
