@@ -15,7 +15,7 @@ import requests
 from history_model import History, unavailable, KEYS, key, dt
 from api_football import match_fixture
 from performance import update_performance, settle
-from goal_minutes import enrich as enrich_goal_minutes
+from goal_minutes import enrich as enrich_goal_minutes, enrich_archive as enrich_archive_goal_minutes
 from league_scope import approved, approved_label, selftest as scope_selftest
 
 SB = "https://sportsbookv2.iddaa.com/sportsbook"
@@ -345,6 +345,7 @@ def main():
     enrich_goal_minutes(matches,history.af,previous,datetime.now(timezone.utc))
     archive, matches = archive_started(previous, matches, datetime.now(timezone.utc))
     for m in archive:m["scope_active"]=approved_label(m.get("league"))
+    enrich_archive_goal_minutes(archive,history.af,datetime.now(timezone.utc))
     matches.sort(key=lambda m:dt(m["kickoff"]))
     covered = sum(m["model_status"] == "ready" for m in matches)
     print(f"History model: {covered}/{len(matches)} matches, Sportmonks configured: {bool(history.token)}")
