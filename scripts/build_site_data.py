@@ -16,6 +16,7 @@ from history_model import History, unavailable, KEYS, key, dt
 from api_football import match_fixture
 from performance import update_performance, settle
 from goal_minutes import enrich as enrich_goal_minutes, enrich_archive as enrich_archive_goal_minutes
+from half_btts_ml import apply as apply_half_btts_ml
 from league_scope import approved, approved_label, selftest as scope_selftest
 
 SB = "https://sportsbookv2.iddaa.com/sportsbook"
@@ -342,6 +343,7 @@ def main():
             # No credentials or API response details in logs.
             print("History error:", type(exc).__name__)
             m.update(unavailable("Geçmiş veri işlenemedi."))
+    half_ml_report=apply_half_btts_ml(matches,history.af,datetime.now(timezone.utc))
     enrich_goal_minutes(matches,history.af,previous,datetime.now(timezone.utc))
     archive, matches = archive_started(previous, matches, datetime.now(timezone.utc))
     for m in archive:m["scope_active"]=approved_label(m.get("league"))
@@ -356,7 +358,8 @@ def main():
         "mode": "live",
         "source": "iddaa.com + API-Football",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "history-scoped-poisson-v4",
+        "model": "history-scoped-half-ml-v5" if any(m.get("half_ml") for m in matches) else "history-scoped-poisson-v4",
+        "half_ml_report": half_ml_report,
         "history_coverage": covered,
         "history_sources": sorted({m["history_source"] for m in matches if m.get("history_source")}),
         "source_note": "Onaylı üst ligler ve kupalar · API-Football fikstürü, eşleşen İddaa piyasa verisi · aynı sezon ve en fazla son 10 maç. KG ve toplam gol bağımsız Poisson modeli.",

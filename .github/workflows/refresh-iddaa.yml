@@ -11,6 +11,7 @@ on:
       - "scripts/history_model.py"
       - "scripts/api_football.py"
       - "scripts/goal_minutes.py"
+      - "scripts/half_btts_ml.py"
       - "scripts/league_scope.py"
       - "scripts/refresh_history.py"
       - ".github/workflows/refresh-iddaa.yml"
@@ -41,7 +42,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install requests
+        run: pip install requests numpy==2.2.6 scikit-learn==1.7.2
 
       - name: Verify Football-Data.org connection
         env:
@@ -70,10 +71,14 @@ jobs:
           python scripts/history_model.py
           python scripts/performance.py
           python scripts/goal_minutes.py
+          python scripts/half_btts_ml.py
           python scripts/build_site_data.py --selftest
 
       - name: Build current iddaa bulletin
         env:
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+          MKL_NUM_THREADS: "2"
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
           API_FOOTBALL_TOKEN: ${{ secrets.API_FOOTBALL_TOKEN }}
           FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}

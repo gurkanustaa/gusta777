@@ -110,7 +110,7 @@ class ApiFootball:
         self.plan_blocked=False
         self.plan_name=None
 
-    def request(self,path,params=None):
+    def request(self,path,params=None,capture_history=True):
         self.last_ok=False
         if not self.enabled:return []
         if self.calls>=self.limit:
@@ -180,7 +180,7 @@ class ApiFootball:
                 return data if self.last_ok else {}
             if not isinstance(data,list):return []
             self.last_ok=True
-            if path=="fixtures" and (params or {}).get("status")=="FT":
+            if capture_history and path=="fixtures" and (params or {}).get("status")=="FT":
                 for f in data:
                     try:
                         if not approved(f["league"]) or f["fixture"]["status"]["short"]!="FT":continue

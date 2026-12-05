@@ -118,6 +118,7 @@ function renderCard(m){
     <div class="kg ${cls(m.first_half_btts)}"><div class="label">İlk Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.first_half_btts:null)}</div></div>
     <div class="kg ${cls(m.second_half_btts)}"><div class="label">2. Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.second_half_btts:null)}</div></div>
    </div>
+   ${m.half_ml?'<div class="source-note"><strong>KG Var ML · '+esc(m.half_ml.version)+'</strong><br>'+Object.entries(m.half_ml.halves||{}).map(([k,v])=>esc(k==='first_half_btts'?'İY KG':'2Y KG')+': '+pct(v.probability)+' · Var eşiği '+pct(v.threshold)+' · '+(v.yes?'KG Var sinyali':'Var sinyali yok')).join('<br>')+'</div>':''}
    ${renderGoalMinutes(m)}
    <div class="confidence"><span>Skor tahmini</span><strong>${esc(ready?m.predicted_score||'-':'-')}</strong></div>
    <div class="source-note">İddaa piyasa olasılığı: 1 ${pct(market.home_win)} · X ${pct(market.draw)} · 2 ${pct(market.away_win)} · 2,5 Üst ${pct(market.over_2_5)} · İY KG ${pct(market.first_half_btts)} · 2Y KG ${pct(market.second_half_btts)}</div>

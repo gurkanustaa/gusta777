@@ -32,7 +32,9 @@ def settle(m,f):
             predicted["result"]=("1","X","2")[max(range(3),key=lambda i:probs[i])]
         for k in MARKETS[1:5]:
             p=m.get(k)
-            if type(p) in (float,int) and 0<=p<=1:predicted[k]=p>=.5
+            if type(p) in (float,int) and 0<=p<=1:
+                threshold=(m.get("half_ml",{}).get("halves",{}).get(k,{}) or {}).get("threshold",.5)
+                predicted[k]=p>=threshold
         bands=m.get("total_goals")
         if isinstance(bands,dict) and bands and all(type(v) in (int,float) and 0<=v<=1 for v in bands.values()):
             predicted["total_goals"]=max(bands,key=bands.get)
