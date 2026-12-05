@@ -1,7 +1,7 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2026-12-04T20:35:27.240141+00:00",
+  "generated_at": "2026-12-05T01:06:29.461626+00:00",
   "model": "history-scoped-poisson-v4",
   "history_coverage": 131,
   "history_sources": [
@@ -9681,7 +9681,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.5,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "3-2",
+        "half_score": "1-2",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "2-0",
+            "actual": "3-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1563307",
@@ -9743,7 +9776,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.9,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "1-1",
+        "half_score": "1-0",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "X",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "1-1",
+            "correct": true
+          }
+        }
+      }
     },
     {
       "match_id": "af:1570473",
@@ -9805,7 +9871,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.7,
       "sample_warning": null,
-      "scope_active": true
+      "scope_active": true,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "2-2",
+        "half_score": "1-1",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "X",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "2-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1646681",
@@ -9867,7 +9966,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.1,
       "sample_warning": "Saha filtresi kaldırıldı.",
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "3-2",
+        "half_score": "1-1",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "score": {
+            "prediction": "1-0",
+            "actual": "3-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "3449186",
@@ -9968,7 +10100,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": true
+      "scope_active": true,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "1-0",
+        "half_score": "1-0",
+        "checks": {
+          "result": {
+            "prediction": "2",
+            "actual": "1",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-2",
+            "actual": "1-0",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552844",
@@ -10030,7 +10195,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": true
+      "scope_active": true,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "0-2",
+        "half_score": "0-2",
+        "checks": {
+          "result": {
+            "prediction": "2",
+            "actual": "2",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-2",
+            "actual": "0-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1649690",
@@ -10092,7 +10290,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.1,
       "sample_warning": "Saha filtresi kaldırıldı.",
-      "scope_active": true
+      "scope_active": true,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "0-2",
+        "half_score": "0-1",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "2",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-0",
+            "actual": "0-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "3449184",
@@ -10232,7 +10463,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.5,
       "sample_warning": null,
-      "scope_active": true
+      "scope_active": true,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "1-0",
+        "half_score": "1-0",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "2-0",
+            "actual": "1-0",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1601641",
@@ -10294,7 +10558,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.7,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "2-0",
+        "half_score": "0-0",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "2-0",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1646679",
@@ -10356,7 +10653,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.1,
       "sample_warning": "Saha filtresi kaldırıldı.",
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "1-2",
+        "half_score": "0-0",
+        "checks": {
+          "result": {
+            "prediction": "2",
+            "actual": "2",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "score": {
+            "prediction": "0-1",
+            "actual": "1-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "3381636",
@@ -10418,7 +10748,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.1,
       "sample_warning": "Saha filtresi kaldırıldı.",
-      "scope_active": true
+      "scope_active": true,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "0-2",
+        "half_score": "0-1",
+        "checks": {
+          "result": {
+            "prediction": "2",
+            "actual": "2",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "0-3",
+            "actual": "0-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "3449183",
@@ -10572,7 +10935,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.2,
       "sample_warning": "Az maç verisi; tahmin belirsizliği yüksek.",
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "0-1",
+        "half_score": "0-0",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "2",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "2-0",
+            "actual": "0-1",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552250",
@@ -10634,7 +11030,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": true
+      "scope_active": true,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "1-1",
+        "half_score": "0-1",
+        "checks": {
+          "result": {
+            "prediction": "2",
+            "actual": "X",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "2-2",
+            "actual": "1-1",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552540",
@@ -10696,7 +11125,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "3-3",
+        "half_score": "1-1",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "X",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "3-3",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552541",
@@ -10758,7 +11220,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "4-3",
+        "half_score": "3-2",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "4-3",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552542",
@@ -10820,7 +11315,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "0-3",
+        "half_score": "0-1",
+        "checks": {
+          "result": {
+            "prediction": "2",
+            "actual": "2",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "0-3",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552543",
@@ -10882,7 +11410,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "0-0",
+        "half_score": "0-0",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "X",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "0-0",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552545",
@@ -10944,7 +11505,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "1-2",
+        "half_score": "1-2",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "2",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "1-2",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1552546",
@@ -11006,7 +11600,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "1-1",
+        "half_score": "0-1",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "X",
+            "correct": false
+          },
+          "over_2_5": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "1-1",
+            "correct": true
+          }
+        }
+      }
     },
     {
       "match_id": "3356550",
@@ -11082,7 +11709,40 @@
       "h2h_count": 0,
       "sample_coverage": 0.6,
       "sample_warning": null,
-      "scope_active": false
+      "scope_active": false,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "2-1",
+        "half_score": "1-1",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "2-1",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "3352433",
