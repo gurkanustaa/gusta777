@@ -1,11 +1,11 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2026-12-05T18:43:10.980226+00:00",
+  "generated_at": "2026-12-05T18:47:02.143379+00:00",
   "model": "history-scoped-poisson-v4",
   "half_ml_report": {
     "version": "half-btts-pressure-v2",
-    "generated_at": "2026-12-05T18:40:22.140757+00:00",
+    "generated_at": "2026-12-05T18:44:05.058013+00:00",
     "historical_matches": 12679,
     "feature_rows": 8478,
     "competitions": 31,
@@ -13,32 +13,32 @@
     "halves": {
       "first_half_btts": {
         "active": false,
-        "threshold": 0.14,
+        "threshold": 0.21000000000000002,
         "candidate": {
           "n": 1299,
           "positives": 272,
-          "predicted_yes": 1296,
-          "true_yes": 271,
-          "precision": 0.20910493827160495,
-          "recall": 0.9963235294117647,
-          "f1": 0.34566326530612246,
-          "ap": 0.2024757155257683,
-          "brier": 0.16805142761611253,
-          "logloss": 0.5204361928596433,
-          "threshold": 0.14
+          "predicted_yes": 487,
+          "true_yes": 91,
+          "precision": 0.1868583162217659,
+          "recall": 0.33455882352941174,
+          "f1": 0.23978919631093545,
+          "ap": 0.19367285326862488,
+          "brier": 0.16909377912382295,
+          "logloss": 0.5238850799135362,
+          "threshold": 0.21000000000000002
         },
         "poisson_tuned": {
           "n": 1299,
           "positives": 272,
-          "predicted_yes": 879,
-          "true_yes": 204,
-          "precision": 0.23208191126279865,
-          "recall": 0.75,
-          "f1": 0.35447437011294525,
+          "predicted_yes": 563,
+          "true_yes": 130,
+          "precision": 0.23090586145648312,
+          "recall": 0.47794117647058826,
+          "f1": 0.31137724550898205,
           "ap": 0.23696699856548653,
           "brier": 0.17803192758774233,
           "logloss": 0.8904152788758178,
-          "threshold": 0.11
+          "threshold": 0.21000000000000002
         },
         "poisson_50": {
           "n": 1299,
@@ -56,18 +56,21 @@
         "all_test": {
           "n": 1548,
           "positives": 322,
-          "predicted_yes": 1541,
-          "true_yes": 321,
-          "precision": 0.20830629461388708,
-          "recall": 0.9968944099378882,
-          "f1": 0.3446054750402576,
-          "ap": 0.204530560867114,
-          "brier": 0.1668195063084121,
-          "logloss": 0.5172410405322209,
-          "threshold": 0.14
+          "predicted_yes": 543,
+          "true_yes": 103,
+          "precision": 0.18968692449355432,
+          "recall": 0.3198757763975155,
+          "f1": 0.23815028901734103,
+          "ap": 0.19618448618027678,
+          "brier": 0.16760228121583687,
+          "logloss": 0.5198616135838696,
+          "threshold": 0.21000000000000002
         },
         "prevalence": 0.20939183987682833,
-        "reason": "KG Var başarısı ve kalibrasyon eşiği geçilmedi"
+        "precision_lift": 0.8923858557796835,
+        "score_only_candidate": null,
+        "pressure_added_value": null,
+        "reason": "Seçicilik, sıralama veya ek veri katkısı eşiği geçilmedi"
       },
       "second_half_btts": {
         "active": false,
@@ -75,28 +78,28 @@
         "candidate": {
           "n": 1299,
           "positives": 406,
-          "predicted_yes": 1299,
-          "true_yes": 406,
-          "precision": 0.3125481139337952,
-          "recall": 1.0,
-          "f1": 0.47624633431085045,
-          "ap": 0.302963885897891,
-          "brier": 0.21554083541138874,
-          "logloss": 0.6227583545549178,
+          "predicted_yes": 608,
+          "true_yes": 194,
+          "precision": 0.3190789473684211,
+          "recall": 0.47783251231527096,
+          "f1": 0.3826429980276134,
+          "ap": 0.3346105045656593,
+          "brier": 0.2170406860123152,
+          "logloss": 0.6271934609167508,
           "threshold": 0.28
         },
         "poisson_tuned": {
           "n": 1299,
           "positives": 406,
-          "predicted_yes": 1014,
-          "true_yes": 325,
-          "precision": 0.32051282051282054,
-          "recall": 0.8004926108374384,
-          "f1": 0.45774647887323944,
+          "predicted_yes": 437,
+          "true_yes": 161,
+          "precision": 0.3684210526315789,
+          "recall": 0.39655172413793105,
+          "f1": 0.3819691577698695,
           "ap": 0.3455751407704126,
           "brier": 0.2370064047912574,
           "logloss": 1.1287763843114669,
-          "threshold": 0.14
+          "threshold": 0.35
         },
         "poisson_50": {
           "n": 1299,
@@ -114,18 +117,21 @@
         "all_test": {
           "n": 1548,
           "positives": 469,
-          "predicted_yes": 1548,
-          "true_yes": 469,
-          "precision": 0.3029715762273902,
-          "recall": 1.0,
-          "f1": 0.46504709965294994,
-          "ap": 0.29835284393821265,
-          "brier": 0.2114763860890697,
-          "logloss": 0.6140801686975388,
+          "predicted_yes": 857,
+          "true_yes": 257,
+          "precision": 0.2998833138856476,
+          "recall": 0.5479744136460555,
+          "f1": 0.38763197586727,
+          "ap": 0.2914328471282233,
+          "brier": 0.2169866653174336,
+          "logloss": 0.6269732129230055,
           "threshold": 0.28
         },
         "prevalence": 0.3125481139337952,
-        "reason": "KG Var başarısı ve kalibrasyon eşiği geçilmedi"
+        "precision_lift": 1.0208954498314753,
+        "score_only_candidate": null,
+        "pressure_added_value": null,
+        "reason": "Seçicilik, sıralama veya ek veri katkısı eşiği geçilmedi"
       }
     },
     "feature_count": 241,
@@ -143,25 +149,25 @@
       "test": 1548
     },
     "pressure": {
-      "full_matches": 928,
+      "full_matches": 1867,
       "first_half_matches": 0,
       "second_half_matches": 0,
-      "cached_matches": 948,
+      "cached_matches": 1909,
       "requests": 100,
       "persistent_cache": true,
       "metric_coverage": {
         "full": {
-          "corners": 926,
-          "shots": 922,
-          "shots_on": 928,
-          "box_shots": 907,
-          "possession": 926,
-          "xg": 701,
+          "corners": 1865,
+          "shots": 1850,
+          "shots_on": 1866,
+          "box_shots": 1826,
+          "possession": 1864,
+          "xg": 1444,
           "attacks": 0,
           "dangerous_attacks": 0,
-          "passes": 899,
-          "pass_pct": 831,
-          "red_cards": 249
+          "passes": 1813,
+          "pass_pct": 1663,
+          "red_cards": 520
         },
         "first": {
           "corners": 0,
