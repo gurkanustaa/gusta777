@@ -36,6 +36,9 @@ const dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'
 function dayKey(value){const d=new Date(value);if(!value||!Number.isFinite(d.getTime()))return 'unknown';const p=Object.fromEntries(dayFmt.formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
 function dayLabel(k){if(k==='unknown')return 'Tarihi bilinmeyen maçlar';const label=new Intl.DateTimeFormat('tr-TR',{timeZone:tz,day:'numeric',month:'long',year:'numeric',weekday:'long'}).format(new Date(k+'T12:00:00Z'));const today=dayKey(new Date());const tomorrow=dayKey(new Date(Date.now()+86400000));return (k===today?'Bugün · ':k===tomorrow?'Yarın · ':'')+label;}
 const leagueOf=m=>m.league||'Diğer';
+const DOUBLE_THRESHOLD=.70;
+function doubleBttsMatch(m){return m.model_status==='ready'&&['first_half_btts','second_half_btts'].every(k=>typeof m[k]==='number'&&Number.isFinite(m[k])&&m[k]>=DOUBLE_THRESHOLD&&m[k]<=1)}
+
 function groupBy(ms,key){const result=new Map();for(const m of ms){const k=key(m);if(!result.has(k))result.set(k,[]);result.get(k).push(m);}return result;}
 function groups(ms){const sorted=[...ms].sort((a,b)=>(Date.parse(a.kickoff)||Infinity)-(Date.parse(b.kickoff)||Infinity));return [...groupBy(sorted,m=>dayKey(m.kickoff))].sort(([a],[b])=>document.body.dataset.page==='archive'?b.localeCompare(a):a.localeCompare(b)).map(([day,rows])=>({day,rows}));}
 function filters(d){const ms=d.matches||[];const target=q('#matches')||q('#match-stats')?.closest('.table-wrap');if(!target)return;const dates=[...new Set(ms.map(m=>dayKey(m.kickoff)))].sort();const panel=document.createElement('div');panel.className='fixture-filters';panel.innerHTML='<label>Tarih<select id="date-filter"><option value="">Tüm günler</option>'+dates.map(k=>'<option value="'+esc(k)+'">'+esc(dayLabel(k))+' ('+ms.filter(m=>dayKey(m.kickoff)===k).length+')</option>').join('')+'</select></label><label><span class="league-filter-label"><span id="league-filter-flag"></span>Lig</span><select id="league-filter"></select></label><button type="button" id="reset-filters">Tümünü göster</button><span id="filter-count" aria-live="polite"></span>';target.before(panel);const day=q('#date-filter'),league=q('#league-filter');function leagues(){const prev=league.value;const subset=ms.filter(m=>!day.value||dayKey(m.kickoff)===day.value);const names=[...new Set(subset.map(leagueOf))].sort((a,b)=>a.localeCompare(b,'tr'));league.innerHTML='<option value="">Tüm ligler</option>'+names.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' ('+subset.filter(m=>leagueOf(m)===k).length+')</option>').join('');if(names.includes(prev))league.value=prev;}function refresh(){const flag=q('#league-filter-flag');if(flag)flag.innerHTML=league.value?flagImage(league.value):'';const rows=ms.filter(m=>(!day.value||dayKey(m.kickoff)===day.value)&&(!league.value||leagueOf(m)===league.value));q('#filter-count').textContent=rows.length+' / '+ms.length+' maç';if(q('#matches'))renderMatches(rows);if(q('#bulletin-stats'))renderStats(d,rows);}day.addEventListener('change',()=>{leagues();refresh()});league.addEventListener('change',refresh);q('#reset-filters').addEventListener('click',()=>{day.value='';league.value='';leagues();refresh()});leagues();refresh();}
@@ -48,13 +51,19 @@ async function load(){
   const d=await r.json();
   renderMeta(d);
   const archivePage=document.body.dataset.page==='archive';
+  const doublePage=document.body.dataset.page==='double-btts';
   const all=(d.matches||[]).filter(m=>!d.scope_enabled||m.scope_active===true);
   let lastKey='';
   function sync(){
     const now=Date.now();
     const past=new Map((d.archive||[]).filter(m=>!d.scope_enabled||m.scope_active===true).map(m=>[String(m.match_id),m]));
     for(const m of all)if(Date.parse(m.kickoff)<=now&&!past.has(String(m.match_id)))past.set(String(m.match_id),m);
-    const rows=archivePage?[...past.values()]:all.filter(m=>Date.parse(m.kickoff)>now&&!past.has(String(m.match_id)));
+    const upcoming=all.filter(m=>Date.parse(m.kickoff)>now&&!past.has(String(m.match_id)));
+    const rows=archivePage?[...past.values()]:doublePage?upcoming.filter(doubleBttsMatch):upcoming;
+    if(doublePage){
+      const count=q('#double-btts-count');
+      if(count)count.textContent=rows.length+' uygun maç / '+upcoming.length+' yaklaşan maç';
+    }
     const key=rows.map(m=>m.match_id).join(',');
     if(key===lastKey&&q('.fixture-filters'))return;
     lastKey=key;
@@ -69,6 +78,7 @@ async function load(){
   setInterval(sync,1000);
  }catch(e){
   const m=q('#matches');if(m)m.innerHTML='<div class="card empty">Veri dosyası yüklenemedi.</div>';
+  const c=q('#double-btts-count');if(c)c.textContent='Veri yüklenemedi.';
   const t=q('#match-stats');if(t)t.innerHTML='<tr><td colspan="12" class="empty">İstatistik verisi yüklenemedi.</td></tr>';
  }
 }
@@ -81,7 +91,7 @@ function renderMeta(d){
 
 function renderMatches(ms){
  const root=q('#matches');root.classList.remove('grid');root.classList.add('fixture-groups');
- if(!ms.length){root.innerHTML='<div class="card empty">Seçilen kategoride maç bulunamadı.</div>';return}
+ if(!ms.length){root.innerHTML='<div class="card empty">'+(document.body.dataset.page==='double-btts'?'Seçilen filtrelerde her iki yarı KG Var olasılığı %70 ve üzeri olan maç bulunmuyor.':'Seçilen kategoride maç bulunamadı.')+'</div>';return}
  root.innerHTML=groups(ms).map(g=>`<section class="fixture-day"><h3 class="day-heading">${esc(dayLabel(g.day))}<span>${g.rows.length} maç</span></h3><div class="grid">${g.rows.map(renderCard).join('')}</div></section>`).join('');
 }
 function renderHistory(h){if(!h||!h.matches)return '<p class="muted">Doğrulanmış geçmiş maç yok.</p>';return `<div class="history-team"><strong>${esc(h.team)} · ${h.matches}/10 maç</strong><p class="muted">G ${h.wins} · B ${h.draws} · M ${h.losses} | Form: ${esc(h.form)}</p><p class="muted">Ağırlıklı gol: ${h.gf_avg==null?'-':Number(h.gf_avg).toFixed(2)} / ${h.ga_avg==null?'-':Number(h.ga_avg).toFixed(2)} · 2,5 Üst ${pct(h.over_rate)} · MS KG ${pct(h.btts_rate)} · İY KG ${pct(h.fh_rate)} · 2Y KG ${pct(h.sh_rate)}</p><div class="table-wrap"><table class="history-table"><thead><tr><th>Tarih</th><th>Rakip</th><th>Saha</th><th>İY</th><th>MS</th></tr></thead><tbody>${(h.recent||[]).map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.opponent)}</td><td>${esc(r.venue)}</td><td>${r.hf==null?'-':esc(r.hf+'-'+r.ha)}</td><td>${esc(r.gf+'-'+r.ga)}</td></tr>`).join('')}</tbody></table></div></div>`;}
