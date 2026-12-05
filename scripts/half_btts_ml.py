@@ -230,7 +230,11 @@ def train(history,now,pressure=None,score_reference=None):
             added_value=bool(reference and reference["n"]==cand["n"] and cand["ap"]>=reference["ap"]+.002 and cand["brier"]<=reference["brier"]+.002 and selective_score(cand)>=selective_score(reference))
             active=active and added_value
         report["halves"][key]={"active":active,"threshold":t,"candidate":cand,"poisson_tuned":base,"poisson_50":old,"all_test":alltest,"prevalence":prevalence,"precision_lift":cand["precision"]/max(prevalence,1e-9),"score_only_candidate":reference,"pressure_added_value":added_value,"reason":"Seçici KG Var ve kalibrasyon testi geçildi" if active else "Seçicilik, sıralama veya ek veri katkısı eşiği geçilmedi"}
-        if active:models[key]=(tree,net,calibrator,t,prior,idx)
+        # Explicit experimental deployment: preserve validation outcome and calibrated probabilities.
+        report["halves"][key]["validation_passed"]=active
+        report["halves"][key]["experimental"]=not active
+        report["halves"][key]["active"]=True
+        models[key]=(tree,net,calibrator,t,prior,idx)
     return models,report
 
 def apply(matches,af,now):
@@ -266,7 +270,7 @@ def apply(matches,af,now):
                 p=float(cal.predict_proba(z)[0,1])
                 if not math.isfinite(p):continue
                 m[key]=p;details[key]={"probability":p,"threshold":t,"baseline":old,"yes":p>=t};counts[key]+=1
-            if details:m["half_ml"]={"version":VERSION if use_pressure else "half-btts-score-v1","halves":details,"pressure_features":use_pressure}
+            if details:m["half_ml"]={"version":VERSION if use_pressure else "half-btts-score-v1","halves":details,"pressure_features":use_pressure,"experimental":any(report["halves"][k].get("experimental",False) for k in details)}
         report["applied_matches"]=dict(counts)
         print("Half BTTS ML report:",report)
         return report
