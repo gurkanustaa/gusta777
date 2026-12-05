@@ -1,8 +1,149 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2026-12-05T18:15:58.305018+00:00",
+  "generated_at": "2026-12-05T18:37:25.253922+00:00",
   "model": "history-scoped-poisson-v4",
+  "half_ml_report": {
+    "version": "half-btts-ensemble-v1",
+    "generated_at": "2026-12-05T18:36:01.053452+00:00",
+    "historical_matches": 12679,
+    "feature_rows": 8478,
+    "competitions": 31,
+    "status": "tested",
+    "halves": {
+      "first_half_btts": {
+        "active": false,
+        "threshold": 0.14,
+        "candidate": {
+          "n": 1299,
+          "positives": 272,
+          "predicted_yes": 1296,
+          "true_yes": 271,
+          "precision": 0.20910493827160495,
+          "recall": 0.9963235294117647,
+          "f1": 0.34566326530612246,
+          "ap": 0.2024757155257683,
+          "brier": 0.16805142761611253,
+          "logloss": 0.5204361928596433,
+          "threshold": 0.14
+        },
+        "poisson_tuned": {
+          "n": 1299,
+          "positives": 272,
+          "predicted_yes": 879,
+          "true_yes": 204,
+          "precision": 0.23208191126279865,
+          "recall": 0.75,
+          "f1": 0.35447437011294525,
+          "ap": 0.23696699856548653,
+          "brier": 0.17803192758774233,
+          "logloss": 0.8904152788758178,
+          "threshold": 0.11
+        },
+        "poisson_50": {
+          "n": 1299,
+          "positives": 272,
+          "predicted_yes": 24,
+          "true_yes": 7,
+          "precision": 0.2916666666666667,
+          "recall": 0.025735294117647058,
+          "f1": 0.0472972972972973,
+          "ap": 0.23696699856548653,
+          "brier": 0.17803192758774233,
+          "logloss": 0.8904152788758178,
+          "threshold": 0.5
+        },
+        "all_test": {
+          "n": 1548,
+          "positives": 322,
+          "predicted_yes": 1541,
+          "true_yes": 321,
+          "precision": 0.20830629461388708,
+          "recall": 0.9968944099378882,
+          "f1": 0.3446054750402576,
+          "ap": 0.204530560867114,
+          "brier": 0.1668195063084121,
+          "logloss": 0.5172410405322209,
+          "threshold": 0.14
+        },
+        "prevalence": 0.20939183987682833,
+        "reason": "KG Var başarısı ve kalibrasyon eşiği geçilmedi"
+      },
+      "second_half_btts": {
+        "active": false,
+        "threshold": 0.28,
+        "candidate": {
+          "n": 1299,
+          "positives": 406,
+          "predicted_yes": 1299,
+          "true_yes": 406,
+          "precision": 0.3125481139337952,
+          "recall": 1.0,
+          "f1": 0.47624633431085045,
+          "ap": 0.302963885897891,
+          "brier": 0.21554083541138871,
+          "logloss": 0.6227583545549178,
+          "threshold": 0.28
+        },
+        "poisson_tuned": {
+          "n": 1299,
+          "positives": 406,
+          "predicted_yes": 1014,
+          "true_yes": 325,
+          "precision": 0.32051282051282054,
+          "recall": 0.8004926108374384,
+          "f1": 0.45774647887323944,
+          "ap": 0.3455751407704126,
+          "brier": 0.2370064047912574,
+          "logloss": 1.1287763843114669,
+          "threshold": 0.14
+        },
+        "poisson_50": {
+          "n": 1299,
+          "positives": 406,
+          "predicted_yes": 116,
+          "true_yes": 43,
+          "precision": 0.3706896551724138,
+          "recall": 0.10591133004926108,
+          "f1": 0.16475095785440613,
+          "ap": 0.3455751407704126,
+          "brier": 0.2370064047912574,
+          "logloss": 1.1287763843114669,
+          "threshold": 0.5
+        },
+        "all_test": {
+          "n": 1548,
+          "positives": 469,
+          "predicted_yes": 1548,
+          "true_yes": 469,
+          "precision": 0.3029715762273902,
+          "recall": 1.0,
+          "f1": 0.46504709965294994,
+          "ap": 0.29835284393821265,
+          "brier": 0.21147638608906974,
+          "logloss": 0.6140801686975388,
+          "threshold": 0.28
+        },
+        "prevalence": 0.3125481139337952,
+        "reason": "KG Var başarısı ve kalibrasyon eşiği geçilmedi"
+      }
+    },
+    "feature_count": 241,
+    "period": {
+      "from": "2023-09-10",
+      "train_end_exclusive": "2025-12-23",
+      "calibration_end_exclusive": "2026-04-25",
+      "test_start": "2026-08-07",
+      "to": "2026-12-05"
+    },
+    "split_rows": {
+      "train": 5095,
+      "calibration": 1314,
+      "threshold": 521,
+      "test": 1548
+    },
+    "applied_matches": {}
+  },
   "history_coverage": 116,
   "history_sources": [
     "API-Football"
@@ -17581,7 +17722,50 @@
       "expected_goals_away": 1.6624999999999999,
       "h2h_count": 0,
       "sample_coverage": 0.6,
-      "sample_warning": null
+      "sample_warning": null,
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "3-1",
+        "half_score": "3-0",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": false,
+            "correct": true
+          },
+          "btts": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "total_goals": {
+            "prediction": "2-3",
+            "actual": "4-5",
+            "correct": false
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "3-1",
+            "correct": false
+          }
+        }
+      }
     },
     {
       "match_id": "af:1649674",
