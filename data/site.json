@@ -1,11 +1,11 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2026-12-05T18:37:25.253922+00:00",
+  "generated_at": "2026-12-05T18:43:10.980226+00:00",
   "model": "history-scoped-poisson-v4",
   "half_ml_report": {
-    "version": "half-btts-ensemble-v1",
-    "generated_at": "2026-12-05T18:36:01.053452+00:00",
+    "version": "half-btts-pressure-v2",
+    "generated_at": "2026-12-05T18:40:22.140757+00:00",
     "historical_matches": 12679,
     "feature_rows": 8478,
     "competitions": 31,
@@ -81,7 +81,7 @@
           "recall": 1.0,
           "f1": 0.47624633431085045,
           "ap": 0.302963885897891,
-          "brier": 0.21554083541138871,
+          "brier": 0.21554083541138874,
           "logloss": 0.6227583545549178,
           "threshold": 0.28
         },
@@ -120,7 +120,7 @@
           "recall": 1.0,
           "f1": 0.46504709965294994,
           "ap": 0.29835284393821265,
-          "brier": 0.21147638608906974,
+          "brier": 0.2114763860890697,
           "logloss": 0.6140801686975388,
           "threshold": 0.28
         },
@@ -142,6 +142,56 @@
       "threshold": 521,
       "test": 1548
     },
+    "pressure": {
+      "full_matches": 928,
+      "first_half_matches": 0,
+      "second_half_matches": 0,
+      "cached_matches": 948,
+      "requests": 100,
+      "persistent_cache": true,
+      "metric_coverage": {
+        "full": {
+          "corners": 926,
+          "shots": 922,
+          "shots_on": 928,
+          "box_shots": 907,
+          "possession": 926,
+          "xg": 701,
+          "attacks": 0,
+          "dangerous_attacks": 0,
+          "passes": 899,
+          "pass_pct": 831,
+          "red_cards": 249
+        },
+        "first": {
+          "corners": 0,
+          "shots": 0,
+          "shots_on": 0,
+          "box_shots": 0,
+          "possession": 0,
+          "xg": 0,
+          "attacks": 0,
+          "dangerous_attacks": 0,
+          "passes": 0,
+          "pass_pct": 0,
+          "red_cards": 0
+        },
+        "second": {
+          "corners": 0,
+          "shots": 0,
+          "shots_on": 0,
+          "box_shots": 0,
+          "possession": 0,
+          "xg": 0,
+          "attacks": 0,
+          "dangerous_attacks": 0,
+          "passes": 0,
+          "pass_pct": 0,
+          "red_cards": 0
+        }
+      }
+    },
+    "pressure_features_enabled": false,
     "applied_matches": {}
   },
   "history_coverage": 116,
