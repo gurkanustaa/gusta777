@@ -165,17 +165,24 @@ def metrics(y,p,t):
     y=np.asarray(y,int);p=np.asarray(p,float);v=p>=t
     return {"n":int(len(y)),"positives":int(y.sum()),"predicted_yes":int(v.sum()),"true_yes":int((v&(y==1)).sum()),"precision":float(precision_score(y,v,zero_division=0)),"recall":float(recall_score(y,v,zero_division=0)),"f1":float(f1_score(y,v,zero_division=0)),"ap":float(average_precision_score(y,p)),"brier":float(brier_score_loss(y,p)),"logloss":float(log_loss(y,np.clip(p,1e-6,1-1e-6),labels=[0,1])),"threshold":float(t)}
 
+def selective_score(m):
+    p,r=m["precision"],m["recall"]
+    return 1.25*p*r/(.25*p+r) if p+r else 0.
+
 def threshold(y,p):
     prevalence=float(np.mean(y))
-    candidates=[metrics(y,p,t) for t in np.linspace(.05,.8,76)]
-    feasible=[m for m in candidates if m["predicted_yes"]>=max(15,int(len(y)*.03)) and m["precision"]>=prevalence]
-    return max(feasible or candidates,key=lambda m:(m["f1"],m["precision"],m["threshold"]))["threshold"]
+    candidates=[metrics(y,p,t) for t in np.linspace(.05,.90,86)]
+    # Optimize precision-weighted F0.5, not F1's incentive to predict nearly all games.
+    enough=[m for m in candidates if max(15,int(len(y)*.03))<=m["predicted_yes"]<=len(y)*.60 and m["recall"]>=.10]
+    feasible=[m for m in enough if m["precision"]>=1.20*prevalence]
+    pool=feasible or enough or candidates
+    return max(pool,key=lambda m:(selective_score(m),m["precision"],m["threshold"]))["threshold"]
 
 def logit(p):
     p=np.clip(p,1e-5,1-1e-5)
     return np.log(p/(1-p)).reshape(-1,1)
 
-def train(history,now,pressure=None):
+def train(history,now,pressure=None,score_reference=None):
     X,Y,B,dates,leagues=dataset(history,pressure)
     report={"version":VERSION,"generated_at":now.isoformat(),"historical_matches":len(history),"feature_rows":len(X),"competitions":len({r[2] for r in history}),"status":"insufficient","halves":{}}
     if len(X)<MIN_ROWS:return {},report
@@ -197,10 +204,13 @@ def train(history,now,pressure=None):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore",ConvergenceWarning)
             net.fit(X[tr],y[tr],mlpclassifier__sample_weight=w)
-        def raw(x):return .55*tree.predict_proba(x)[:,1]+.45*net.predict_proba(x)[:,1]
-        calibrator=LogisticRegression(C=1.,random_state=42).fit(logit(raw(X[cal])),y[cal])
-        def predict(x):return calibrator.predict_proba(logit(raw(x)))[:,1]
-        pv=predict(X[val]);pt=predict(X[te]);t=threshold(y[val],pv)
+        prior=float(y[tr].mean())
+        def stack(x,b):
+            valid=np.isfinite(b)
+            return np.column_stack((logit(tree.predict_proba(x)[:,1]),logit(net.predict_proba(x)[:,1]),logit(np.where(valid,b,prior)),valid.astype(float)))
+        calibrator=LogisticRegression(C=.5,random_state=42).fit(stack(X[cal],B[cal,idx]),y[cal])
+        def predict(x,b):return calibrator.predict_proba(stack(x,b))[:,1]
+        pv=predict(X[val],B[val,idx]);pt=predict(X[te],B[te,idx]);t=threshold(y[val],pv)
         # Compare on exactly the same historical matches with a defined Poisson baseline.
         bv=val&np.isfinite(B[:,idx]);bt=te&np.isfinite(B[:,idx])
         alltest=metrics(y[te],pt,t)
@@ -209,12 +219,18 @@ def train(history,now,pressure=None):
         base_t=threshold(y[bv],B[bv,idx])
         base=metrics(y[bt],B[bt,idx],base_t)
         old=metrics(y[bt],B[bt,idx],.5)
-        cand=metrics(y[bt],predict(X[bt]),t)
+        cand=metrics(y[bt],predict(X[bt],B[bt,idx]),t)
         prevalence=float(y[bt].mean())
-        # No deployment solely because KG Yok dominates accuracy.
-        active=bool(cand["predicted_yes"]>=20 and cand["precision"]>prevalence and cand["f1"]>base["f1"]+.01 and cand["ap"]>=base["ap"] and cand["brier"]<=base["brier"]+.002 and cand["recall"]>=old["recall"])
-        report["halves"][key]={"active":active,"threshold":t,"candidate":cand,"poisson_tuned":base,"poisson_50":old,"all_test":alltest,"prevalence":prevalence,"reason":"Kronolojik test eşiği geçildi" if active else "KG Var başarısı ve kalibrasyon eşiği geçilmedi"}
-        if active:models[key]=(tree,net,calibrator,t)
+        # A real positive-class signal must beat prevalence and tuned Poisson,
+        # and must not simply flag every fixture as KG Var.
+        active=bool(20<=cand["predicted_yes"]<=.60*cand["n"] and cand["precision"]>=1.20*prevalence and cand["precision"]>=base["precision"] and cand["recall"]>=.10 and selective_score(cand)>selective_score(base)+.005 and cand["ap"]>=base["ap"] and cand["brier"]<=base["brier"]+.002)
+        reference=(score_reference or {}).get("halves",{}).get(key,{}).get("candidate")
+        added_value=None
+        if pressure is not None:
+            added_value=bool(reference and reference["n"]==cand["n"] and cand["ap"]>=reference["ap"]+.002 and cand["brier"]<=reference["brier"]+.002 and selective_score(cand)>=selective_score(reference))
+            active=active and added_value
+        report["halves"][key]={"active":active,"threshold":t,"candidate":cand,"poisson_tuned":base,"poisson_50":old,"all_test":alltest,"prevalence":prevalence,"precision_lift":cand["precision"]/max(prevalence,1e-9),"score_only_candidate":reference,"pressure_added_value":added_value,"reason":"Seçici KG Var ve kalibrasyon testi geçildi" if active else "Seçicilik, sıralama veya ek veri katkısı eşiği geçilmedi"}
+        if active:models[key]=(tree,net,calibrator,t,prior,idx)
     return models,report
 
 def apply(matches,af,now):
@@ -224,7 +240,11 @@ def apply(matches,af,now):
         pressure,pressure_report=collect_pressure(af,history,now)
         # Avoid claiming a pressure-trained model before broad historical coverage.
         use_pressure=pressure_report['full_matches']>=1200 and pressure_report['full_matches']>=len(history)*.35
-        models,report=train(history,now,pressure if use_pressure else None)
+        if use_pressure:
+            _,score_report=train(history,now)
+            models,report=train(history,now,pressure,score_reference=score_report)
+        else:
+            models,report=train(history,now)
         report['pressure']=pressure_report
         report['pressure_features_enabled']=use_pressure
         state=State(pressure if use_pressure else None)
@@ -236,13 +256,14 @@ def apply(matches,af,now):
             f=by_id.get(str(m.get("api_fixture_id")))
             r=fixture(f) if f else None
             if not r:continue
-            x,_=state.features(r,min(r[1],now))
+            x,base=state.features(r,min(r[1],now))
             if x is None:continue
             x=np.asarray([x])
             details={}
-            for key,(tree,net,cal,t) in models.items():
-                old=m.get(key)
-                p=float(cal.predict_proba(logit(.55*tree.predict_proba(x)[:,1]+.45*net.predict_proba(x)[:,1]))[0,1])
+            for key,(tree,net,cal,t,prior,idx) in models.items():
+                old=m.get(key);b=base[idx];valid=math.isfinite(b)
+                z=np.column_stack((logit(tree.predict_proba(x)[:,1]),logit(net.predict_proba(x)[:,1]),logit(np.asarray([b if valid else prior])),np.asarray([float(valid)])))
+                p=float(cal.predict_proba(z)[0,1])
                 if not math.isfinite(p):continue
                 m[key]=p;details[key]={"probability":p,"threshold":t,"baseline":old,"yes":p>=t};counts[key]+=1
             if details:m["half_ml"]={"version":VERSION if use_pressure else "half-btts-score-v1","halves":details,"pressure_features":use_pressure}
@@ -264,7 +285,7 @@ def selftest():
     x2,_,_,_,_=dataset(changed)
     assert np.allclose(X[0],x2[0],equal_nan=True)
     assert metrics([0,1,0,1],[.1,.8,.3,.6],.5)["f1"]==1
-    assert 0<threshold(np.array([0,1]*30),np.array([.1,.8]*30))<=.8
+    assert 0<threshold(np.array([0,1]*30),np.array([.1,.8]*30))<=.9
     px,_,_,_,_=dataset(rows,{i:{"home":{"full":{"corners":i}}} for i in range(10)})
     altered,_,_,_,_=dataset(rows,{i:{"home":{"full":{"corners":999 if i==5 else i}}} for i in range(10)})
     assert px.shape[1]>X.shape[1] and np.allclose(px[0],altered[0],equal_nan=True)
