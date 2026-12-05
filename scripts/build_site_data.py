@@ -15,6 +15,7 @@ import requests
 from history_model import History, unavailable, KEYS, key, dt
 from api_football import match_fixture
 from performance import update_performance, settle
+from goal_minutes import enrich as enrich_goal_minutes
 from league_scope import approved, approved_label, selftest as scope_selftest
 
 SB = "https://sportsbookv2.iddaa.com/sportsbook"
@@ -341,6 +342,7 @@ def main():
             # No credentials or API response details in logs.
             print("History error:", type(exc).__name__)
             m.update(unavailable("Geçmiş veri işlenemedi."))
+    enrich_goal_minutes(matches,history.af,previous,datetime.now(timezone.utc))
     archive, matches = archive_started(previous, matches, datetime.now(timezone.utc))
     for m in archive:m["scope_active"]=approved_label(m.get("league"))
     matches.sort(key=lambda m:dt(m["kickoff"]))

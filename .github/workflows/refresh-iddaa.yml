@@ -10,6 +10,7 @@ on:
       - "scripts/sync_supabase.py"
       - "scripts/history_model.py"
       - "scripts/api_football.py"
+      - "scripts/goal_minutes.py"
       - "scripts/league_scope.py"
       - "scripts/refresh_history.py"
       - ".github/workflows/refresh-iddaa.yml"
@@ -68,6 +69,7 @@ jobs:
         run: |
           python scripts/history_model.py
           python scripts/performance.py
+          python scripts/goal_minutes.py
           python scripts/build_site_data.py --selftest
 
       - name: Build current iddaa bulletin

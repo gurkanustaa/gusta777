@@ -206,3 +206,22 @@ body.fixed-shell::before,body.fixed-shell::after{display:block;opacity:.12}
 .fixed-shell>main{background:transparent}
 @media(max-width:760px){body.fixed-shell::before,body.fixed-shell::after{opacity:.09}}
 @media(prefers-contrast:more){body.fixed-shell::before,body.fixed-shell::after{opacity:.045}}
+
+/* Compact side-by-side goal timing statistics. */
+.goal-minute-details{margin:14px 0 0}
+.goal-minute-wrap{border:1px solid #e6ddc3;border-radius:10px;overflow:auto}
+.fixed-shell>main .goal-minute-table{min-width:0;width:100%;table-layout:fixed;font-size:11px;background:#fffbee}
+.goal-minute-table th,.goal-minute-table td{padding:6px 5px;text-align:center;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.fixed-shell>main .goal-minute-table th{position:static;text-transform:none;letter-spacing:0}
+.goal-minute-table th:first-child{width:20%}
+.goal-minute-table thead th[colspan]{width:40%}
+.goal-minute-table .goal-for{color:#267343;font-weight:750}
+.goal-minute-table .goal-against{color:#a62c38;font-weight:750}
+.goal-minute-number{font-weight:750;font-variant-numeric:tabular-nums}
+.goal-minute-track{height:4px;border-radius:4px;overflow:hidden;background:#e9e3d1;margin-top:3px}
+.goal-minute-track i{display:block;height:100%;border-radius:inherit}
+.goal-for-bar{background:#38794c}.goal-against-bar{background:#b84747}
+.goal-minute-missing{color:var(--muted)}
+.goal-minute-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px;color:var(--muted)}
+.goal-minute-meta small{font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:400px){.goal-minute-table th,.goal-minute-table td{padding:5px 3px;font-size:10px}}

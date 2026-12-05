@@ -175,6 +175,9 @@ class ApiFootball:
             if (j.get("paging") or {}).get("total",1)>1:
                 self.errors.add("API-Football incomplete paginated result")
                 return []
+            if path=="teams/statistics":
+                self.last_ok=isinstance(data,dict) and bool(data)
+                return data if self.last_ok else {}
             if not isinstance(data,list):return []
             self.last_ok=True
             if path=="fixtures" and (params or {}).get("status")=="FT":
