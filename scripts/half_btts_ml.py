@@ -14,8 +14,9 @@ from sklearn.metrics import average_precision_score, brier_score_loss, log_loss,
 from sklearn.exceptions import ConvergenceWarning
 from league_scope import approved
 from history_model import dt, WEIGHTS
+from pressure_features import collect_pressure, vector as pressure_vector, summarize as pressure_summary
 
-VERSION="half-btts-ensemble-v1"
+VERSION="half-btts-pressure-v2"
 HALVES=("first_half_btts","second_half_btts")
 COUNTRIES=("England","Germany","Spain","Italy","Netherlands","France","Turkey","World")
 MIN_ROWS=1200
@@ -83,7 +84,10 @@ def half_summary(rows,n):
     return out
 
 class State:
-    def __init__(self):
+    def __init__(self,pressure=None):
+        self.pressure=pressure
+        self.pressure_all=defaultdict(lambda:deque(maxlen=20))
+        self.pressure_venue=defaultdict(lambda:deque(maxlen=20))
         self.all=defaultdict(lambda:deque(maxlen=20))
         self.venue=defaultdict(lambda:deque(maxlen=20))
         self.season=defaultdict(lambda:deque(maxlen=20))
@@ -93,7 +97,7 @@ class State:
         self.last={}
         self.leagues=defaultdict(lambda:np.zeros(3,float))
     def add(self,r):
-        _,t,l,s,h,a,hh,ah,sh,sa=r
+        fid,t,l,s,h,a,hh,ah,sh,sa=r
         for team,other,home,v in ((h,a,1,(hh,ah,sh,sa)),(a,h,0,(ah,hh,sa,sh))):
             x=(t,*v)
             self.all[team].append(x)
@@ -101,6 +105,10 @@ class State:
             self.season[team,l,s].append(x)
             self.season_venue[team,l,s,home].append(x)
             self.last[team]=t
+            if self.pressure is not None:
+                pv=pressure_vector(self.pressure.get(fid,{}),bool(home),v)
+                self.pressure_all[team].append(pv)
+                self.pressure_venue[team,home].append(pv)
         pair=tuple(sorted((h,a)))
         self.h2h[pair].append((int(hh>0 and ah>0),int(sh>0 and sa>0)))
         k=self.leagues[l];k+=np.array([1,int(hh>0 and ah>0),int(sh>0 and sa>0)])
@@ -135,10 +143,14 @@ class State:
                 x=(u[i]+v[j])/2;y=(v[i]+u[j])/2
                 base[k]=(1-math.exp(-x))*(1-math.exp(-y))
         feats.extend(base)
+        if self.pressure is not None:
+            for team,home in ((h,1),(a,0)):
+                for n in (5,10,20):feats.extend(pressure_summary(self.pressure_all[team],n))
+                feats.extend(pressure_summary(self.pressure_venue[team,home],10))
         return feats,base
 
-def dataset(history):
-    state=State();j=0;X=[];Y=[];B=[];dates=[];leagues=[]
+def dataset(history,pressure=None):
+    state=State(pressure);j=0;X=[];Y=[];B=[];dates=[];leagues=[]
     for r in history:
         # All features only use matches assumed finished at least three hours
         # after their kickoff. Simultaneous games never see each other's scores.
@@ -163,8 +175,8 @@ def logit(p):
     p=np.clip(p,1e-5,1-1e-5)
     return np.log(p/(1-p)).reshape(-1,1)
 
-def train(history,now):
-    X,Y,B,dates,leagues=dataset(history)
+def train(history,now,pressure=None):
+    X,Y,B,dates,leagues=dataset(history,pressure)
     report={"version":VERSION,"generated_at":now.isoformat(),"historical_matches":len(history),"feature_rows":len(X),"competitions":len({r[2] for r in history}),"status":"insufficient","halves":{}}
     if len(X)<MIN_ROWS:return {},report
     days=np.unique(dates)
@@ -209,8 +221,13 @@ def apply(matches,af,now):
     fixtures=[f for batch in af.by_day.values() for f in batch]
     try:
         history=collect(af,now,fixtures)
-        models,report=train(history,now)
-        state=State()
+        pressure,pressure_report=collect_pressure(af,history,now)
+        # Avoid claiming a pressure-trained model before broad historical coverage.
+        use_pressure=pressure_report['full_matches']>=1200 and pressure_report['full_matches']>=len(history)*.35
+        models,report=train(history,now,pressure if use_pressure else None)
+        report['pressure']=pressure_report
+        report['pressure_features_enabled']=use_pressure
+        state=State(pressure if use_pressure else None)
         for r in history:state.add(r)
         by_id={str(f.get("fixture",{}).get("id")):f for f in fixtures}
         counts=defaultdict(int)
@@ -228,7 +245,7 @@ def apply(matches,af,now):
                 p=float(cal.predict_proba(logit(.55*tree.predict_proba(x)[:,1]+.45*net.predict_proba(x)[:,1]))[0,1])
                 if not math.isfinite(p):continue
                 m[key]=p;details[key]={"probability":p,"threshold":t,"baseline":old,"yes":p>=t};counts[key]+=1
-            if details:m["half_ml"]={"version":VERSION,"halves":details}
+            if details:m["half_ml"]={"version":VERSION if use_pressure else "half-btts-score-v1","halves":details,"pressure_features":use_pressure}
         report["applied_matches"]=dict(counts)
         print("Half BTTS ML report:",report)
         return report
@@ -248,5 +265,8 @@ def selftest():
     assert np.allclose(X[0],x2[0],equal_nan=True)
     assert metrics([0,1,0,1],[.1,.8,.3,.6],.5)["f1"]==1
     assert 0<threshold(np.array([0,1]*30),np.array([.1,.8]*30))<=.8
+    px,_,_,_,_=dataset(rows,{i:{"home":{"full":{"corners":i}}} for i in range(10)})
+    altered,_,_,_,_=dataset(rows,{i:{"home":{"full":{"corners":999 if i==5 else i}}} for i in range(10)})
+    assert px.shape[1]>X.shape[1] and np.allclose(px[0],altered[0],equal_nan=True)
     print("Half BTTS feature leakage and metrics tests passed")
 if __name__=="__main__":selftest()

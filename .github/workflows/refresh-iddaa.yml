@@ -12,6 +12,7 @@ on:
       - "scripts/api_football.py"
       - "scripts/goal_minutes.py"
       - "scripts/half_btts_ml.py"
+      - "scripts/pressure_features.py"
       - "scripts/league_scope.py"
       - "scripts/refresh_history.py"
       - ".github/workflows/refresh-iddaa.yml"
@@ -71,11 +72,14 @@ jobs:
           python scripts/history_model.py
           python scripts/performance.py
           python scripts/goal_minutes.py
+          python scripts/pressure_features.py
           python scripts/half_btts_ml.py
           python scripts/build_site_data.py --selftest
 
       - name: Build current iddaa bulletin
         env:
+          SUPABASE_URL: https://wegygsyourlsrkymwxlv.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           OMP_NUM_THREADS: "2"
           OPENBLAS_NUM_THREADS: "2"
           MKL_NUM_THREADS: "2"

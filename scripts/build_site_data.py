@@ -343,8 +343,8 @@ def main():
             # No credentials or API response details in logs.
             print("History error:", type(exc).__name__)
             m.update(unavailable("Geçmiş veri işlenemedi."))
-    half_ml_report=apply_half_btts_ml(matches,history.af,datetime.now(timezone.utc))
     enrich_goal_minutes(matches,history.af,previous,datetime.now(timezone.utc))
+    half_ml_report=apply_half_btts_ml(matches,history.af,datetime.now(timezone.utc))
     archive, matches = archive_started(previous, matches, datetime.now(timezone.utc))
     for m in archive:m["scope_active"]=approved_label(m.get("league"))
     enrich_archive_goal_minutes(archive,history.af,datetime.now(timezone.utc))
