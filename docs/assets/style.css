@@ -227,8 +227,4 @@ body.fixed-shell::before,body.fixed-shell::after{display:block;opacity:.12}
 @media(max-width:400px){.goal-minute-table th,.goal-minute-table td{padding:5px 3px;font-size:10px}}
 
 /* Additional navigation item and exact double-half probability filter. */
-.double-btts-summary{margin-bottom:18px;padding:16px 20px}
-.double-btts-summary>strong{color:var(--navy);font-size:16px}
-.double-btts-summary p{margin:7px 0;line-height:1.5}
-#double-btts-count{font-weight:750;color:var(--navy);font-size:14px}
 @media(min-width:951px) and (max-width:1160px){.fixed-shell>.topbar .nav{gap:10px}.fixed-shell>.topbar .navlinks{gap:3px}.fixed-shell>.topbar .navlinks a{font-size:13px;padding:8px 6px}.fixed-shell>.topbar .header-account{max-width:150px}.fixed-shell>.topbar #header-user-name{max-width:90px}}
