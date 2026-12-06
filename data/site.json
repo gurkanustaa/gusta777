@@ -1,11 +1,11 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2026-12-06T21:58:17.536679+00:00",
+  "generated_at": "2026-12-06T22:02:08.482796+00:00",
   "model": "history-scoped-half-ml-v5",
   "half_ml_report": {
     "version": "half-btts-pressure-v2",
-    "generated_at": "2026-12-06T21:55:03.739698+00:00",
+    "generated_at": "2026-12-06T21:59:05.524429+00:00",
     "historical_matches": 9923,
     "feature_rows": 7955,
     "competitions": 24,
@@ -13,19 +13,19 @@
     "halves": {
       "first_half_btts": {
         "active": true,
-        "threshold": 0.22000000000000003,
+        "threshold": 0.22999999999999998,
         "candidate": {
           "n": 1264,
           "positives": 258,
-          "predicted_yes": 446,
-          "true_yes": 101,
-          "precision": 0.226457399103139,
-          "recall": 0.39147286821705424,
-          "f1": 0.2869318181818182,
-          "ap": 0.22880764621628236,
-          "brier": 0.16320713061485922,
-          "logloss": 0.5110945094558158,
-          "threshold": 0.22000000000000003
+          "predicted_yes": 268,
+          "true_yes": 62,
+          "precision": 0.23134328358208955,
+          "recall": 0.24031007751937986,
+          "f1": 0.23574144486692014,
+          "ap": 0.21934417902313427,
+          "brier": 0.163963367153691,
+          "logloss": 0.5140816936669208,
+          "threshold": 0.22999999999999998
         },
         "poisson_tuned": {
           "n": 1264,
@@ -56,18 +56,18 @@
         "all_test": {
           "n": 1423,
           "positives": 291,
-          "predicted_yes": 545,
-          "true_yes": 120,
-          "precision": 0.22018348623853212,
-          "recall": 0.41237113402061853,
-          "f1": 0.28708133971291866,
-          "ap": 0.22972924178863574,
-          "brier": 0.16343311703314814,
-          "logloss": 0.5113278806013806,
-          "threshold": 0.22000000000000003
+          "predicted_yes": 346,
+          "true_yes": 79,
+          "precision": 0.22832369942196531,
+          "recall": 0.27147766323024053,
+          "f1": 0.24803767660910517,
+          "ap": 0.21869361283790661,
+          "brier": 0.16418334124714057,
+          "logloss": 0.5141405464257331,
+          "threshold": 0.22999999999999998
         },
         "prevalence": 0.20411392405063292,
-        "precision_lift": 1.1094657072339833,
+        "precision_lift": 1.133402753673493,
         "score_only_candidate": {
           "n": 1264,
           "positives": 258,
@@ -77,30 +77,30 @@
           "recall": 0.31007751937984496,
           "f1": 0.2627257799671593,
           "ap": 0.22153294451560623,
-          "brier": 0.16421931508920568,
-          "logloss": 0.5172273264371052,
+          "brier": 0.16421931508920543,
+          "logloss": 0.5172273264371019,
           "threshold": 0.21000000000000002
         },
-        "pressure_added_value": true,
+        "pressure_added_value": false,
         "reason": "Seçicilik, sıralama veya ek veri katkısı eşiği geçilmedi",
         "validation_passed": false,
         "experimental": true
       },
       "second_half_btts": {
         "active": true,
-        "threshold": 0.3,
+        "threshold": 0.27,
         "candidate": {
           "n": 1264,
           "positives": 389,
-          "predicted_yes": 296,
-          "true_yes": 109,
-          "precision": 0.36824324324324326,
-          "recall": 0.2802056555269923,
-          "f1": 0.3182481751824818,
-          "ap": 0.34652469834214883,
-          "brier": 0.2136076562887578,
-          "logloss": 0.6192596096037225,
-          "threshold": 0.3
+          "predicted_yes": 752,
+          "true_yes": 254,
+          "precision": 0.3377659574468085,
+          "recall": 0.6529562982005142,
+          "f1": 0.44522348816827345,
+          "ap": 0.3465502919212995,
+          "brier": 0.21348081304896732,
+          "logloss": 0.6193657936683362,
+          "threshold": 0.27
         },
         "poisson_tuned": {
           "n": 1264,
@@ -131,18 +131,18 @@
         "all_test": {
           "n": 1423,
           "positives": 426,
-          "predicted_yes": 375,
-          "true_yes": 128,
-          "precision": 0.3413333333333333,
-          "recall": 0.3004694835680751,
-          "f1": 0.3196004993757803,
-          "ap": 0.32270417564985343,
-          "brier": 0.21020885921176588,
-          "logloss": 0.6118993656060796,
-          "threshold": 0.3
+          "predicted_yes": 894,
+          "true_yes": 290,
+          "precision": 0.3243847874720358,
+          "recall": 0.6807511737089202,
+          "f1": 0.4393939393939394,
+          "ap": 0.32472183986951486,
+          "brier": 0.2101919821669949,
+          "logloss": 0.6122165225717741,
+          "threshold": 0.27
         },
         "prevalence": 0.307753164556962,
-        "precision_lift": 1.1965538803585078,
+        "precision_lift": 1.097522288464694,
         "score_only_candidate": {
           "n": 1264,
           "positives": 389,
@@ -152,8 +152,8 @@
           "recall": 0.40359897172236503,
           "f1": 0.3819951338199513,
           "ap": 0.35909628052330267,
-          "brier": 0.21408648874243932,
-          "logloss": 0.6209198678629849,
+          "brier": 0.21408648874243455,
+          "logloss": 0.6209198678629677,
           "threshold": 0.29
         },
         "pressure_added_value": false,
@@ -177,25 +177,25 @@
       "test": 1423
     },
     "pressure": {
-      "full_matches": 7138,
+      "full_matches": 8214,
       "first_half_matches": 0,
       "second_half_matches": 0,
-      "cached_matches": 7324,
+      "cached_matches": 8419,
       "requests": 100,
       "persistent_cache": true,
       "metric_coverage": {
         "full": {
-          "corners": 7134,
-          "shots": 7064,
-          "shots_on": 7131,
-          "box_shots": 6977,
-          "possession": 7125,
-          "xg": 6018,
+          "corners": 8210,
+          "shots": 8129,
+          "shots_on": 8206,
+          "box_shots": 8030,
+          "possession": 8199,
+          "xg": 6942,
           "attacks": 0,
           "dangerous_attacks": 0,
-          "passes": 6976,
-          "pass_pct": 6378,
-          "red_cards": 1973
+          "passes": 8029,
+          "pass_pct": 7336,
+          "red_cards": 2286
         },
         "first": {
           "corners": 0,
@@ -241,8 +241,8 @@
     "matches": 129,
     "leagues": 11,
     "over_2_5_avg": 0.5815427936085444,
-    "first_half_btts_avg": 0.21441478533641092,
-    "second_half_btts_avg": 0.28197131823722393,
+    "first_half_btts_avg": 0.21262430087343978,
+    "second_half_btts_avg": 0.29208229360089,
     "horizon_hours": 168
   },
   "matches": [
@@ -299,8 +299,8 @@
       "draw": 0.2349334124780975,
       "away_win": 0.4103429041778226,
       "over_2_5": 0.6141577134377003,
-      "first_half_btts": 0.22061652010298324,
-      "second_half_btts": 0.297457669264222,
+      "first_half_btts": 0.22017332962770736,
+      "second_half_btts": 0.2820189990372982,
       "btts": 0.6315221466860326,
       "expected_total_goals": 3.171695402298851,
       "total_goals": {
@@ -380,16 +380,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22061652010298324,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22017332962770736,
+            "threshold": 0.22999999999999998,
             "baseline": 0.21187197687605003,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.297457669264222,
-            "threshold": 0.3,
+            "probability": 0.2820189990372982,
+            "threshold": 0.27,
             "baseline": 0.3841201088511995,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -449,8 +449,8 @@
       "draw": 0.24533712685634365,
       "away_win": 0.24388609815671494,
       "over_2_5": 0.5068681242422952,
-      "first_half_btts": 0.19836416722393363,
-      "second_half_btts": 0.2538057297035466,
+      "first_half_btts": 0.18185139953047086,
+      "second_half_btts": 0.26802720310782024,
       "btts": 0.5265917846131619,
       "expected_total_goals": 2.702011494252874,
       "total_goals": {
@@ -530,14 +530,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19836416722393363,
-            "threshold": 0.22000000000000003,
+            "probability": 0.18185139953047086,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1279414944137174,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2538057297035466,
-            "threshold": 0.3,
+            "probability": 0.26802720310782024,
+            "threshold": 0.27,
             "baseline": 0.33359310546060017,
             "yes": false
           }
@@ -599,8 +599,8 @@
       "draw": 0.23120350822445693,
       "away_win": 0.33615895669919243,
       "over_2_5": 0.6278674777255648,
-      "first_half_btts": 0.22741443540635387,
-      "second_half_btts": 0.29750802895813605,
+      "first_half_btts": 0.21450734198299698,
+      "second_half_btts": 0.3425698389246744,
       "btts": 0.6404041789797292,
       "expected_total_goals": 3.2375,
       "total_goals": {
@@ -680,16 +680,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22741443540635387,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21450734198299698,
+            "threshold": 0.22999999999999998,
             "baseline": 0.27442334772087096,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29750802895813605,
-            "threshold": 0.3,
+            "probability": 0.3425698389246744,
+            "threshold": 0.27,
             "baseline": 0.32869296070931436,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -749,8 +749,8 @@
       "draw": 0.28901660118910216,
       "away_win": 0.2096736394398136,
       "over_2_5": 0.3311009422954605,
-      "first_half_btts": 0.2145619575777909,
-      "second_half_btts": 0.25506328796405525,
+      "first_half_btts": 0.21216367901957112,
+      "second_half_btts": 0.26102168581987906,
       "btts": 0.37669206939618005,
       "expected_total_goals": 2.028735632183908,
       "total_goals": {
@@ -830,14 +830,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2145619575777909,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21216367901957112,
+            "threshold": 0.22999999999999998,
             "baseline": 0.13258635783201553,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.25506328796405525,
-            "threshold": 0.3,
+            "probability": 0.26102168581987906,
+            "threshold": 0.27,
             "baseline": 0.15919965251158052,
             "yes": false
           }
@@ -899,8 +899,8 @@
       "draw": 0.29319553776336443,
       "away_win": 0.34075793274507205,
       "over_2_5": 0.3705753261159468,
-      "first_half_btts": 0.15110019281113682,
-      "second_half_btts": 0.2732286792323731,
+      "first_half_btts": 0.20056409360107044,
+      "second_half_btts": 0.2980592366574897,
       "btts": 0.43928130840722507,
       "expected_total_goals": 2.175,
       "total_goals": {
@@ -980,16 +980,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.15110019281113682,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20056409360107044,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1556252948889769,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2732286792323731,
-            "threshold": 0.3,
+            "probability": 0.2980592366574897,
+            "threshold": 0.27,
             "baseline": 0.17000785236734794,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -1049,8 +1049,8 @@
       "draw": 0.12771499603262865,
       "away_win": 0.0937150601884244,
       "over_2_5": 0.7804851623369927,
-      "first_half_btts": 0.2683905043083719,
-      "second_half_btts": 0.2884220995328564,
+      "first_half_btts": 0.25846880969756686,
+      "second_half_btts": 0.3380359320768698,
       "btts": 0.6178423794600006,
       "expected_total_goals": 4.13111111111111,
       "total_goals": {
@@ -1130,16 +1130,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2683905043083719,
-            "threshold": 0.22000000000000003,
+            "probability": 0.25846880969756686,
+            "threshold": 0.22999999999999998,
             "baseline": 0.19271182081316224,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2884220995328564,
-            "threshold": 0.3,
+            "probability": 0.3380359320768698,
+            "threshold": 0.27,
             "baseline": 0.4351676226974705,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -1199,8 +1199,8 @@
       "draw": 0.19377147783278373,
       "away_win": 0.4879134205675595,
       "over_2_5": 0.8079843622684579,
-      "first_half_btts": 0.26991301734538253,
-      "second_half_btts": 0.27205732609028777,
+      "first_half_btts": 0.27044129605942285,
+      "second_half_btts": 0.27174056025920384,
       "btts": 0.7789400689002529,
       "expected_total_goals": 4.343055555555555,
       "total_goals": {
@@ -1280,16 +1280,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.26991301734538253,
-            "threshold": 0.22000000000000003,
+            "probability": 0.27044129605942285,
+            "threshold": 0.22999999999999998,
             "baseline": 0.5195504453169651,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.27205732609028777,
-            "threshold": 0.3,
+            "probability": 0.27174056025920384,
+            "threshold": 0.27,
             "baseline": 0.31675249022933977,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -1349,8 +1349,8 @@
       "draw": 0.19625203060289323,
       "away_win": 0.32580187572440167,
       "over_2_5": 0.7995588652684682,
-      "first_half_btts": 0.2549249662059978,
-      "second_half_btts": 0.29040391641879926,
+      "first_half_btts": 0.21174956413801868,
+      "second_half_btts": 0.2845607578506249,
       "btts": 0.7731253308283722,
       "expected_total_goals": 4.275555555555556,
       "total_goals": {
@@ -1430,16 +1430,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2549249662059978,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21174956413801868,
+            "threshold": 0.22999999999999998,
             "baseline": 0.492468086822402,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29040391641879926,
-            "threshold": 0.3,
+            "probability": 0.2845607578506249,
+            "threshold": 0.27,
             "baseline": 0.33454880919333113,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -1499,8 +1499,8 @@
       "draw": 0.22607050491364178,
       "away_win": 0.3523093040628176,
       "over_2_5": 0.6581119034404117,
-      "first_half_btts": 0.2258697861091296,
-      "second_half_btts": 0.2622709812700328,
+      "first_half_btts": 0.1829467931827625,
+      "second_half_btts": 0.2764520556601362,
       "btts": 0.6650671963265824,
       "expected_total_goals": 3.388888888888889,
       "total_goals": {
@@ -1580,16 +1580,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2258697861091296,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1829467931827625,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1939686158442262,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2622709812700328,
-            "threshold": 0.3,
+            "probability": 0.2764520556601362,
+            "threshold": 0.27,
             "baseline": 0.43527617890664766,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -1649,8 +1649,8 @@
       "draw": 0.1747062156402117,
       "away_win": 0.4496882718072196,
       "over_2_5": 0.9081282408132465,
-      "first_half_btts": 0.2353825388735156,
-      "second_half_btts": 0.2522403368635059,
+      "first_half_btts": 0.2455093464946033,
+      "second_half_btts": 0.26821096814493817,
       "btts": 0.8720508837423462,
       "expected_total_goals": 5.444444444444444,
       "total_goals": {
@@ -1730,14 +1730,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2353825388735156,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2455093464946033,
+            "threshold": 0.22999999999999998,
             "baseline": 0.5861989246516905,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2522403368635059,
-            "threshold": 0.3,
+            "probability": 0.26821096814493817,
+            "threshold": 0.27,
             "baseline": 0.4894230799043777,
             "yes": false
           }
@@ -1799,8 +1799,8 @@
       "draw": 0.1855573876227131,
       "away_win": 0.22038180929909026,
       "over_2_5": 0.7618966944464557,
-      "first_half_btts": 0.2525749921893624,
-      "second_half_btts": 0.32009776740063306,
+      "first_half_btts": 0.2735161897975684,
+      "second_half_btts": 0.3540980538699465,
       "btts": 0.7131004801164056,
       "expected_total_goals": 4.0,
       "total_goals": {
@@ -1880,14 +1880,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2525749921893624,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2735161897975684,
+            "threshold": 0.22999999999999998,
             "baseline": 0.12474252752676354,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.32009776740063306,
-            "threshold": 0.3,
+            "probability": 0.3540980538699465,
+            "threshold": 0.27,
             "baseline": 0.5861989246516907,
             "yes": true
           }
@@ -1949,8 +1949,8 @@
       "draw": 0.16083176964353232,
       "away_win": 0.13503717580041275,
       "over_2_5": 0.7274951402549933,
-      "first_half_btts": 0.2608759862685615,
-      "second_half_btts": 0.2781180169242018,
+      "first_half_btts": 0.27399553181874253,
+      "second_half_btts": 0.2742303488091147,
       "btts": 0.6241970258805317,
       "expected_total_goals": 3.777777777777778,
       "total_goals": {
@@ -2030,16 +2030,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2608759862685615,
-            "threshold": 0.22000000000000003,
+            "probability": 0.27399553181874253,
+            "threshold": 0.22999999999999998,
             "baseline": 0.24100057953278523,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2781180169242018,
-            "threshold": 0.3,
+            "probability": 0.2742303488091147,
+            "threshold": 0.27,
             "baseline": 0.3580983844027299,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -2099,8 +2099,8 @@
       "draw": 0.09222100950593666,
       "away_win": 0.06230096092998333,
       "over_2_5": 0.8553402666208318,
-      "first_half_btts": 0.26028668862206206,
-      "second_half_btts": 0.24740624921386423,
+      "first_half_btts": 0.21239428736394103,
+      "second_half_btts": 0.29682388796424936,
       "btts": 0.6362354623204755,
       "expected_total_goals": 4.777777777777778,
       "total_goals": {
@@ -2180,16 +2180,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.26028668862206206,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21239428736394103,
+            "threshold": 0.22999999999999998,
             "baseline": 0.3199610532396792,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.24740624921386423,
-            "threshold": 0.3,
+            "probability": 0.29682388796424936,
+            "threshold": 0.27,
             "baseline": 0.3553138440653914,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -2249,8 +2249,8 @@
       "draw": 0.18925905441081922,
       "away_win": 0.4855902762388729,
       "over_2_5": 0.8325749835728111,
-      "first_half_btts": 0.23845014532387357,
-      "second_half_btts": 0.2705253014954261,
+      "first_half_btts": 0.2764530628075055,
+      "second_half_btts": 0.29185760970941926,
       "btts": 0.8004019691866511,
       "expected_total_goals": 4.555555555555555,
       "total_goals": {
@@ -2330,16 +2330,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23845014532387357,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2764530628075055,
+            "threshold": 0.22999999999999998,
             "baseline": 0.292220439719237,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2705253014954261,
-            "threshold": 0.3,
+            "probability": 0.29185760970941926,
+            "threshold": 0.27,
             "baseline": 0.5924625552766679,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -2399,8 +2399,8 @@
       "draw": 0.146704734826322,
       "away_win": 0.6665187348038583,
       "over_2_5": 0.8968772712592858,
-      "first_half_btts": 0.22808570281384902,
-      "second_half_btts": 0.2906948209348887,
+      "first_half_btts": 0.18777556737950898,
+      "second_half_btts": 0.31072908683059786,
       "btts": 0.820117848397748,
       "expected_total_goals": 5.277777777777779,
       "total_goals": {
@@ -2480,16 +2480,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22808570281384902,
-            "threshold": 0.22000000000000003,
+            "probability": 0.18777556737950898,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1299194044324675,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2906948209348887,
-            "threshold": 0.3,
+            "probability": 0.31072908683059786,
+            "threshold": 0.27,
             "baseline": 0.7324680681867672,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -2549,8 +2549,8 @@
       "draw": 0.32357827706512815,
       "away_win": 0.3833638207226069,
       "over_2_5": 0.2783205906124928,
-      "first_half_btts": 0.2228016040044508,
-      "second_half_btts": 0.27263907681050653,
+      "first_half_btts": 0.19221789528399846,
+      "second_half_btts": 0.26300515932460516,
       "btts": 0.3574020964011733,
       "expected_total_goals": 1.8333333333333333,
       "total_goals": {
@@ -2630,14 +2630,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2228016040044508,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19221789528399846,
+            "threshold": 0.22999999999999998,
             "baseline": 0.06665153933498008,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.27263907681050653,
-            "threshold": 0.3,
+            "probability": 0.26300515932460516,
+            "threshold": 0.27,
             "baseline": 0.1702320908290102,
             "yes": false
           }
@@ -2699,8 +2699,8 @@
       "draw": 0.20186509927779736,
       "away_win": 0.3675520991900882,
       "over_2_5": 0.7853146939137182,
-      "first_half_btts": 0.235255030588892,
-      "second_half_btts": 0.31365305934041937,
+      "first_half_btts": 0.21631038770190175,
+      "second_half_btts": 0.30830870579940595,
       "btts": 0.7656097263697089,
       "expected_total_goals": 4.166666666666667,
       "total_goals": {
@@ -2780,14 +2780,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.235255030588892,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21631038770190175,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2126993643929708,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31365305934041937,
-            "threshold": 0.3,
+            "probability": 0.30830870579940595,
+            "threshold": 0.27,
             "baseline": 0.5831556293521167,
             "yes": true
           }
@@ -2849,8 +2849,8 @@
       "draw": 0.22445881606309742,
       "away_win": 0.4107165673534229,
       "over_2_5": 0.6687548841082736,
-      "first_half_btts": 0.23485228099364508,
-      "second_half_btts": 0.278870447004434,
+      "first_half_btts": 0.24512003926078194,
+      "second_half_btts": 0.26922436242712755,
       "btts": 0.6740335735912678,
       "expected_total_goals": 3.4444444444444446,
       "total_goals": {
@@ -2930,14 +2930,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23485228099364508,
-            "threshold": 0.22000000000000003,
+            "probability": 0.24512003926078194,
+            "threshold": 0.22999999999999998,
             "baseline": 0.15294563200405495,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.278870447004434,
-            "threshold": 0.3,
+            "probability": 0.26922436242712755,
+            "threshold": 0.27,
             "baseline": 0.4976246728537146,
             "yes": false
           }
@@ -2999,8 +2999,8 @@
       "draw": 0.1839599842827965,
       "away_win": 0.26509510143768145,
       "over_2_5": 0.8184589271768403,
-      "first_half_btts": 0.25309471532837097,
-      "second_half_btts": 0.2635012678731989,
+      "first_half_btts": 0.23572212564536565,
+      "second_half_btts": 0.32966250380912265,
       "btts": 0.7763391980122976,
       "expected_total_goals": 4.430555555555555,
       "total_goals": {
@@ -3080,16 +3080,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.25309471532837097,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23572212564536565,
+            "threshold": 0.22999999999999998,
             "baseline": 0.4297124771571592,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2635012678731989,
-            "threshold": 0.3,
+            "probability": 0.32966250380912265,
+            "threshold": 0.27,
             "baseline": 0.43999357905026687,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -3149,8 +3149,8 @@
       "draw": 0.11846549969330841,
       "away_win": 0.7413068687335999,
       "over_2_5": 0.9392983914989672,
-      "first_half_btts": 0.21650139242305586,
-      "second_half_btts": 0.3265151545268392,
+      "first_half_btts": 0.19961523491884345,
+      "second_half_btts": 0.29657530306817537,
       "btts": 0.8458418202397964,
       "expected_total_goals": 6.028673835125449,
       "total_goals": {
@@ -3230,14 +3230,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21650139242305586,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19961523491884345,
+            "threshold": 0.22999999999999998,
             "baseline": 0.32466828775767087,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3265151545268392,
-            "threshold": 0.3,
+            "probability": 0.29657530306817537,
+            "threshold": 0.27,
             "baseline": 0.698552416411995,
             "yes": true
           }
@@ -3299,8 +3299,8 @@
       "draw": 0.2026240235670368,
       "away_win": 0.31350480873134007,
       "over_2_5": 0.7618966944464557,
-      "first_half_btts": 0.22738531117103267,
-      "second_half_btts": 0.2783196612686263,
+      "first_half_btts": 0.2046977908164322,
+      "second_half_btts": 0.2728557071014978,
       "btts": 0.7409343002607722,
       "expected_total_goals": 4.0,
       "total_goals": {
@@ -3380,16 +3380,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22738531117103267,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2046977908164322,
+            "threshold": 0.22999999999999998,
             "baseline": 0.35245488125151203,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2783196612686263,
-            "threshold": 0.3,
+            "probability": 0.2728557071014978,
+            "threshold": 0.27,
             "baseline": 0.3930099757592754,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -3449,8 +3449,8 @@
       "draw": 0.2699189401844915,
       "away_win": 0.3782785029655887,
       "over_2_5": 0.4561868841166704,
-      "first_half_btts": 0.2737848102040912,
-      "second_half_btts": 0.2787636696800363,
+      "first_half_btts": 0.2706457221791038,
+      "second_half_btts": 0.3149873124047164,
       "btts": 0.5088543221722607,
       "expected_total_goals": 2.5,
       "total_goals": {
@@ -3530,16 +3530,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2737848102040912,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2706457221791038,
+            "threshold": 0.22999999999999998,
             "baseline": 0.20237238334976163,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2787636696800363,
-            "threshold": 0.3,
+            "probability": 0.3149873124047164,
+            "threshold": 0.27,
             "baseline": 0.21923064215638569,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -3599,8 +3599,8 @@
       "draw": 0.24015532429116174,
       "away_win": 0.11156146017905055,
       "over_2_5": 0.3533680091397209,
-      "first_half_btts": 0.23297550093062433,
-      "second_half_btts": 0.2620803814176106,
+      "first_half_btts": 0.2149037335403046,
+      "second_half_btts": 0.28893135699655625,
       "btts": 0.3149070326117944,
       "expected_total_goals": 2.111111111111111,
       "total_goals": {
@@ -3680,16 +3680,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23297550093062433,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2149037335403046,
+            "threshold": 0.22999999999999998,
             "baseline": 0.12177025700856674,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2620803814176106,
-            "threshold": 0.3,
+            "probability": 0.28893135699655625,
+            "threshold": 0.27,
             "baseline": 0.11801331655966445,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -3749,8 +3749,8 @@
       "draw": 0.21889304987098615,
       "away_win": 0.37932197949689195,
       "over_2_5": 0.6992156075214954,
-      "first_half_btts": 0.187327519366708,
-      "second_half_btts": 0.25513244105938704,
+      "first_half_btts": 0.2036894756220246,
+      "second_half_btts": 0.24801356913617947,
       "btts": 0.698128744465449,
       "expected_total_goals": 3.6111111111111107,
       "total_goals": {
@@ -3830,14 +3830,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.187327519366708,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2036894756220246,
+            "threshold": 0.22999999999999998,
             "baseline": 0.3329581659353995,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.25513244105938704,
-            "threshold": 0.3,
+            "probability": 0.24801356913617947,
+            "threshold": 0.27,
             "baseline": 0.372248028011866,
             "yes": false
           }
@@ -3899,8 +3899,8 @@
       "draw": 0.2172651605145424,
       "away_win": 0.14140906267945225,
       "over_2_5": 0.480872854400089,
-      "first_half_btts": 0.25453309845251343,
-      "second_half_btts": 0.2922503066857246,
+      "first_half_btts": 0.2789530453360696,
+      "second_half_btts": 0.2769844439075416,
       "btts": 0.440007452673828,
       "expected_total_goals": 2.5972222222222223,
       "total_goals": {
@@ -3980,16 +3980,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.25453309845251343,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2789530453360696,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2004966937527319,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2922503066857246,
-            "threshold": 0.3,
+            "probability": 0.2769844439075416,
+            "threshold": 0.27,
             "baseline": 0.05858475654349965,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -4049,8 +4049,8 @@
       "draw": 0.1874174089038801,
       "away_win": 0.5117452589086618,
       "over_2_5": 0.828411695926532,
-      "first_half_btts": 0.2642988237860446,
-      "second_half_btts": 0.33476596247410795,
+      "first_half_btts": 0.2964920766823175,
+      "second_half_btts": 0.3421849390407293,
       "btts": 0.7929958036058267,
       "expected_total_goals": 4.517777777777778,
       "total_goals": {
@@ -4130,14 +4130,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2642988237860446,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2964920766823175,
+            "threshold": 0.22999999999999998,
             "baseline": 0.5084170123423734,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.33476596247410795,
-            "threshold": 0.3,
+            "probability": 0.3421849390407293,
+            "threshold": 0.27,
             "baseline": 0.37838157867873384,
             "yes": true
           }
@@ -4199,8 +4199,8 @@
       "draw": 0.19374793370562585,
       "away_win": 0.16852676535524952,
       "over_2_5": 0.636091147005432,
-      "first_half_btts": 0.21228692541462166,
-      "second_half_btts": 0.2407667232119123,
+      "first_half_btts": 0.2600842355642905,
+      "second_half_btts": 0.24885547662595048,
       "btts": 0.5813449041196215,
       "expected_total_goals": 3.2777777777777777,
       "total_goals": {
@@ -4280,14 +4280,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21228692541462166,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2600842355642905,
+            "threshold": 0.22999999999999998,
             "baseline": 0.11266342936836898,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2407667232119123,
-            "threshold": 0.3,
+            "probability": 0.24885547662595048,
+            "threshold": 0.27,
             "baseline": 0.17229533706847514,
             "yes": false
           }
@@ -4349,8 +4349,8 @@
       "draw": 0.24871254695354977,
       "away_win": 0.6347047491427875,
       "over_2_5": 0.33835702360941033,
-      "first_half_btts": 0.2087328917086572,
-      "second_half_btts": 0.24204430268508412,
+      "first_half_btts": 0.21839121969948636,
+      "second_half_btts": 0.27553526621594665,
       "btts": 0.31041894515112917,
       "expected_total_goals": 2.0555555555555554,
       "total_goals": {
@@ -4430,16 +4430,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2087328917086572,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21839121969948636,
+            "threshold": 0.22999999999999998,
             "baseline": 0.11266342936836898,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.24204430268508412,
-            "threshold": 0.3,
+            "probability": 0.27553526621594665,
+            "threshold": 0.27,
             "baseline": 0.12474252752676354,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -4499,8 +4499,8 @@
       "draw": 0.20139001166527887,
       "away_win": 0.29478879685320686,
       "over_2_5": 0.7565976999633124,
-      "first_half_btts": 0.2294896656622971,
-      "second_half_btts": 0.2838173381525847,
+      "first_half_btts": 0.22535386588416026,
+      "second_half_btts": 0.2893121429577977,
       "btts": 0.7331318120985225,
       "expected_total_goals": 3.9641577060931903,
       "total_goals": {
@@ -4580,16 +4580,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2294896656622971,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22535386588416026,
+            "threshold": 0.22999999999999998,
             "baseline": 0.24179487874662303,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2838173381525847,
-            "threshold": 0.3,
+            "probability": 0.2893121429577977,
+            "threshold": 0.27,
             "baseline": 0.42153502747795163,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -4649,8 +4649,8 @@
       "draw": 0.359416388220985,
       "away_win": 0.3202918058895075,
       "over_2_5": 0.20522238547799365,
-      "first_half_btts": 0.18706577019382434,
-      "second_half_btts": 0.2943365294201097,
+      "first_half_btts": 0.1741819022872461,
+      "second_half_btts": 0.3102887329717104,
       "btts": 0.292220439719237,
       "expected_total_goals": 1.5555555555555556,
       "total_goals": {
@@ -4730,16 +4730,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18706577019382434,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1741819022872461,
+            "threshold": 0.22999999999999998,
             "baseline": 0.048328128398858965,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2943365294201097,
-            "threshold": 0.3,
+            "probability": 0.3102887329717104,
+            "threshold": 0.27,
             "baseline": 0.16771496034218905,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -4799,8 +4799,8 @@
       "draw": 0.21434718332855326,
       "away_win": 0.3214209843932101,
       "over_2_5": 0.7067208121738013,
-      "first_half_btts": 0.26590491932630816,
-      "second_half_btts": 0.3001893978863218,
+      "first_half_btts": 0.23466607138477463,
+      "second_half_btts": 0.2610419983886129,
       "btts": 0.6989836081248638,
       "expected_total_goals": 3.654121863799283,
       "total_goals": {
@@ -4880,16 +4880,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.26590491932630816,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23466607138477463,
+            "threshold": 0.22999999999999998,
             "baseline": 0.32250367991522505,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3001893978863218,
-            "threshold": 0.3,
+            "probability": 0.2610419983886129,
+            "threshold": 0.27,
             "baseline": 0.2920335353947017,
-            "yes": true
+            "yes": false
           }
         },
         "pressure_features": true,
@@ -4949,8 +4949,8 @@
       "draw": 0.4055485444665369,
       "away_win": 0.40170703839159294,
       "over_2_5": 0.12536733075826145,
-      "first_half_btts": 0.09867821167265937,
-      "second_half_btts": 0.19773924310471597,
+      "first_half_btts": 0.07794601659660937,
+      "second_half_btts": 0.1507035518666611,
       "btts": 0.1939686158442262,
       "expected_total_goals": 1.2222222222222223,
       "total_goals": {
@@ -5030,14 +5030,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.09867821167265937,
-            "threshold": 0.22000000000000003,
+            "probability": 0.07794601659660937,
+            "threshold": 0.22999999999999998,
             "baseline": 0.0,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.19773924310471597,
-            "threshold": 0.3,
+            "probability": 0.1507035518666611,
+            "threshold": 0.27,
             "baseline": 0.0,
             "yes": false
           }
@@ -5099,8 +5099,8 @@
       "draw": 0.2847665028776971,
       "away_win": 0.3300734678734035,
       "over_2_5": 0.3980598178647874,
-      "first_half_btts": 0.20163306524738892,
-      "second_half_btts": 0.29422954601427365,
+      "first_half_btts": 0.186869971999213,
+      "second_half_btts": 0.27720633949906465,
       "btts": 0.46117416281891593,
       "expected_total_goals": 2.2777777777777777,
       "total_goals": {
@@ -5180,16 +5180,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20163306524738892,
-            "threshold": 0.22000000000000003,
+            "probability": 0.186869971999213,
+            "threshold": 0.22999999999999998,
             "baseline": 0.07357639248257332,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29422954601427365,
-            "threshold": 0.3,
+            "probability": 0.27720633949906465,
+            "threshold": 0.27,
             "baseline": 0.29553640538632897,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -5249,8 +5249,8 @@
       "draw": 0.19322233155487958,
       "away_win": 0.24519036237703307,
       "over_2_5": 0.7536428350058106,
-      "first_half_btts": 0.21540296654851185,
-      "second_half_btts": 0.32626795838754535,
+      "first_half_btts": 0.21705676472673383,
+      "second_half_btts": 0.29169002770602515,
       "btts": 0.7165583310213437,
       "expected_total_goals": 3.9444444444444446,
       "total_goals": {
@@ -5330,14 +5330,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21540296654851185,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21705676472673383,
+            "threshold": 0.22999999999999998,
             "baseline": 0.26999047303276674,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.32626795838754535,
-            "threshold": 0.3,
+            "probability": 0.29169002770602515,
+            "threshold": 0.27,
             "baseline": 0.46507696036737606,
             "yes": true
           }
@@ -5399,8 +5399,8 @@
       "draw": 0.19390141937686056,
       "away_win": 0.366500402134889,
       "over_2_5": 0.8241598282227045,
-      "first_half_btts": 0.22907825559675007,
-      "second_half_btts": 0.25601860495823553,
+      "first_half_btts": 0.2070146568995908,
+      "second_half_btts": 0.32019796381946414,
       "btts": 0.7973509319023951,
       "expected_total_goals": 4.48,
       "total_goals": {
@@ -5480,16 +5480,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22907825559675007,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2070146568995908,
+            "threshold": 0.22999999999999998,
             "baseline": 0.24281272904201337,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.25601860495823553,
-            "threshold": 0.3,
+            "probability": 0.32019796381946414,
+            "threshold": 0.27,
             "baseline": 0.582705053653961,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -5549,8 +5549,8 @@
       "draw": 0.22055560627374887,
       "away_win": 0.46517450723712067,
       "over_2_5": 0.6718123510449697,
-      "first_half_btts": 0.2206246929697059,
-      "second_half_btts": 0.23952219047990997,
+      "first_half_btts": 0.21370001146811685,
+      "second_half_btts": 0.24507974917694925,
       "btts": 0.670946337128902,
       "expected_total_goals": 3.4606451612903224,
       "total_goals": {
@@ -5630,14 +5630,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2206246929697059,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21370001146811685,
+            "threshold": 0.22999999999999998,
             "baseline": 0.23055404546474323,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.23952219047990997,
-            "threshold": 0.3,
+            "probability": 0.24507974917694925,
+            "threshold": 0.27,
             "baseline": 0.423398323698042,
             "yes": false
           }
@@ -5699,8 +5699,8 @@
       "draw": 0.2666024205976868,
       "away_win": 0.2465291062343092,
       "over_2_5": 0.42738561005506226,
-      "first_half_btts": 0.21069731874468695,
-      "second_half_btts": 0.26460481128953783,
+      "first_half_btts": 0.18884607295124695,
+      "second_half_btts": 0.2803465776874076,
       "btts": 0.4669589042449337,
       "expected_total_goals": 2.388888888888889,
       "total_goals": {
@@ -5780,16 +5780,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21069731874468695,
-            "threshold": 0.22000000000000003,
+            "probability": 0.18884607295124695,
+            "threshold": 0.22999999999999998,
             "baseline": 0.10771621421870767,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.26460481128953783,
-            "threshold": 0.3,
+            "probability": 0.2803465776874076,
+            "threshold": 0.27,
             "baseline": 0.2502633044969918,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -5849,8 +5849,8 @@
       "draw": 0.25131730584238116,
       "away_win": 0.3522541872939733,
       "over_2_5": 0.5358266573261381,
-      "first_half_btts": 0.2091905644098153,
-      "second_half_btts": 0.31125926390654873,
+      "first_half_btts": 0.20376136576266546,
+      "second_half_btts": 0.28701786458183176,
       "btts": 0.5711463044623442,
       "expected_total_goals": 2.822222222222222,
       "total_goals": {
@@ -5930,14 +5930,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2091905644098153,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20376136576266546,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1357148368275094,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31125926390654873,
-            "threshold": 0.3,
+            "probability": 0.28701786458183176,
+            "threshold": 0.27,
             "baseline": 0.29022071511463404,
             "yes": true
           }
@@ -5999,8 +5999,8 @@
       "draw": 0.19216000982229794,
       "away_win": 0.7077989530496529,
       "over_2_5": 0.48625718351910974,
-      "first_half_btts": 0.160921281756425,
-      "second_half_btts": 0.2294600705764661,
+      "first_half_btts": 0.20560197554265996,
+      "second_half_btts": 0.23136225912238428,
       "btts": 0.39206233845205474,
       "expected_total_goals": 2.618709677419355,
       "total_goals": {
@@ -6080,14 +6080,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.160921281756425,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20560197554265996,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1852037446849176,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2294600705764661,
-            "threshold": 0.3,
+            "probability": 0.23136225912238428,
+            "threshold": 0.27,
             "baseline": 0.1264955944262205,
             "yes": false
           }
@@ -6149,8 +6149,8 @@
       "draw": 0.270072686847088,
       "away_win": 0.31964384021384445,
       "over_2_5": 0.45004915551721103,
-      "first_half_btts": 0.21021416597702752,
-      "second_half_btts": 0.3081718698530011,
+      "first_half_btts": 0.18795122391798696,
+      "second_half_btts": 0.3125157151867531,
       "btts": 0.501568473778588,
       "expected_total_goals": 2.4761290322580645,
       "total_goals": {
@@ -6230,14 +6230,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21021416597702752,
-            "threshold": 0.22000000000000003,
+            "probability": 0.18795122391798696,
+            "threshold": 0.22999999999999998,
             "baseline": 0.06595474935023467,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3081718698530011,
-            "threshold": 0.3,
+            "probability": 0.3125157151867531,
+            "threshold": 0.27,
             "baseline": 0.26806690596380967,
             "yes": true
           }
@@ -6299,8 +6299,8 @@
       "draw": 0.28135300878822517,
       "away_win": 0.269829932104023,
       "over_2_5": 0.3906607330017219,
-      "first_half_btts": 0.16705615208643393,
-      "second_half_btts": 0.2578408627764833,
+      "first_half_btts": 0.18076297846317796,
+      "second_half_btts": 0.2816659858193848,
       "btts": 0.44548173509553535,
       "expected_total_goals": 2.25,
       "total_goals": {
@@ -6380,16 +6380,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.16705615208643393,
-            "threshold": 0.22000000000000003,
+            "probability": 0.18076297846317796,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2159819398222096,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2578408627764833,
-            "threshold": 0.3,
+            "probability": 0.2816659858193848,
+            "threshold": 0.27,
             "baseline": 0.13499125923715188,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -6449,8 +6449,8 @@
       "draw": 0.2238031863086378,
       "away_win": 0.6740494077562244,
       "over_2_5": 0.38323878141612355,
-      "first_half_btts": 0.17662483611125876,
-      "second_half_btts": 0.30923744220535776,
+      "first_half_btts": 0.23891334068943426,
+      "second_half_btts": 0.28714341339341204,
       "btts": 0.3231686985595973,
       "expected_total_goals": 2.2222222222222223,
       "total_goals": {
@@ -6530,14 +6530,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17662483611125876,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23891334068943426,
+            "threshold": 0.22999999999999998,
             "baseline": 0.07840372261827087,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.30923744220535776,
-            "threshold": 0.3,
+            "probability": 0.28714341339341204,
+            "threshold": 0.27,
             "baseline": 0.17109020344135603,
             "yes": true
           }
@@ -6599,8 +6599,8 @@
       "draw": 0.2840849263106676,
       "away_win": 0.34078147458907476,
       "over_2_5": 0.4017501102969875,
-      "first_half_btts": 0.09597627144706462,
-      "second_half_btts": 0.3305160133820048,
+      "first_half_btts": 0.07845636769471408,
+      "second_half_btts": 0.3754736150894836,
       "btts": 0.4647967615777377,
       "expected_total_goals": 2.291666666666667,
       "total_goals": {
@@ -6680,14 +6680,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.09597627144706462,
-            "threshold": 0.22000000000000003,
+            "probability": 0.07845636769471408,
+            "threshold": 0.22999999999999998,
             "baseline": 0.0,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3305160133820048,
-            "threshold": 0.3,
+            "probability": 0.3754736150894836,
+            "threshold": 0.27,
             "baseline": 0.41353134370960193,
             "yes": true
           }
@@ -6749,8 +6749,8 @@
       "draw": 0.19250791564595146,
       "away_win": 0.19889516644550573,
       "over_2_5": 0.6955774328276867,
-      "first_half_btts": 0.2159145620222937,
-      "second_half_btts": 0.3114625715581942,
+      "first_half_btts": 0.2005968629053438,
+      "second_half_btts": 0.3265595590546649,
       "btts": 0.6486337691303963,
       "expected_total_goals": 3.5905555555555555,
       "total_goals": {
@@ -6830,14 +6830,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2159145620222937,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2005968629053438,
+            "threshold": 0.22999999999999998,
             "baseline": 0.29746680643930956,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3114625715581942,
-            "threshold": 0.3,
+            "probability": 0.3265595590546649,
+            "threshold": 0.27,
             "baseline": 0.34772422292208166,
             "yes": true
           }
@@ -6899,8 +6899,8 @@
       "draw": 0.14738068204233204,
       "away_win": 0.04608340921325537,
       "over_2_5": 0.48157042406394945,
-      "first_half_btts": 0.22120118078836856,
-      "second_half_btts": 0.26574560640225325,
+      "first_half_btts": 0.16774474907327427,
+      "second_half_btts": 0.29031813022772085,
       "btts": 0.27013874776405006,
       "expected_total_goals": 2.6,
       "total_goals": {
@@ -6980,16 +6980,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22120118078836856,
-            "threshold": 0.22000000000000003,
+            "probability": 0.16774474907327427,
+            "threshold": 0.22999999999999998,
             "baseline": 0.10886929030103215,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.26574560640225325,
-            "threshold": 0.3,
+            "probability": 0.29031813022772085,
+            "threshold": 0.27,
             "baseline": 0.10844627247360657,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -7049,8 +7049,8 @@
       "draw": 0.2677684629348367,
       "away_win": 0.5900864191090671,
       "over_2_5": 0.3233235838169365,
-      "first_half_btts": 0.11677880517945041,
-      "second_half_btts": 0.2918159002636432,
+      "first_half_btts": 0.08757002180623433,
+      "second_half_btts": 0.32012170771381315,
       "btts": 0.3257047795134799,
       "expected_total_goals": 2.0,
       "total_goals": {
@@ -7130,16 +7130,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.11677880517945041,
-            "threshold": 0.22000000000000003,
+            "probability": 0.08757002180623433,
+            "threshold": 0.22999999999999998,
             "baseline": 0.0,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2918159002636432,
-            "threshold": 0.3,
+            "probability": 0.32012170771381315,
+            "threshold": 0.27,
             "baseline": 0.21923064215638569,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -7199,8 +7199,8 @@
       "draw": 0.24270498284096456,
       "away_win": 0.4402763909395867,
       "over_2_5": 0.5656986559709042,
-      "first_half_btts": 0.23694912404888516,
-      "second_half_btts": 0.3320581145874981,
+      "first_half_btts": 0.2159364260032664,
+      "second_half_btts": 0.3469516041905635,
       "btts": 0.5904659706639166,
       "expected_total_goals": 2.950806451612903,
       "total_goals": {
@@ -7280,14 +7280,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23694912404888516,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2159364260032664,
+            "threshold": 0.22999999999999998,
             "baseline": 0.35131286988079996,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3320581145874981,
-            "threshold": 0.3,
+            "probability": 0.3469516041905635,
+            "threshold": 0.27,
             "baseline": 0.1866302563251323,
             "yes": true
           }
@@ -7349,8 +7349,8 @@
       "draw": 0.5172691855920092,
       "away_win": 0.22154106201342771,
       "over_2_5": 0.05034126655416438,
-      "first_half_btts": 0.07851647800966896,
-      "second_half_btts": 0.2715608127818702,
+      "first_half_btts": 0.07298957418029128,
+      "second_half_btts": 0.23917256284070787,
       "btts": 0.11261904549553796,
       "expected_total_goals": 0.8200000000000001,
       "total_goals": {
@@ -7430,14 +7430,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.07851647800966896,
-            "threshold": 0.22000000000000003,
+            "probability": 0.07298957418029128,
+            "threshold": 0.22999999999999998,
             "baseline": 0.0,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2715608127818702,
-            "threshold": 0.3,
+            "probability": 0.23917256284070787,
+            "threshold": 0.27,
             "baseline": 0.052419580114176766,
             "yes": false
           }
@@ -7499,8 +7499,8 @@
       "draw": 0.24336386442689037,
       "away_win": 0.543519966530418,
       "over_2_5": 0.4843562195643396,
-      "first_half_btts": 0.20933157716056322,
-      "second_half_btts": 0.3189836829256008,
+      "first_half_btts": 0.1754637369211744,
+      "second_half_btts": 0.338220427026204,
       "btts": 0.4956817172625334,
       "expected_total_goals": 2.611111111111111,
       "total_goals": {
@@ -7580,14 +7580,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20933157716056322,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1754637369211744,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2645335124902753,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3189836829256008,
-            "threshold": 0.3,
+            "probability": 0.338220427026204,
+            "threshold": 0.27,
             "baseline": 0.12177025700856674,
             "yes": true
           }
@@ -7649,8 +7649,8 @@
       "draw": 0.22673551512370776,
       "away_win": 0.30490954687826305,
       "over_2_5": 0.636091147005432,
-      "first_half_btts": 0.1725533373925248,
-      "second_half_btts": 0.3187324019130894,
+      "first_half_btts": 0.22359707992083153,
+      "second_half_btts": 0.30099273381329117,
       "btts": 0.6419551390683788,
       "expected_total_goals": 3.2777777777777777,
       "total_goals": {
@@ -7730,14 +7730,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1725533373925248,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22359707992083153,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2604811754217742,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3187324019130894,
-            "threshold": 0.3,
+            "probability": 0.30099273381329117,
+            "threshold": 0.27,
             "baseline": 0.2838268075519018,
             "yes": true
           }
@@ -7799,8 +7799,8 @@
       "draw": 0.25942921263347657,
       "away_win": 0.40432383538200406,
       "over_2_5": 0.497289186180801,
-      "first_half_btts": 0.0986748771374783,
-      "second_half_btts": 0.31628560218233936,
+      "first_half_btts": 0.09657086801811164,
+      "second_half_btts": 0.3261715803966362,
       "btts": 0.540166717534039,
       "expected_total_goals": 2.6630824372759854,
       "total_goals": {
@@ -7880,14 +7880,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.0986748771374783,
-            "threshold": 0.22000000000000003,
+            "probability": 0.09657086801811164,
+            "threshold": 0.22999999999999998,
             "baseline": 0.0,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31628560218233936,
-            "threshold": 0.3,
+            "probability": 0.3261715803966362,
+            "threshold": 0.27,
             "baseline": 0.3612331466127771,
             "yes": true
           }
@@ -7949,8 +7949,8 @@
       "draw": 0.2560946071668358,
       "away_win": 0.4364285190422527,
       "over_2_5": 0.5025573045945593,
-      "first_half_btts": 0.24670908466902639,
-      "second_half_btts": 0.2594616262454069,
+      "first_half_btts": 0.21588964865698934,
+      "second_half_btts": 0.2960391498459572,
       "btts": 0.5406010821031166,
       "expected_total_goals": 2.6844444444444444,
       "total_goals": {
@@ -8030,16 +8030,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24670908466902639,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21588964865698934,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1495013463133849,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2594616262454069,
-            "threshold": 0.3,
+            "probability": 0.2960391498459572,
+            "threshold": 0.27,
             "baseline": 0.3134682581483983,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -8099,8 +8099,8 @@
       "draw": 0.15884645853878096,
       "away_win": 0.15593225384659212,
       "over_2_5": 0.7871029089999344,
-      "first_half_btts": 0.21644939166147412,
-      "second_half_btts": 0.24052561374947384,
+      "first_half_btts": 0.18824864907299765,
+      "second_half_btts": 0.2520640933913132,
       "btts": 0.6950271730218986,
       "expected_total_goals": 4.18,
       "total_goals": {
@@ -8180,14 +8180,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21644939166147412,
-            "threshold": 0.22000000000000003,
+            "probability": 0.18824864907299765,
+            "threshold": 0.22999999999999998,
             "baseline": 0.45317476954468566,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.24052561374947384,
-            "threshold": 0.3,
+            "probability": 0.2520640933913132,
+            "threshold": 0.27,
             "baseline": 0.27732296242844207,
             "yes": false
           }
@@ -8249,8 +8249,8 @@
       "draw": 0.13439205099318813,
       "away_win": 0.05489798643609215,
       "over_2_5": 0.5768099188731565,
-      "first_half_btts": 0.18645187621178372,
-      "second_half_btts": 0.2653640277428516,
+      "first_half_btts": 0.1644480612710336,
+      "second_half_btts": 0.2673956101684093,
       "btts": 0.3611714100313317,
       "expected_total_goals": 3.0,
       "total_goals": {
@@ -8330,14 +8330,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18645187621178372,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1644480612710336,
+            "threshold": 0.22999999999999998,
             "baseline": 0.15480110188442728,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2653640277428516,
-            "threshold": 0.3,
+            "probability": 0.2673956101684093,
+            "threshold": 0.27,
             "baseline": 0.15331127857312205,
             "yes": false
           }
@@ -8399,8 +8399,8 @@
       "draw": 0.251575208902897,
       "away_win": 0.3113275844938311,
       "over_2_5": 0.5235110616944894,
-      "first_half_btts": 0.2093152930178126,
-      "second_half_btts": 0.29647257308680947,
+      "first_half_btts": 0.1964128547303684,
+      "second_half_btts": 0.28934692992997985,
       "btts": 0.557324861843043,
       "expected_total_goals": 2.770609318996416,
       "total_goals": {
@@ -8480,16 +8480,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2093152930178126,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1964128547303684,
+            "threshold": 0.22999999999999998,
             "baseline": 0.22497859214354812,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29647257308680947,
-            "threshold": 0.3,
+            "probability": 0.28934692992997985,
+            "threshold": 0.27,
             "baseline": 0.2684790480609606,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -8549,8 +8549,8 @@
       "draw": 0.21859281770005565,
       "away_win": 0.3854931016325479,
       "over_2_5": 0.7011180838681951,
-      "first_half_btts": 0.22275318584192294,
-      "second_half_btts": 0.30809582520901785,
+      "first_half_btts": 0.21548425159529572,
+      "second_half_btts": 0.2475895545379476,
       "btts": 0.699711990978371,
       "expected_total_goals": 3.621935483870968,
       "total_goals": {
@@ -8630,16 +8630,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22275318584192294,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21548425159529572,
+            "threshold": 0.22999999999999998,
             "baseline": 0.3136872193730642,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30809582520901785,
-            "threshold": 0.3,
+            "probability": 0.2475895545379476,
+            "threshold": 0.27,
             "baseline": 0.39263703643778247,
-            "yes": true
+            "yes": false
           }
         },
         "pressure_features": true,
@@ -8699,8 +8699,8 @@
       "draw": 0.16197093568777307,
       "away_win": 0.06870082008877311,
       "over_2_5": 0.5112620219596311,
-      "first_half_btts": 0.13893073178194862,
-      "second_half_btts": 0.2713078725715479,
+      "first_half_btts": 0.15771782634739137,
+      "second_half_btts": 0.26971989916038164,
       "btts": 0.3507349858888115,
       "expected_total_goals": 2.7199999999999998,
       "total_goals": {
@@ -8780,14 +8780,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.13893073178194862,
-            "threshold": 0.22000000000000003,
+            "probability": 0.15771782634739137,
+            "threshold": 0.22999999999999998,
             "baseline": 0.06910284748146692,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2713078725715479,
-            "threshold": 0.3,
+            "probability": 0.26971989916038164,
+            "threshold": 0.27,
             "baseline": 0.2136900895797112,
             "yes": false
           }
@@ -8849,8 +8849,8 @@
       "draw": 0.2128316427984302,
       "away_win": 0.5025732809793634,
       "over_2_5": 0.6918062879580665,
-      "first_half_btts": 0.2625738402384558,
-      "second_half_btts": 0.3128241756098722,
+      "first_half_btts": 0.2220823894731551,
+      "second_half_btts": 0.27106777758167827,
       "btts": 0.6800972556136333,
       "expected_total_goals": 3.569444444444444,
       "total_goals": {
@@ -8930,14 +8930,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2625738402384558,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2220823894731551,
+            "threshold": 0.22999999999999998,
             "baseline": 0.18455105023693072,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3128241756098722,
-            "threshold": 0.3,
+            "probability": 0.27106777758167827,
+            "threshold": 0.27,
             "baseline": 0.4377116512949108,
             "yes": true
           }
@@ -8999,8 +8999,8 @@
       "draw": 0.2904328514291631,
       "away_win": 0.25965009716633863,
       "over_2_5": 0.35711472550179835,
-      "first_half_btts": 0.19510445469400886,
-      "second_half_btts": 0.2853921027684677,
+      "first_half_btts": 0.2210688782985041,
+      "second_half_btts": 0.28319742099462114,
       "btts": 0.4160661517280211,
       "expected_total_goals": 2.125,
       "total_goals": {
@@ -9080,16 +9080,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19510445469400886,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2210688782985041,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1613213819906208,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2853921027684677,
-            "threshold": 0.3,
+            "probability": 0.28319742099462114,
+            "threshold": 0.27,
             "baseline": 0.166348978596035,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -9149,8 +9149,8 @@
       "draw": 0.22208746700411533,
       "away_win": 0.4902546777512925,
       "over_2_5": 0.6480489422462199,
-      "first_half_btts": 0.2643597268924049,
-      "second_half_btts": 0.26369075003913084,
+      "first_half_btts": 0.2364169451347523,
+      "second_half_btts": 0.2917101578900103,
       "btts": 0.6473065497455981,
       "expected_total_goals": 3.3375000000000004,
       "total_goals": {
@@ -9230,16 +9230,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2643597268924049,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2364169451347523,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1904356353081303,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.26369075003913084,
-            "threshold": 0.3,
+            "probability": 0.2917101578900103,
+            "threshold": 0.27,
             "baseline": 0.4156099846345174,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -9299,8 +9299,8 @@
       "draw": 0.19822590657501432,
       "away_win": 0.1702119160512735,
       "over_2_5": 0.6177725140003949,
-      "first_half_btts": 0.22957343017658396,
-      "second_half_btts": 0.30324146121167883,
+      "first_half_btts": 0.21167431695233616,
+      "second_half_btts": 0.3143606838255074,
       "btts": 0.5685558922780812,
       "expected_total_goals": 3.188888888888889,
       "total_goals": {
@@ -9380,14 +9380,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22957343017658396,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21167431695233616,
+            "threshold": 0.22999999999999998,
             "baseline": 0.18991089745697204,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30324146121167883,
-            "threshold": 0.3,
+            "probability": 0.3143606838255074,
+            "threshold": 0.27,
             "baseline": 0.3399583039142255,
             "yes": true
           }
@@ -9449,8 +9449,8 @@
       "draw": 0.22446108997309538,
       "away_win": 0.3789332171588111,
       "over_2_5": 0.6702398029588184,
-      "first_half_btts": 0.28811859376067217,
-      "second_half_btts": 0.24449960900852244,
+      "first_half_btts": 0.31790491682715905,
+      "second_half_btts": 0.24998077506588653,
       "btts": 0.6756544292818819,
       "expected_total_goals": 3.4522988505747128,
       "total_goals": {
@@ -9530,14 +9530,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.28811859376067217,
-            "threshold": 0.22000000000000003,
+            "probability": 0.31790491682715905,
+            "threshold": 0.22999999999999998,
             "baseline": 0.3901244450319917,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.24449960900852244,
-            "threshold": 0.3,
+            "probability": 0.24998077506588653,
+            "threshold": 0.27,
             "baseline": 0.27128976200791854,
             "yes": false
           }
@@ -9599,8 +9599,8 @@
       "draw": 0.26580643879423205,
       "away_win": 0.45630412584748603,
       "over_2_5": 0.44975815025837784,
-      "first_half_btts": 0.19620278238559297,
-      "second_half_btts": 0.24093874559998996,
+      "first_half_btts": 0.17208052689232084,
+      "second_half_btts": 0.2843580837173091,
       "btts": 0.49371677793781277,
       "expected_total_goals": 2.4749999999999996,
       "total_goals": {
@@ -9680,16 +9680,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19620278238559297,
-            "threshold": 0.22000000000000003,
+            "probability": 0.17208052689232084,
+            "threshold": 0.22999999999999998,
             "baseline": 0.18499778817090737,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.24093874559998996,
-            "threshold": 0.3,
+            "probability": 0.2843580837173091,
+            "threshold": 0.27,
             "baseline": 0.220493184502363,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -9749,8 +9749,8 @@
       "draw": 0.2663655808593609,
       "away_win": 0.3483708773948819,
       "over_2_5": 0.4702594197021658,
-      "first_half_btts": 0.2053831743836632,
-      "second_half_btts": 0.2782177625092618,
+      "first_half_btts": 0.232649062809057,
+      "second_half_btts": 0.25552138884744746,
       "btts": 0.5198346449352201,
       "expected_total_goals": 2.5551724137931036,
       "total_goals": {
@@ -9830,14 +9830,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2053831743836632,
-            "threshold": 0.22000000000000003,
+            "probability": 0.232649062809057,
+            "threshold": 0.22999999999999998,
             "baseline": 0.17631588867682055,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2782177625092618,
-            "threshold": 0.3,
+            "probability": 0.25552138884744746,
+            "threshold": 0.27,
             "baseline": 0.25431369356449707,
             "yes": false
           }
@@ -9899,8 +9899,8 @@
       "draw": 0.2554640323769254,
       "away_win": 0.4369964417882991,
       "over_2_5": 0.5052485667979949,
-      "first_half_btts": 0.18240602357265198,
-      "second_half_btts": 0.2537518532777406,
+      "first_half_btts": 0.2085018827607864,
+      "second_half_btts": 0.2560518343914901,
       "btts": 0.5426813872319293,
       "expected_total_goals": 2.6954022988505746,
       "total_goals": {
@@ -9980,14 +9980,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18240602357265198,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2085018827607864,
+            "threshold": 0.22999999999999998,
             "baseline": 0.17043707146166,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2537518532777406,
-            "threshold": 0.3,
+            "probability": 0.2560518343914901,
+            "threshold": 0.27,
             "baseline": 0.3053087205342047,
             "yes": false
           }
@@ -10049,8 +10049,8 @@
       "draw": 0.2137213989444859,
       "away_win": 0.25843330839643386,
       "over_2_5": 0.6650302963093366,
-      "first_half_btts": 0.21613589804141034,
-      "second_half_btts": 0.3052068578048238,
+      "first_half_btts": 0.23514532109218783,
+      "second_half_btts": 0.28606231915561153,
       "btts": 0.6518425455388095,
       "expected_total_goals": 3.4248563218390804,
       "total_goals": {
@@ -10130,14 +10130,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21613589804141034,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23514532109218783,
+            "threshold": 0.22999999999999998,
             "baseline": 0.29456822865290955,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3052068578048238,
-            "threshold": 0.3,
+            "probability": 0.28606231915561153,
+            "threshold": 0.27,
             "baseline": 0.330527920551989,
             "yes": true
           }
@@ -10199,8 +10199,8 @@
       "draw": 0.26972513934355363,
       "away_win": 0.16161307838949598,
       "over_2_5": 0.34023507343668247,
-      "first_half_btts": 0.21172214326148922,
-      "second_half_btts": 0.2703523992204952,
+      "first_half_btts": 0.2259385637089306,
+      "second_half_btts": 0.27820182362545015,
       "btts": 0.3543534853175872,
       "expected_total_goals": 2.0625,
       "total_goals": {
@@ -10280,16 +10280,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21172214326148922,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2259385637089306,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1192919013355809,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2703523992204952,
-            "threshold": 0.3,
+            "probability": 0.27820182362545015,
+            "threshold": 0.27,
             "baseline": 0.1514893253688524,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -10349,8 +10349,8 @@
       "draw": 0.2032717690450003,
       "away_win": 0.37936183462863327,
       "over_2_5": 0.7800278245358664,
-      "first_half_btts": 0.24343926048062797,
-      "second_half_btts": 0.2764847700629699,
+      "first_half_btts": 0.2525470559372943,
+      "second_half_btts": 0.2963614417890767,
       "btts": 0.7618826377849164,
       "expected_total_goals": 4.127777777777778,
       "total_goals": {
@@ -10430,16 +10430,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24343926048062797,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2525470559372943,
+            "threshold": 0.22999999999999998,
             "baseline": 0.35736141899830237,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2764847700629699,
-            "threshold": 0.3,
+            "probability": 0.2963614417890767,
+            "threshold": 0.27,
             "baseline": 0.46658921846906837,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -10499,8 +10499,8 @@
       "draw": 0.18137478309375824,
       "away_win": 0.140413583294727,
       "over_2_5": 0.636091147005432,
-      "first_half_btts": 0.24950542070408988,
-      "second_half_btts": 0.2584949949596062,
+      "first_half_btts": 0.2234795175143992,
+      "second_half_btts": 0.2773556986856659,
       "btts": 0.5558521980481679,
       "expected_total_goals": 3.2777777777777777,
       "total_goals": {
@@ -10580,16 +10580,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24950542070408988,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2234795175143992,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1729791834503934,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2584949949596062,
-            "threshold": 0.3,
+            "probability": 0.2773556986856659,
+            "threshold": 0.27,
             "baseline": 0.34470936020716286,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -10649,8 +10649,8 @@
       "draw": 0.20637430493856473,
       "away_win": 0.26309681160247855,
       "over_2_5": 0.7060078446013035,
-      "first_half_btts": 0.25302842822736793,
-      "second_half_btts": 0.24112707500082692,
+      "first_half_btts": 0.23501070878939948,
+      "second_half_btts": 0.2921855356287257,
       "btts": 0.685017168397312,
       "expected_total_goals": 3.6499999999999995,
       "total_goals": {
@@ -10730,16 +10730,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.25302842822736793,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23501070878939948,
+            "threshold": 0.22999999999999998,
             "baseline": 0.236201110565499,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.24112707500082692,
-            "threshold": 0.3,
+            "probability": 0.2921855356287257,
+            "threshold": 0.27,
             "baseline": 0.407119584729229,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -10799,8 +10799,8 @@
       "draw": 0.13290341081328422,
       "away_win": 0.08678831148601984,
       "over_2_5": 0.7249925213927703,
-      "first_half_btts": 0.21911735471149227,
-      "second_half_btts": 0.27610252912722855,
+      "first_half_btts": 0.21352167997389446,
+      "second_half_btts": 0.27467428305570324,
       "btts": 0.5551257877177357,
       "expected_total_goals": 3.7625,
       "total_goals": {
@@ -10880,16 +10880,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21911735471149227,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21352167997389446,
+            "threshold": 0.22999999999999998,
             "baseline": 0.15837038211992935,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.27610252912722855,
-            "threshold": 0.3,
+            "probability": 0.27467428305570324,
+            "threshold": 0.27,
             "baseline": 0.382297960094091,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -10949,8 +10949,8 @@
       "draw": 0.24088278590528145,
       "away_win": 0.4792225283273797,
       "over_2_5": 0.5540368014428194,
-      "first_half_btts": 0.2316685845958576,
-      "second_half_btts": 0.2897869257713138,
+      "first_half_btts": 0.19565415738130063,
+      "second_half_btts": 0.30444358478151434,
       "btts": 0.5739573402509174,
       "expected_total_goals": 2.9,
       "total_goals": {
@@ -11030,16 +11030,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2316685845958576,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19565415738130063,
+            "threshold": 0.22999999999999998,
             "baseline": 0.28684584564367827,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2897869257713138,
-            "threshold": 0.3,
+            "probability": 0.30444358478151434,
+            "threshold": 0.27,
             "baseline": 0.20728570626279486,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -11099,8 +11099,8 @@
       "draw": 0.2545021013625413,
       "away_win": 0.3927038136660761,
       "over_2_5": 0.5215597203020308,
-      "first_half_btts": 0.21475193962217007,
-      "second_half_btts": 0.2534648386910442,
+      "first_half_btts": 0.19361572500255966,
+      "second_half_btts": 0.26976651934038126,
       "btts": 0.560124171650649,
       "expected_total_goals": 2.7624999999999997,
       "total_goals": {
@@ -11180,14 +11180,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21475193962217007,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19361572500255966,
+            "threshold": 0.22999999999999998,
             "baseline": 0.21308222021323367,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2534648386910442,
-            "threshold": 0.3,
+            "probability": 0.26976651934038126,
+            "threshold": 0.27,
             "baseline": 0.27655127209640906,
             "yes": false
           }
@@ -11249,8 +11249,8 @@
       "draw": 0.26468541496236214,
       "away_win": 0.24813494422500074,
       "over_2_5": 0.4353880681979394,
-      "first_half_btts": 0.23684299854325813,
-      "second_half_btts": 0.28670054702083003,
+      "first_half_btts": 0.22871355591011702,
+      "second_half_btts": 0.2977917115710598,
       "btts": 0.4736919243991277,
       "expected_total_goals": 2.4195402298850572,
       "total_goals": {
@@ -11330,16 +11330,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23684299854325813,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22871355591011702,
+            "threshold": 0.22999999999999998,
             "baseline": 0.17702482860944047,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.28670054702083003,
-            "threshold": 0.3,
+            "probability": 0.2977917115710598,
+            "threshold": 0.27,
             "baseline": 0.20511668920007414,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -11399,8 +11399,8 @@
       "draw": 0.20370693170382634,
       "away_win": 0.5370071968485534,
       "over_2_5": 0.7157321593409257,
-      "first_half_btts": 0.21381590631460734,
-      "second_half_btts": 0.2970551470287788,
+      "first_half_btts": 0.17082894260605158,
+      "second_half_btts": 0.2691299104799011,
       "btts": 0.6913818182130902,
       "expected_total_goals": 3.706896551724138,
       "total_goals": {
@@ -11480,14 +11480,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21381590631460734,
-            "threshold": 0.22000000000000003,
+            "probability": 0.17082894260605158,
+            "threshold": 0.22999999999999998,
             "baseline": 0.0883452461618461,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2970551470287788,
-            "threshold": 0.3,
+            "probability": 0.2691299104799011,
+            "threshold": 0.27,
             "baseline": 0.5519894395161407,
             "yes": false
           }
@@ -11549,8 +11549,8 @@
       "draw": 0.2615412708739224,
       "away_win": 0.6446915781652951,
       "over_2_5": 0.2760823973435118,
-      "first_half_btts": 0.09419647074021391,
-      "second_half_btts": 0.3371045204061485,
+      "first_half_btts": 0.07860850729647229,
+      "second_half_btts": 0.30123030128591216,
       "btts": 0.23935807724500688,
       "expected_total_goals": 1.8250000000000002,
       "total_goals": {
@@ -11630,14 +11630,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.09419647074021391,
-            "threshold": 0.22000000000000003,
+            "probability": 0.07860850729647229,
+            "threshold": 0.22999999999999998,
             "baseline": 0.0,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3371045204061485,
-            "threshold": 0.3,
+            "probability": 0.30123030128591216,
+            "threshold": 0.27,
             "baseline": 0.14322332764485365,
             "yes": true
           }
@@ -11699,8 +11699,8 @@
       "draw": 0.17071739623695273,
       "away_win": 0.7240970042232266,
       "over_2_5": 0.5929619456195397,
-      "first_half_btts": 0.19520730287647242,
-      "second_half_btts": 0.2659314701816262,
+      "first_half_btts": 0.16568253525527266,
+      "second_half_btts": 0.27364052807956507,
       "btts": 0.4785041772819324,
       "expected_total_goals": 3.0729885057471265,
       "total_goals": {
@@ -11780,16 +11780,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19520730287647242,
-            "threshold": 0.22000000000000003,
+            "probability": 0.16568253525527266,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2930919321456044,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2659314701816262,
-            "threshold": 0.3,
+            "probability": 0.27364052807956507,
+            "threshold": 0.27,
             "baseline": 0.13759767464147787,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -11849,8 +11849,8 @@
       "draw": 0.2747918660545526,
       "away_win": 0.15822975546003737,
       "over_2_5": 0.3233235838169365,
-      "first_half_btts": 0.18361088070394965,
-      "second_half_btts": 0.2825562287038123,
+      "first_half_btts": 0.19916003546706113,
+      "second_half_btts": 0.32874595454434297,
       "btts": 0.3390841282129793,
       "expected_total_goals": 2.0,
       "total_goals": {
@@ -11930,16 +11930,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18361088070394965,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19916003546706113,
+            "threshold": 0.22999999999999998,
             "baseline": 0.08534891738527603,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2825562287038123,
-            "threshold": 0.3,
+            "probability": 0.32874595454434297,
+            "threshold": 0.27,
             "baseline": 0.17764503898657638,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -11999,8 +11999,8 @@
       "draw": 0.22778120259968831,
       "away_win": 0.3310422547989572,
       "over_2_5": 0.6430777116375852,
-      "first_half_btts": 0.20998494027343048,
-      "second_half_btts": 0.2631374017912201,
+      "first_half_btts": 0.20452003985221484,
+      "second_half_btts": 0.28872396767532515,
       "btts": 0.651425848195329,
       "expected_total_goals": 3.3125,
       "total_goals": {
@@ -12080,16 +12080,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20998494027343048,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20452003985221484,
+            "threshold": 0.22999999999999998,
             "baseline": 0.42560384532450946,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2631374017912201,
-            "threshold": 0.3,
+            "probability": 0.28872396767532515,
+            "threshold": 0.27,
             "baseline": 0.17394617983900723,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -12149,8 +12149,8 @@
       "draw": 0.22589193025816842,
       "away_win": 0.23517340312657103,
       "over_2_5": 0.5830575520784047,
-      "first_half_btts": 0.2296691976563381,
-      "second_half_btts": 0.31522319974514496,
+      "first_half_btts": 0.19701385310798855,
+      "second_half_btts": 0.3051948954106266,
       "btts": 0.5805734397842238,
       "expected_total_goals": 3.0280172413793105,
       "total_goals": {
@@ -12230,14 +12230,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2296691976563381,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19701385310798855,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2582150963035655,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31522319974514496,
-            "threshold": 0.3,
+            "probability": 0.3051948954106266,
+            "threshold": 0.27,
             "baseline": 0.27609526382395744,
             "yes": true
           }
@@ -12299,8 +12299,8 @@
       "draw": 0.22323132604079024,
       "away_win": 0.38353384474332863,
       "over_2_5": 0.6768346199604698,
-      "first_half_btts": 0.20627818193364714,
-      "second_half_btts": 0.29771233660914076,
+      "first_half_btts": 0.19562243803171223,
+      "second_half_btts": 0.2979576681643133,
       "btts": 0.6808259851445618,
       "expected_total_goals": 3.4875,
       "total_goals": {
@@ -12380,16 +12380,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20627818193364714,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19562243803171223,
+            "threshold": 0.22999999999999998,
             "baseline": 0.29840132897774774,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29771233660914076,
-            "threshold": 0.3,
+            "probability": 0.2979576681643133,
+            "threshold": 0.27,
             "baseline": 0.3777234365903046,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -12449,8 +12449,8 @@
       "draw": 0.16779044521626754,
       "away_win": 0.13572969002246077,
       "over_2_5": 0.6929966498928547,
-      "first_half_btts": 0.2159757293128575,
-      "second_half_btts": 0.29070655794860856,
+      "first_half_btts": 0.23517727992651052,
+      "second_half_btts": 0.31338661101574555,
       "btts": 0.5963060958135514,
       "expected_total_goals": 3.5760869565217392,
       "total_goals": {
@@ -12530,16 +12530,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2159757293128575,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23517727992651052,
+            "threshold": 0.22999999999999998,
             "baseline": 0.19862870705492008,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.29070655794860856,
-            "threshold": 0.3,
+            "probability": 0.31338661101574555,
+            "threshold": 0.27,
             "baseline": 0.3766421813560714,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -12599,8 +12599,8 @@
       "draw": 0.28790152756368537,
       "away_win": 0.39982537647282357,
       "over_2_5": 0.38398194271314967,
-      "first_half_btts": 0.22251943339380242,
-      "second_half_btts": 0.24649049255678046,
+      "first_half_btts": 0.25071848857594464,
+      "second_half_btts": 0.28667942345327324,
       "btts": 0.44807674131667546,
       "expected_total_goals": 2.2249999999999996,
       "total_goals": {
@@ -12680,16 +12680,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22251943339380242,
-            "threshold": 0.22000000000000003,
+            "probability": 0.25071848857594464,
+            "threshold": 0.22999999999999998,
             "baseline": 0.10857421539603883,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.24649049255678046,
-            "threshold": 0.3,
+            "probability": 0.28667942345327324,
+            "threshold": 0.27,
             "baseline": 0.2202726476682317,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -12749,8 +12749,8 @@
       "draw": 0.28560305155162824,
       "away_win": 0.23072534476789455,
       "over_2_5": 0.3551383707040021,
-      "first_half_btts": 0.20131390030089547,
-      "second_half_btts": 0.28343958169342126,
+      "first_half_btts": 0.22419727560785996,
+      "second_half_btts": 0.31193305350009237,
       "btts": 0.40476320936668114,
       "expected_total_goals": 2.1176724137931036,
       "total_goals": {
@@ -12830,16 +12830,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20131390030089547,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22419727560785996,
+            "threshold": 0.22999999999999998,
             "baseline": 0.05250395670903684,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.28343958169342126,
-            "threshold": 0.3,
+            "probability": 0.31193305350009237,
+            "threshold": 0.27,
             "baseline": 0.2659048116362673,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -12899,8 +12899,8 @@
       "draw": 0.2086629614170563,
       "away_win": 0.48381133695589357,
       "over_2_5": 0.7281199426112587,
-      "first_half_btts": 0.2004270681425127,
-      "second_half_btts": 0.267103971592437,
+      "first_half_btts": 0.20019783162835467,
+      "second_half_btts": 0.2587506271006989,
       "btts": 0.7132701692513096,
       "expected_total_goals": 3.7816091954022992,
       "total_goals": {
@@ -12980,14 +12980,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2004270681425127,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20019783162835467,
+            "threshold": 0.22999999999999998,
             "baseline": 0.27906682105829306,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.267103971592437,
-            "threshold": 0.3,
+            "probability": 0.2587506271006989,
+            "threshold": 0.27,
             "baseline": 0.45087556430471265,
             "yes": false
           }
@@ -13049,8 +13049,8 @@
       "draw": 0.21878360154475177,
       "away_win": 0.12466547803427037,
       "over_2_5": 0.4432985000959361,
-      "first_half_btts": 0.22037898412633755,
-      "second_half_btts": 0.23421056194891657,
+      "first_half_btts": 0.2112670895394521,
+      "second_half_btts": 0.24914440637802626,
       "btts": 0.39443576977941475,
       "expected_total_goals": 2.45,
       "total_goals": {
@@ -13130,14 +13130,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22037898412633755,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2112670895394521,
+            "threshold": 0.22999999999999998,
             "baseline": 0.19574804796955514,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.23421056194891657,
-            "threshold": 0.3,
+            "probability": 0.24914440637802626,
+            "threshold": 0.27,
             "baseline": 0.12555780865146696,
             "yes": false
           }
@@ -13199,8 +13199,8 @@
       "draw": 0.23125867086972762,
       "away_win": 0.5460377489748925,
       "over_2_5": 0.5452092473498049,
-      "first_half_btts": 0.24981920640400787,
-      "second_half_btts": 0.29993260799467947,
+      "first_half_btts": 0.23123300489897305,
+      "second_half_btts": 0.3105924600215155,
       "btts": 0.546318826969448,
       "expected_total_goals": 2.8620689655172415,
       "total_goals": {
@@ -13280,16 +13280,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24981920640400787,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23123300489897305,
+            "threshold": 0.22999999999999998,
             "baseline": 0.18734352393334047,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.29993260799467947,
-            "threshold": 0.3,
+            "probability": 0.3105924600215155,
+            "threshold": 0.27,
             "baseline": 0.288028228521991,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -13349,8 +13349,8 @@
       "draw": 0.20453421506262243,
       "away_win": 0.34098465879628037,
       "over_2_5": 0.7646624639542996,
-      "first_half_btts": 0.24965678100491695,
-      "second_half_btts": 0.29671354970497577,
+      "first_half_btts": 0.2540264844197478,
+      "second_half_btts": 0.3418437487764681,
       "btts": 0.7469199588760081,
       "expected_total_goals": 4.01896551724138,
       "total_goals": {
@@ -13430,16 +13430,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24965678100491695,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2540264844197478,
+            "threshold": 0.22999999999999998,
             "baseline": 0.40704542297551766,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.29671354970497577,
-            "threshold": 0.3,
+            "probability": 0.3418437487764681,
+            "threshold": 0.27,
             "baseline": 0.3909162992383895,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -13499,8 +13499,8 @@
       "draw": 0.22928669311571087,
       "away_win": 0.45093040718303157,
       "over_2_5": 0.6310214439959039,
-      "first_half_btts": 0.18802251676098405,
-      "second_half_btts": 0.2884147735841127,
+      "first_half_btts": 0.19193169639657393,
+      "second_half_btts": 0.3743239071293601,
       "btts": 0.6406609953539435,
       "expected_total_goals": 3.2528735632183907,
       "total_goals": {
@@ -13580,16 +13580,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18802251676098405,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19193169639657393,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2618427821259423,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2884147735841127,
-            "threshold": 0.3,
+            "probability": 0.3743239071293601,
+            "threshold": 0.27,
             "baseline": 0.3434534974668307,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -13649,8 +13649,8 @@
       "draw": 0.2777480363054666,
       "away_win": 0.36986483947613463,
       "over_2_5": 0.4257802373165679,
-      "first_half_btts": 0.20223770074618813,
-      "second_half_btts": 0.2658589874137682,
+      "first_half_btts": 0.2391035308076437,
+      "second_half_btts": 0.25704473855341403,
       "btts": 0.484593746864503,
       "expected_total_goals": 2.382758620689655,
       "total_goals": {
@@ -13730,14 +13730,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20223770074618813,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2391035308076437,
+            "threshold": 0.22999999999999998,
             "baseline": 0.15343684631657978,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2658589874137682,
-            "threshold": 0.3,
+            "probability": 0.25704473855341403,
+            "threshold": 0.27,
             "baseline": 0.23650038634598267,
             "yes": false
           }
@@ -13799,8 +13799,8 @@
       "draw": 0.1812197827246304,
       "away_win": 0.09262436828257069,
       "over_2_5": 0.5094325820260414,
-      "first_half_btts": 0.21694860792808707,
-      "second_half_btts": 0.25401870446306946,
+      "first_half_btts": 0.1959169821749402,
+      "second_half_btts": 0.2641474067880562,
       "btts": 0.3966237862881425,
       "expected_total_goals": 2.7125,
       "total_goals": {
@@ -13880,14 +13880,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21694860792808707,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1959169821749402,
+            "threshold": 0.22999999999999998,
             "baseline": 0.05623924757476032,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.25401870446306946,
-            "threshold": 0.3,
+            "probability": 0.2641474067880562,
+            "threshold": 0.27,
             "baseline": 0.2534827367606861,
             "yes": false
           }
@@ -13949,8 +13949,8 @@
       "draw": 0.14434244242807667,
       "away_win": 0.07841069645231426,
       "over_2_5": 0.6298445688612011,
-      "first_half_btts": 0.3205246486631006,
-      "second_half_btts": 0.30119440399852315,
+      "first_half_btts": 0.2649813660288469,
+      "second_half_btts": 0.3292564721534454,
       "btts": 0.4596362609879312,
       "expected_total_goals": 3.2471264367816093,
       "total_goals": {
@@ -14030,14 +14030,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.3205246486631006,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2649813660288469,
+            "threshold": 0.22999999999999998,
             "baseline": 0.23710731352968595,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.30119440399852315,
-            "threshold": 0.3,
+            "probability": 0.3292564721534454,
+            "threshold": 0.27,
             "baseline": 0.18036356636051956,
             "yes": true
           }
@@ -14099,8 +14099,8 @@
       "draw": 0.2208587804478811,
       "away_win": 0.42356827649002504,
       "over_2_5": 0.6854835976848931,
-      "first_half_btts": 0.2570346839949819,
-      "second_half_btts": 0.34651430138956796,
+      "first_half_btts": 0.26101207056509235,
+      "second_half_btts": 0.34301283685445894,
       "btts": 0.6863799775695558,
       "expected_total_goals": 3.5344827586206895,
       "total_goals": {
@@ -14180,14 +14180,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2570346839949819,
-            "threshold": 0.22000000000000003,
+            "probability": 0.26101207056509235,
+            "threshold": 0.22999999999999998,
             "baseline": 0.30218686892654106,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.34651430138956796,
-            "threshold": 0.3,
+            "probability": 0.34301283685445894,
+            "threshold": 0.27,
             "baseline": 0.38206673669239144,
             "yes": true
           }
@@ -14249,8 +14249,8 @@
       "draw": 0.28743193889739155,
       "away_win": 0.35628403055130425,
       "over_2_5": 0.3906607330017219,
-      "first_half_btts": 0.17741707110587282,
-      "second_half_btts": 0.2940472701164149,
+      "first_half_btts": 0.20567877359023862,
+      "second_half_btts": 0.28336249837502986,
       "btts": 0.45609428984516487,
       "expected_total_goals": 2.25,
       "total_goals": {
@@ -14330,16 +14330,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17741707110587282,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20567877359023862,
+            "threshold": 0.22999999999999998,
             "baseline": 0.22261015764419528,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2940472701164149,
-            "threshold": 0.3,
+            "probability": 0.28336249837502986,
+            "threshold": 0.27,
             "baseline": 0.1292420158762701,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -14399,8 +14399,8 @@
       "draw": 0.21643059014292396,
       "away_win": 0.45474556350572454,
       "over_2_5": 0.6994602314916782,
-      "first_half_btts": 0.1863077043598283,
-      "second_half_btts": 0.30917406944663933,
+      "first_half_btts": 0.1966118871111296,
+      "second_half_btts": 0.339535507689947,
       "btts": 0.6944276784103303,
       "expected_total_goals": 3.6125,
       "total_goals": {
@@ -14480,14 +14480,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1863077043598283,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1966118871111296,
+            "threshold": 0.22999999999999998,
             "baseline": 0.30421830695594265,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30917406944663933,
-            "threshold": 0.3,
+            "probability": 0.339535507689947,
+            "threshold": 0.27,
             "baseline": 0.39675802642879165,
             "yes": true
           }
@@ -14549,8 +14549,8 @@
       "draw": 0.1903381871775415,
       "away_win": 0.5311218211711273,
       "over_2_5": 0.7990733502139205,
-      "first_half_btts": 0.1833447458643776,
-      "second_half_btts": 0.3099321875021229,
+      "first_half_btts": 0.23588928380237015,
+      "second_half_btts": 0.3820961546206494,
       "btts": 0.7636880479999937,
       "expected_total_goals": 4.271739130434783,
       "total_goals": {
@@ -14630,14 +14630,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1833447458643776,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23588928380237015,
+            "threshold": 0.22999999999999998,
             "baseline": 0.4134120970873301,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3099321875021229,
-            "threshold": 0.3,
+            "probability": 0.3820961546206494,
+            "threshold": 0.27,
             "baseline": 0.42144091509041676,
             "yes": true
           }
@@ -14699,8 +14699,8 @@
       "draw": 0.2484454014725786,
       "away_win": 0.3539026629832028,
       "over_2_5": 0.5492344616987705,
-      "first_half_btts": 0.28784860988566924,
-      "second_half_btts": 0.25700518993667487,
+      "first_half_btts": 0.27393196122394387,
+      "second_half_btts": 0.24344620549973914,
       "btts": 0.5815888389928122,
       "expected_total_goals": 2.8793103448275863,
       "total_goals": {
@@ -14780,14 +14780,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.28784860988566924,
-            "threshold": 0.22000000000000003,
+            "probability": 0.27393196122394387,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2903264005822466,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.25700518993667487,
-            "threshold": 0.3,
+            "probability": 0.24344620549973914,
+            "threshold": 0.27,
             "baseline": 0.2336189933286315,
             "yes": false
           }
@@ -14849,8 +14849,8 @@
       "draw": 0.1884708050558593,
       "away_win": 0.15565806017775777,
       "over_2_5": 0.6357029073979976,
-      "first_half_btts": 0.24730783648009508,
-      "second_half_btts": 0.3000447835126288,
+      "first_half_btts": 0.20810642327295079,
+      "second_half_btts": 0.29539039577070675,
       "btts": 0.5702134368328584,
       "expected_total_goals": 3.275862068965517,
       "total_goals": {
@@ -14930,14 +14930,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24730783648009508,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20810642327295079,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2414286564390097,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3000447835126288,
-            "threshold": 0.3,
+            "probability": 0.29539039577070675,
+            "threshold": 0.27,
             "baseline": 0.29575502025211214,
             "yes": true
           }
@@ -14999,8 +14999,8 @@
       "draw": 0.2863771011571833,
       "away_win": 0.3941712535390988,
       "over_2_5": 0.3906607330017219,
-      "first_half_btts": 0.22002074218277234,
-      "second_half_btts": 0.25314641090191936,
+      "first_half_btts": 0.2369721982268639,
+      "second_half_btts": 0.3056495537147374,
       "btts": 0.45426726353850705,
       "expected_total_goals": 2.25,
       "total_goals": {
@@ -15080,16 +15080,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22002074218277234,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2369721982268639,
+            "threshold": 0.22999999999999998,
             "baseline": 0.16964472734538244,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.25314641090191936,
-            "threshold": 0.3,
+            "probability": 0.3056495537147374,
+            "threshold": 0.27,
             "baseline": 0.19562053102748492,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -15149,8 +15149,8 @@
       "draw": 0.23185816227727352,
       "away_win": 0.29293107809926044,
       "over_2_5": 0.6042243400954004,
-      "first_half_btts": 0.20699056698874443,
-      "second_half_btts": 0.28917046311086486,
+      "first_half_btts": 0.22423710102252015,
+      "second_half_btts": 0.30164931420912156,
       "btts": 0.6152132234780459,
       "expected_total_goals": 3.125,
       "total_goals": {
@@ -15230,16 +15230,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20699056698874443,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22423710102252015,
+            "threshold": 0.22999999999999998,
             "baseline": 0.27186338378646796,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.28917046311086486,
-            "threshold": 0.3,
+            "probability": 0.30164931420912156,
+            "threshold": 0.27,
             "baseline": 0.29074431938020817,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -15299,8 +15299,8 @@
       "draw": 0.1879715666465718,
       "away_win": 0.08797163167362276,
       "over_2_5": 0.46993146988868684,
-      "first_half_btts": 0.22573887695148587,
-      "second_half_btts": 0.2399428451533337,
+      "first_half_btts": 0.19690582449322983,
+      "second_half_btts": 0.28204290446512564,
       "btts": 0.3606948815809755,
       "expected_total_goals": 2.5538793103448274,
       "total_goals": {
@@ -15380,16 +15380,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22573887695148587,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19690582449322983,
+            "threshold": 0.22999999999999998,
             "baseline": 0.17459877830768675,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2399428451533337,
-            "threshold": 0.3,
+            "probability": 0.28204290446512564,
+            "threshold": 0.27,
             "baseline": 0.12544435559141207,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -15449,8 +15449,8 @@
       "draw": 0.31650544112732654,
       "away_win": 0.3314097628181595,
       "over_2_5": 0.30070338862866786,
-      "first_half_btts": 0.22166990467869804,
-      "second_half_btts": 0.27612330604911256,
+      "first_half_btts": 0.2389019981090115,
+      "second_half_btts": 0.28679783589031405,
       "btts": 0.3798210587824537,
       "expected_total_goals": 1.9163793103448277,
       "total_goals": {
@@ -15530,16 +15530,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22166990467869804,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2389019981090115,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1619727051439744,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.27612330604911256,
-            "threshold": 0.3,
+            "probability": 0.28679783589031405,
+            "threshold": 0.27,
             "baseline": 0.11132002647137537,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -15599,8 +15599,8 @@
       "draw": 0.23308999776779676,
       "away_win": 0.4882489359028645,
       "over_2_5": 0.5888353264306777,
-      "first_half_btts": 0.19584330651328452,
-      "second_half_btts": 0.292467751154503,
+      "first_half_btts": 0.21124996330303517,
+      "second_half_btts": 0.3097932436718075,
       "btts": 0.6000069198258839,
       "expected_total_goals": 3.0541666666666667,
       "total_goals": {
@@ -15680,16 +15680,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19584330651328452,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21124996330303517,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2763921171459406,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.292467751154503,
-            "threshold": 0.3,
+            "probability": 0.3097932436718075,
+            "threshold": 0.27,
             "baseline": 0.2790733653468469,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -15749,8 +15749,8 @@
       "draw": 0.24510063642412452,
       "away_win": 0.52581491206967,
       "over_2_5": 0.49404900047099853,
-      "first_half_btts": 0.14159330829648098,
-      "second_half_btts": 0.30882346372659003,
+      "first_half_btts": 0.18922603031152793,
+      "second_half_btts": 0.3435413762221712,
       "btts": 0.5107218632682331,
       "expected_total_goals": 2.65,
       "total_goals": {
@@ -15830,14 +15830,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.14159330829648098,
-            "threshold": 0.22000000000000003,
+            "probability": 0.18922603031152793,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1952178385601887,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30882346372659003,
-            "threshold": 0.3,
+            "probability": 0.3435413762221712,
+            "threshold": 0.27,
             "baseline": 0.23901422940876,
             "yes": true
           }
@@ -15899,8 +15899,8 @@
       "draw": 0.2387676107288283,
       "away_win": 0.4139805718923247,
       "over_2_5": 0.5938718223023894,
-      "first_half_btts": 0.1784068332633502,
-      "second_half_btts": 0.26123781626111686,
+      "first_half_btts": 0.23363844569411488,
+      "second_half_btts": 0.274346612071072,
       "btts": 0.6154509140815227,
       "expected_total_goals": 3.0771551724137933,
       "total_goals": {
@@ -15980,16 +15980,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1784068332633502,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23363844569411488,
+            "threshold": 0.22999999999999998,
             "baseline": 0.12678260829289087,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.26123781626111686,
-            "threshold": 0.3,
+            "probability": 0.274346612071072,
+            "threshold": 0.27,
             "baseline": 0.43923517716258753,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -16049,8 +16049,8 @@
       "draw": 0.22715870770464683,
       "away_win": 0.44783955452729146,
       "over_2_5": 0.6437950150431231,
-      "first_half_btts": 0.23379672581054683,
-      "second_half_btts": 0.32944683346497733,
+      "first_half_btts": 0.21395794645742483,
+      "second_half_btts": 0.34729416294507814,
       "btts": 0.6511736282570411,
       "expected_total_goals": 3.3160919540229887,
       "total_goals": {
@@ -16130,14 +16130,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23379672581054683,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21395794645742483,
+            "threshold": 0.22999999999999998,
             "baseline": 0.23960255920812587,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.32944683346497733,
-            "threshold": 0.3,
+            "probability": 0.34729416294507814,
+            "threshold": 0.27,
             "baseline": 0.3600657823099453,
             "yes": true
           }
@@ -16199,8 +16199,8 @@
       "draw": 0.20338839185900037,
       "away_win": 0.2845226507281583,
       "over_2_5": 0.739174456693191,
-      "first_half_btts": 0.19939876763570116,
-      "second_half_btts": 0.3061442853876583,
+      "first_half_btts": 0.19258882245727243,
+      "second_half_btts": 0.30956609440623967,
       "btts": 0.716981338565086,
       "expected_total_goals": 3.8505747126436782,
       "total_goals": {
@@ -16280,14 +16280,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19939876763570116,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19258882245727243,
+            "threshold": 0.22999999999999998,
             "baseline": 0.23057043230058055,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3061442853876583,
-            "threshold": 0.3,
+            "probability": 0.30956609440623967,
+            "threshold": 0.27,
             "baseline": 0.5007624009271409,
             "yes": true
           }
@@ -16349,8 +16349,8 @@
       "draw": 0.27359848526209263,
       "away_win": 0.35977816971414495,
       "over_2_5": 0.4419955149374387,
-      "first_half_btts": 0.16357542599543645,
-      "second_half_btts": 0.28404260483369864,
+      "first_half_btts": 0.1509195738528265,
+      "second_half_btts": 0.247602631826816,
       "btts": 0.49771924171637083,
       "expected_total_goals": 2.4449712643678163,
       "total_goals": {
@@ -16430,14 +16430,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.16357542599543645,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1509195738528265,
+            "threshold": 0.22999999999999998,
             "baseline": 0.08207334722938849,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.28404260483369864,
-            "threshold": 0.3,
+            "probability": 0.247602631826816,
+            "threshold": 0.27,
             "baseline": 0.3447499148364576,
             "yes": false
           }
@@ -16499,8 +16499,8 @@
       "draw": 0.20858256005116316,
       "away_win": 0.2673724396184271,
       "over_2_5": 0.6988779463338184,
-      "first_half_btts": 0.2648231047691597,
-      "second_half_btts": 0.26167882707985335,
+      "first_half_btts": 0.303994674517309,
+      "second_half_btts": 0.29508232781804405,
       "btts": 0.6808015413772813,
       "expected_total_goals": 3.609195402298851,
       "total_goals": {
@@ -16580,16 +16580,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2648231047691597,
-            "threshold": 0.22000000000000003,
+            "probability": 0.303994674517309,
+            "threshold": 0.22999999999999998,
             "baseline": 0.18699781919380767,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.26167882707985335,
-            "threshold": 0.3,
+            "probability": 0.29508232781804405,
+            "threshold": 0.27,
             "baseline": 0.415124690814347,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -16649,8 +16649,8 @@
       "draw": 0.22997609210302963,
       "away_win": 0.4503145254065824,
       "over_2_5": 0.6276013428716342,
-      "first_half_btts": 0.2350388924938087,
-      "second_half_btts": 0.2706007676486508,
+      "first_half_btts": 0.22423021617168057,
+      "second_half_btts": 0.31732922095842875,
       "btts": 0.6380421694667534,
       "expected_total_goals": 3.236206896551724,
       "total_goals": {
@@ -16730,16 +16730,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2350388924938087,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22423021617168057,
+            "threshold": 0.22999999999999998,
             "baseline": 0.29411665646372087,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2706007676486508,
-            "threshold": 0.3,
+            "probability": 0.31732922095842875,
+            "threshold": 0.27,
             "baseline": 0.2948381410437536,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -16799,8 +16799,8 @@
       "draw": 0.20528495976293484,
       "away_win": 0.5203430227506535,
       "over_2_5": 0.7215031779829215,
-      "first_half_btts": 0.22591753727402727,
-      "second_half_btts": 0.31041140747687324,
+      "first_half_btts": 0.19114456900483756,
+      "second_half_btts": 0.2935937974400644,
       "btts": 0.7004526179908966,
       "expected_total_goals": 3.7413793103448274,
       "total_goals": {
@@ -16880,14 +16880,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22591753727402727,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19114456900483756,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1578263825966341,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31041140747687324,
-            "threshold": 0.3,
+            "probability": 0.2935937974400644,
+            "threshold": 0.27,
             "baseline": 0.48686455024073255,
             "yes": true
           }
@@ -16949,8 +16949,8 @@
       "draw": 0.29887084267850406,
       "away_win": 0.21074093814878372,
       "over_2_5": 0.306218015098076,
-      "first_half_btts": 0.19087278138103253,
-      "second_half_btts": 0.25760180846493136,
+      "first_half_btts": 0.20197755201374457,
+      "second_half_btts": 0.31399958679569084,
       "btts": 0.3575013868778018,
       "expected_total_goals": 1.9367816091954024,
       "total_goals": {
@@ -17030,16 +17030,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19087278138103253,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20197755201374457,
+            "threshold": 0.22999999999999998,
             "baseline": 0.07610170906024556,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.25760180846493136,
-            "threshold": 0.3,
+            "probability": 0.31399958679569084,
+            "threshold": 0.27,
             "baseline": 0.19928689014998713,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -17099,8 +17099,8 @@
       "draw": 0.22870869387523965,
       "away_win": 0.34823875486672556,
       "over_2_5": 0.6437950150431231,
-      "first_half_btts": 0.17570989547447488,
-      "second_half_btts": 0.24927356135795517,
+      "first_half_btts": 0.16705032106452744,
+      "second_half_btts": 0.27748749698308767,
       "btts": 0.6537598702429475,
       "expected_total_goals": 3.3160919540229887,
       "total_goals": {
@@ -17180,16 +17180,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17570989547447488,
-            "threshold": 0.22000000000000003,
+            "probability": 0.16705032106452744,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1893913042257912,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.24927356135795517,
-            "threshold": 0.3,
+            "probability": 0.27748749698308767,
+            "threshold": 0.27,
             "baseline": 0.4322373194235295,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -17249,8 +17249,8 @@
       "draw": 0.12605972376585003,
       "away_win": 0.7630923824994699,
       "over_2_5": 0.8449063054876789,
-      "first_half_btts": 0.20322049577181095,
-      "second_half_btts": 0.29119279192299385,
+      "first_half_btts": 0.20698688032676582,
+      "second_half_btts": 0.2843491519831723,
       "btts": 0.7063050963961931,
       "expected_total_goals": 4.672413793103448,
       "total_goals": {
@@ -17330,16 +17330,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20322049577181095,
-            "threshold": 0.22000000000000003,
+            "probability": 0.20698688032676582,
+            "threshold": 0.22999999999999998,
             "baseline": 0.3938404022438073,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29119279192299385,
-            "threshold": 0.3,
+            "probability": 0.2843491519831723,
+            "threshold": 0.27,
             "baseline": 0.39038514710191,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -17399,8 +17399,8 @@
       "draw": 0.16362473654073562,
       "away_win": 0.12821726422111487,
       "over_2_5": 0.6948034909288615,
-      "first_half_btts": 0.2315438562701768,
-      "second_half_btts": 0.2569123602297131,
+      "first_half_btts": 0.23586105559128112,
+      "second_half_btts": 0.2549089602834755,
       "btts": 0.5894973932817459,
       "expected_total_goals": 3.5862068965517238,
       "total_goals": {
@@ -17480,14 +17480,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2315438562701768,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23586105559128112,
+            "threshold": 0.22999999999999998,
             "baseline": 0.17291810780367511,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2569123602297131,
-            "threshold": 0.3,
+            "probability": 0.2549089602834755,
+            "threshold": 0.27,
             "baseline": 0.3978210096622479,
             "yes": false
           }
@@ -17549,8 +17549,8 @@
       "draw": 0.2543331831025755,
       "away_win": 0.2758437316604527,
       "over_2_5": 0.4937359150476168,
-      "first_half_btts": 0.21473741979011438,
-      "second_half_btts": 0.3271727141379372,
+      "first_half_btts": 0.23617867863231914,
+      "second_half_btts": 0.32257093225413586,
       "btts": 0.5269996434336824,
       "expected_total_goals": 2.6487381309345324,
       "total_goals": {
@@ -17630,14 +17630,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21473741979011438,
-            "threshold": 0.22000000000000003,
+            "probability": 0.23617867863231914,
+            "threshold": 0.22999999999999998,
             "baseline": 0.11399243177758268,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3271727141379372,
-            "threshold": 0.3,
+            "probability": 0.32257093225413586,
+            "threshold": 0.27,
             "baseline": 0.331200370962748,
             "yes": true
           }
@@ -17699,8 +17699,8 @@
       "draw": 0.24932500617828807,
       "away_win": 0.2151164554595151,
       "over_2_5": 0.4635365603625644,
-      "first_half_btts": 0.1975435429441257,
-      "second_half_btts": 0.30077799239757247,
+      "first_half_btts": 0.24454813280770196,
+      "second_half_btts": 0.26959547657930305,
       "btts": 0.4810089840206207,
       "expected_total_goals": 2.528735632183908,
       "total_goals": {
@@ -17780,16 +17780,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1975435429441257,
-            "threshold": 0.22000000000000003,
+            "probability": 0.24454813280770196,
+            "threshold": 0.22999999999999998,
             "baseline": 0.11371559594982587,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.30077799239757247,
-            "threshold": 0.3,
+            "probability": 0.26959547657930305,
+            "threshold": 0.27,
             "baseline": 0.2918231858619337,
-            "yes": true
+            "yes": false
           }
         },
         "pressure_features": true,
@@ -17849,8 +17849,8 @@
       "draw": 0.21435560831344017,
       "away_win": 0.250838924758128,
       "over_2_5": 0.6544037785187663,
-      "first_half_btts": 0.2346976964116764,
-      "second_half_btts": 0.2927147472682946,
+      "first_half_btts": 0.2818164674790224,
+      "second_half_btts": 0.3722190701865985,
       "btts": 0.6410339600420943,
       "expected_total_goals": 3.3698275862068963,
       "total_goals": {
@@ -17930,16 +17930,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2346976964116764,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2818164674790224,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2878729295407117,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2927147472682946,
-            "threshold": 0.3,
+            "probability": 0.3722190701865985,
+            "threshold": 0.27,
             "baseline": 0.3316901069712226,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -17999,8 +17999,8 @@
       "draw": 0.21840330344543687,
       "away_win": 0.2906976968044624,
       "over_2_5": 0.6683919656399067,
-      "first_half_btts": 0.22144909863245957,
-      "second_half_btts": 0.29741056033240876,
+      "first_half_btts": 0.19422446127728415,
+      "second_half_btts": 0.28345612909493395,
       "btts": 0.6635812912387583,
       "expected_total_goals": 3.442528735632184,
       "total_goals": {
@@ -18080,16 +18080,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22144909863245957,
-            "threshold": 0.22000000000000003,
+            "probability": 0.19422446127728415,
+            "threshold": 0.22999999999999998,
             "baseline": 0.28144295332054836,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29741056033240876,
-            "threshold": 0.3,
+            "probability": 0.28345612909493395,
+            "threshold": 0.27,
             "baseline": 0.35878739569232054,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -18149,8 +18149,8 @@
       "draw": 0.2161267075495345,
       "away_win": 0.3206552358313334,
       "over_2_5": 0.6973294659573361,
-      "first_half_btts": 0.2490538111338253,
-      "second_half_btts": 0.30974793422091823,
+      "first_half_btts": 0.2179383269758882,
+      "second_half_btts": 0.3412305985994902,
       "btts": 0.6916063400812192,
       "expected_total_goals": 3.6004310344827584,
       "total_goals": {
@@ -18230,14 +18230,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2490538111338253,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2179383269758882,
+            "threshold": 0.22999999999999998,
             "baseline": 0.36854034871603036,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30974793422091823,
-            "threshold": 0.3,
+            "probability": 0.3412305985994902,
+            "threshold": 0.27,
             "baseline": 0.3292108116354832,
             "yes": true
           }
@@ -18299,8 +18299,8 @@
       "draw": 0.23312660568670332,
       "away_win": 0.5001050558759736,
       "over_2_5": 0.5796045990191898,
-      "first_half_btts": 0.2629664722171687,
-      "second_half_btts": 0.28578220614220573,
+      "first_half_btts": 0.2589949158349588,
+      "second_half_btts": 0.28679961750487304,
       "btts": 0.5895765704086483,
       "expected_total_goals": 3.0125,
       "total_goals": {
@@ -18380,16 +18380,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2629664722171687,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2589949158349588,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2216130179789698,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.28578220614220573,
-            "threshold": 0.3,
+            "probability": 0.28679961750487304,
+            "threshold": 0.27,
             "baseline": 0.31165631969859225,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -18449,8 +18449,8 @@
       "draw": 0.23261730987002496,
       "away_win": 0.4512814845372455,
       "over_2_5": 0.6130961033384487,
-      "first_half_btts": 0.22506632152571082,
-      "second_half_btts": 0.24829028109516782,
+      "first_half_btts": 0.22353131050994957,
+      "second_half_btts": 0.24749992917447314,
       "btts": 0.626426011599933,
       "expected_total_goals": 3.166666666666667,
       "total_goals": {
@@ -18530,14 +18530,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22506632152571082,
-            "threshold": 0.22000000000000003,
+            "probability": 0.22353131050994957,
+            "threshold": 0.22999999999999998,
             "baseline": 0.15810297536113602,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.24829028109516782,
-            "threshold": 0.3,
+            "probability": 0.24749992917447314,
+            "threshold": 0.27,
             "baseline": 0.4206827102706545,
             "yes": false
           }
@@ -18599,8 +18599,8 @@
       "draw": 0.25807196692280554,
       "away_win": 0.3470823116694451,
       "over_2_5": 0.5050723611399015,
-      "first_half_btts": 0.20495738270226904,
-      "second_half_btts": 0.25470148334383663,
+      "first_half_btts": 0.2427364808345515,
+      "second_half_btts": 0.23025195957736075,
       "btts": 0.5470057323540033,
       "expected_total_goals": 2.694683908045977,
       "total_goals": {
@@ -18680,14 +18680,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20495738270226904,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2427364808345515,
+            "threshold": 0.22999999999999998,
             "baseline": 0.18441161970560338,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.25470148334383663,
-            "threshold": 0.3,
+            "probability": 0.23025195957736075,
+            "threshold": 0.27,
             "baseline": 0.2854921412302604,
             "yes": false
           }
@@ -18749,8 +18749,8 @@
       "draw": 0.19235813787656095,
       "away_win": 0.26330896201099235,
       "over_2_5": 0.7761860186992142,
-      "first_half_btts": 0.18211274482665132,
-      "second_half_btts": 0.27849850365919576,
+      "first_half_btts": 0.2117823093817732,
+      "second_half_btts": 0.2878750838115839,
       "btts": 0.7407863768777168,
       "expected_total_goals": 4.1,
       "total_goals": {
@@ -18830,16 +18830,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18211274482665132,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2117823093817732,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2021986247706994,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.27849850365919576,
-            "threshold": 0.3,
+            "probability": 0.2878750838115839,
+            "threshold": 0.27,
             "baseline": 0.5428717878055271,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -18899,8 +18899,8 @@
       "draw": 0.21490414413908066,
       "away_win": 0.2910384503605007,
       "over_2_5": 0.6860978601205342,
-      "first_half_btts": 0.22813456001752502,
-      "second_half_btts": 0.2830706339251521,
+      "first_half_btts": 0.1941552776208796,
+      "second_half_btts": 0.2968214913117308,
       "btts": 0.6772559121652224,
       "expected_total_goals": 3.5378560719640175,
       "total_goals": {
@@ -18980,16 +18980,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22813456001752502,
-            "threshold": 0.22000000000000003,
+            "probability": 0.1941552776208796,
+            "threshold": 0.22999999999999998,
             "baseline": 0.2912967484467706,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2830706339251521,
-            "threshold": 0.3,
+            "probability": 0.2968214913117308,
+            "threshold": 0.27,
             "baseline": 0.3833070644097699,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -19049,8 +19049,8 @@
       "draw": 0.22376332904764187,
       "away_win": 0.3547932446962989,
       "over_2_5": 0.670429591220822,
-      "first_half_btts": 0.2373962779501952,
-      "second_half_btts": 0.30395040191163913,
+      "first_half_btts": 0.2440979967557909,
+      "second_half_btts": 0.2961995942845238,
       "btts": 0.6747206184415777,
       "expected_total_goals": 3.453304597701149,
       "total_goals": {
@@ -19130,14 +19130,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2373962779501952,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2440979967557909,
+            "threshold": 0.22999999999999998,
             "baseline": 0.18740623976891266,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.30395040191163913,
-            "threshold": 0.3,
+            "probability": 0.2961995942845238,
+            "threshold": 0.27,
             "baseline": 0.46975284629069647,
             "yes": true
           }
@@ -19199,8 +19199,8 @@
       "draw": 0.2842263589281799,
       "away_win": 0.42071463208444576,
       "over_2_5": 0.39142725327613925,
-      "first_half_btts": 0.18146287340638456,
-      "second_half_btts": 0.3022772590496186,
+      "first_half_btts": 0.2190006127510591,
+      "second_half_btts": 0.30241335675961895,
       "btts": 0.45153465782967517,
       "expected_total_goals": 2.2528735632183907,
       "total_goals": {
@@ -19280,14 +19280,14 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18146287340638456,
-            "threshold": 0.22000000000000003,
+            "probability": 0.2190006127510591,
+            "threshold": 0.22999999999999998,
             "baseline": 0.1382221413667182,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3022772590496186,
-            "threshold": 0.3,
+            "probability": 0.30241335675961895,
+            "threshold": 0.27,
             "baseline": 0.21759453273252666,
             "yes": true
           }
@@ -19349,8 +19349,8 @@
       "draw": 0.23846286760972718,
       "away_win": 0.41059772727914406,
       "over_2_5": 0.5961250901332198,
-      "first_half_btts": 0.23849966517991866,
-      "second_half_btts": 0.2949700193365841,
+      "first_half_btts": 0.21091898871714315,
+      "second_half_btts": 0.2999528516860186,
       "btts": 0.6174486053890519,
       "expected_total_goals": 3.0875000000000004,
       "total_goals": {
@@ -19430,16 +19430,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23849966517991866,
-            "threshold": 0.22000000000000003,
+            "probability": 0.21091898871714315,
+            "threshold": 0.22999999999999998,
             "baseline": 0.32956605843908254,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2949700193365841,
-            "threshold": 0.3,
+            "probability": 0.2999528516860186,
+            "threshold": 0.27,
             "baseline": 0.2393094609927436,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
@@ -19499,8 +19499,8 @@
       "draw": 0.19410701516647597,
       "away_win": 0.1458834784103876,
       "over_2_5": 0.5879181591415851,
-      "first_half_btts": 0.22775710841465238,
-      "second_half_btts": 0.25323227568618994,
+      "first_half_btts": 0.25223822330862516,
+      "second_half_btts": 0.2997649825936217,
       "btts": 0.5243051068770449,
       "expected_total_goals": 3.0500000000000003,
       "total_goals": {
@@ -19580,16 +19580,16 @@
         "version": "half-btts-pressure-v2",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22775710841465238,
-            "threshold": 0.22000000000000003,
+            "probability": 0.25223822330862516,
+            "threshold": 0.22999999999999998,
             "baseline": 0.17704296902356123,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.25323227568618994,
-            "threshold": 0.3,
+            "probability": 0.2997649825936217,
+            "threshold": 0.27,
             "baseline": 0.2990083500084628,
-            "yes": false
+            "yes": true
           }
         },
         "pressure_features": true,
