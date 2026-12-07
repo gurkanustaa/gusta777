@@ -118,7 +118,9 @@ function renderCard(m){
    <div class="prob-row" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['0-1','2-3','4-5','6+'].map(k=>`<div class="prob"><span>${k} gol</span><strong>${pct(ready?m.total_goals?.[k]:null)}</strong></div>`).join('')}</div>
    <div class="kg-grid">
     <div class="kg ${cls(m.first_half_btts)}"><div class="label">İlk Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.first_half_btts:null)}</div></div>
+    <div class="kg ${cls(typeof m.first_half_btts==='number'?1-m.first_half_btts:null)}"><div class="label">İlk Yarı KG Yok</div><div class="value">${pct(m.model_status==='ready'&&typeof m.first_half_btts==='number'?1-m.first_half_btts:null)}</div></div>
     <div class="kg ${cls(m.second_half_btts)}"><div class="label">2. Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.second_half_btts:null)}</div></div>
+    <div class="kg ${cls(typeof m.second_half_btts==='number'?1-m.second_half_btts:null)}"><div class="label">2. Yarı KG Yok</div><div class="value">${pct(m.model_status==='ready'&&typeof m.second_half_btts==='number'?1-m.second_half_btts:null)}</div></div>
    </div>
    ${m.half_ml?'<div class="source-note"><strong>KG Var ML · '+esc(m.half_ml.version)+'</strong><br>'+Object.entries(m.half_ml.halves||{}).map(([k,v])=>esc(k==='first_half_btts'?'İY KG':'2Y KG')+': '+pct(v.probability)+' · Var eşiği '+pct(v.threshold)+' · '+(v.yes?'KG Var sinyali':'Var sinyali yok')).join('<br>')+'</div>':''}
    ${renderGoalMinutes(m)}
