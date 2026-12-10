@@ -319,6 +319,14 @@ def select_model(matches, history, fixtures, as_of):
         report, prepared = train_validate(clean, features, v5_pressure)
         report.update(source="API-Football", integrity=integrity, pressure=coverage,
                       pressure_features=features is not None)
+        if os.getenv("FOOTBALL_COUPON_BACKTEST") == "1":
+            from coupon_backtest import compare
+            try:
+                report["coupon_backtest"] = compare(clean, features, report.get("winners"))
+                print("Coupon backtest:", json.dumps(report["coupon_backtest"], allow_nan=False))
+            except (KeyError, ValueError) as exc:
+                report["coupon_backtest"] = {"error": str(exc)}
+                print("Coupon backtest unavailable:", str(exc))
         if report.get("gate", {}).get("passed") and features is None:
             report["gate"]["passed"] = False
             report["gate"]["failures"].append("Canlı baskı verisi kapsama eşiği karşılanmadı.")

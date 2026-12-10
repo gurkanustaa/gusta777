@@ -6,6 +6,7 @@ on:
     branches: ["main", "adaptive-football-v6"]
     paths:
       - "scripts/adaptive_v6.py"
+      - "scripts/coupon_backtest.py"
       - "requirements.txt"
       - "scripts/build_site_data.py"
       - "scripts/performance.py"
@@ -86,6 +87,7 @@ jobs:
           SUPABASE_URL: https://wegygsyourlsrkymwxlv.supabase.co
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           FOOTBALL_SHADOW_VALIDATION: ${{ github.ref_name != 'main' && '1' || '0' }}
+          FOOTBALL_COUPON_BACKTEST: ${{ github.ref_name == 'adaptive-football-v6' && '1' || '0' }}
           OMP_NUM_THREADS: "2"
           OPENBLAS_NUM_THREADS: "2"
           MKL_NUM_THREADS: "2"
