@@ -5,7 +5,7 @@ from pathlib import Path
 import requests
 
 FIELDS=("match_id","api_fixture_id","league","home_team","away_team","kickoff","model_status",
-        "home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts","predicted_score","settlement","api_league_id","scope_active","btts","expected_total_goals","total_goals")
+        "model_version","home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts","predicted_score","settlement","api_league_id","scope_active","btts","expected_total_goals","total_goals")
 
 def payload(data):
     history_file=Path("data/history_sync.json")

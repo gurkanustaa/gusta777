@@ -9,3 +9,5 @@
 .fixed-shell .coupon-choice-actions button{background:#f7e9b8;color:var(--navy)}
 .fixed-shell .coupon-card th[aria-sort="ascending"],.fixed-shell .coupon-card th[aria-sort="descending"]{background:#ead79b}
 .fixed-shell .coupon-sort.is-active{color:var(--bar-text)}
+
+.coupon-model-version{margin-inline-start:4px;vertical-align:middle;white-space:nowrap}
