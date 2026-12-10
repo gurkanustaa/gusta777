@@ -354,6 +354,22 @@ def prob(lh,la):
     return [sum(p for i,j,p in pairs if cond(i,j))/total for cond in
             (lambda i,j:i>j,lambda i,j:i==j,lambda i,j:i<j)],max(pairs,key=lambda x:x[2])[:2]
 
+def adaptive_rates(hr, ar, half=False):
+    """Empirical shrinkage toward conservative venue priors; no future observations."""
+    keys = ("hf","ha","sf","sa") if half else ("gf","ga")
+    def rate(rows, k, prior):
+        vals = [(WEIGHTS[i], row[k]) for i,row in enumerate(rows[:10]) if row[k] is not None]
+        if not vals: return prior
+        n = sum(w for w,v in vals)**2 / sum(w*w for w,v in vals)
+        mean = sum(w*v for w,v in vals)/sum(w for w,v in vals)
+        return (n*mean+5*prior)/(n+5)
+    def pair(kf,ka,hp,ap):
+        return ((rate(hr,kf,hp)+rate(ar,ka,hp))/2,
+                (rate(ar,kf,ap)+rate(hr,ka,ap))/2)
+    if half:
+        return pair("hf","ha",0.68,0.52),pair("sf","sa",0.82,0.68)
+    return pair("gf","ga",1.50,1.20)
+
 def forecast(records,h,a,cutoff,source,strict_date=False,names=None,tier=1):
     valid=sorted((r for r in records if r["date"]<cutoff and (not strict_date or r["date"].date()<cutoff.date())),key=lambda x:x["date"],reverse=True)
     hr=[perspective(r,h) for r in valid if (r["home"]==h if tier==1 else h in (r["home"],r["away"]))][:10]
@@ -365,7 +381,7 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None,tier=1):
     def expected(kf,ka):
         return ((weighted(hr,kf)+weighted(ar,ka))/2,
                 (weighted(ar,kf)+weighted(hr,ka))/2)
-    lh,la=expected("gf","ga")
+    lh,la=adaptive_rates(hr,ar)
     probs,score=prob(lh,la)
     total=lh+la
     over=1-math.exp(-total)*(1+total+total*total/2)
@@ -375,8 +391,7 @@ def forecast(records,h,a,cutoff,source,strict_date=False,names=None,tier=1):
     btts=(1-math.exp(-lh))*(1-math.exp(-la))
     fh=sh=None
     if min(hs["half_matches"],as_["half_matches"])>=MIN_MATCHES:
-        h1,a1=expected("hf","ha")
-        h2,a2=expected("sf","sa")
+        (h1,a1),(h2,a2)=adaptive_rates(hr,ar,half=True)
         fh=(1-math.exp(-h1))*(1-math.exp(-a1))
         sh=(1-math.exp(-h2))*(1-math.exp(-a2))
     h2h=[r for r in valid if {r["home"],r["away"]}=={h,a}][:5]
@@ -422,6 +437,7 @@ def selftest():
     assert forecast(wrong_venue,"a","b",now,"test",tier=3)["model_status"]=="insufficient"
     assert forecast(rows,"a","b",now,"test",tier=3)["history_tier"]==3
     assert forecast(rows[:4]+rows[12:16],"a","b",now,"test",tier=3)["model_status"]=="insufficient"
+    assert sum(adaptive_rates([{"gf":8,"ga":0}],[{"gf":0,"ga":8}])) < 8
     print("History model unit checks passed")
 
 if __name__=="__main__":
