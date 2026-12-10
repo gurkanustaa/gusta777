@@ -30,7 +30,9 @@ const cls=(p)=>p==null?'':p>=.65?'hot':p>=.5?'mid':'';
 const fmtOdd=(n)=>n==null?'-':Number(n).toFixed(2);
 const turkeyDate=(value,fallback='')=>{if(!value)return fallback||'';const d=new Date(value);if(Number.isNaN(d.getTime()))return fallback||String(value);const parts=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'short',year:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);const get=(t)=>parts.find(p=>p.type===t)?.value||'';return `${get('day')} ${get('month')} ${get('year')} ${get('weekday')} • ${get('hour')}:${get('minute')} (TSİ)`;};
 
-const dataUrl=new URL('../data/site.json',document.currentScript.src).href;
+const auth=window.FootballAuth;
+if(!auth)return;
+let loadId=0, syncTimer;
 const tz='Europe/Istanbul';
 const dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'});
 function dayKey(value){const d=new Date(value);if(!value||!Number.isFinite(d.getTime()))return 'unknown';const p=Object.fromEntries(dayFmt.formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
@@ -42,12 +44,10 @@ function groups(ms){const sorted=[...ms].sort((a,b)=>(Date.parse(a.kickoff)||Inf
 function filters(d){const ms=d.matches||[];const target=q('#matches')||q('#match-stats')?.closest('.table-wrap');if(!target)return;const dates=[...new Set(ms.map(m=>dayKey(m.kickoff)))].sort();const panel=document.createElement('div');panel.className='fixture-filters';panel.innerHTML='<label>Tarih<select id="date-filter"><option value="">Tüm günler</option>'+dates.map(k=>'<option value="'+esc(k)+'">'+esc(dayLabel(k))+' ('+ms.filter(m=>dayKey(m.kickoff)===k).length+')</option>').join('')+'</select></label><label><span class="league-filter-label"><span id="league-filter-flag"></span>Lig</span><select id="league-filter"></select></label><button type="button" id="reset-filters">Tümünü göster</button><span id="filter-count" aria-live="polite"></span>';target.before(panel);const day=q('#date-filter'),league=q('#league-filter');function leagues(){const prev=league.value;const subset=ms.filter(m=>!day.value||dayKey(m.kickoff)===day.value);const names=[...new Set(subset.map(leagueOf))].sort((a,b)=>a.localeCompare(b,'tr'));league.innerHTML='<option value="">Tüm ligler</option>'+names.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' ('+subset.filter(m=>leagueOf(m)===k).length+')</option>').join('');if(names.includes(prev))league.value=prev;}function refresh(){const flag=q('#league-filter-flag');if(flag)flag.innerHTML=league.value?flagImage(league.value):'';const rows=ms.filter(m=>(!day.value||dayKey(m.kickoff)===day.value)&&(!league.value||leagueOf(m)===league.value));q('#filter-count').textContent=rows.length+' / '+ms.length+' maç';if(q('#matches'))renderMatches(rows);if(q('#bulletin-stats'))renderStats(d,rows);}day.addEventListener('change',()=>{leagues();refresh()});league.addEventListener('change',refresh);q('#reset-filters').addEventListener('click',()=>{day.value='';league.value='';leagues();refresh()});leagues();refresh();}
 
 
-async function load(){
+async function load(id){
  try{
-  const r=await fetch(dataUrl,{cache:'no-store'});
-  if(!r.ok)throw new Error('data');
-  const d=await r.json();
-  renderMeta(d);
+  const d=await auth.bulletin();
+  if(id!==loadId)return;
   const archivePage=document.body.dataset.page==='archive';
   const all=(d.matches||[]).filter(m=>!d.scope_enabled||m.scope_active===true);
   let lastKey='';
@@ -68,17 +68,12 @@ async function load(){
     if(league&&[...league.options].some(o=>o.value===oldLeague)){league.value=oldLeague;league.dispatchEvent(new Event('change'));}
   }
   sync();
-  setInterval(sync,1000);
+  syncTimer=setInterval(sync,1000);
  }catch(e){
+  if(id!==loadId)return;
   const m=q('#matches');if(m)m.innerHTML='<div class="card empty">Veri dosyası yüklenemedi.</div>';
   const t=q('#match-stats');if(t)t.innerHTML='<tr><td colspan="12" class="empty">İstatistik verisi yüklenemedi.</td></tr>';
  }
-}
-
-function renderMeta(d){
- const u=q('#updated-at');
- if(u)u.textContent=d.generated_at?`Son güncelleme: ${turkeyDate(d.generated_at)}`:'Güncelleme zamanı bilinmiyor';
-
 }
 
 function renderMatches(ms){
@@ -171,5 +166,11 @@ function renderStats(d,rows){
   <td>${pct(m.model_status==='ready'?m.second_half_btts:null)}</td>
  </tr>`).join('')}`).join(''):'<tr><td colspan="12" class="empty">Seçilen kategoride maç bulunamadı.</td></tr>';
 }
-load();
+function onSession(signed){
+ clearInterval(syncTimer);
+ const id=++loadId;
+ if(signed)load(id);
+}
+auth.subscribe(onSession);
+onSession(auth.signedIn());
 })();

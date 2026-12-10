@@ -9,7 +9,7 @@ let session=auth.signedIn(), options=[], filteredOptions=[], busy=false, generat
 const couponSort=new Map();
 let cachedCoupons=[];
 function message(t){$("coupon-message").textContent=t||""}
-async function freshness(){try{const res=await fetch("../data/site.json",{cache:"no-store"});if(!res.ok)return;const d=await res.json(),age=(Date.now()-Date.parse(d.generated_at))/3600000;let el=$("coupon-freshness");if(!el){el=document.createElement("p");el.id="coupon-freshness";el.className="muted";$("coupon-message").after(el)}el.textContent=age>6?"Uyarı: Tahmin verisi 6 saatten eski. Son site güncellemesi: "+dt(d.generated_at):"";}catch(e){}}
+async function freshness(){try{const activeGeneration=generation,d=await auth.bulletin();if(activeGeneration!==generation)return;const age=(Date.now()-Date.parse(d.generated_at))/3600000;let el=$("coupon-freshness");if(!el){el=document.createElement("p");el.id="coupon-freshness";el.className="muted";$("coupon-message").after(el)}el.textContent=age>6?"Uyarı: Tahmin verisi 6 saatten eski. Son site güncellemesi: "+dt(d.generated_at):"";}catch(e){}}
 const rpc=(name,args={})=>auth.rpc(name,args);
 function show(){$("coupon-login-notice").hidden=!!session;$("coupon-app").hidden=!session;if(!session){$("coupon-list").replaceChildren();options=[];filteredOptions=[];cachedCoupons=[];couponSort.clear();message("")}}
 function optionList(el,values,all){const prev=el.value;el.replaceChildren();if(all)el.add(new Option("Tüm ligler",""));for(const v of values)el.add(new Option(v,v));if([...el.options].some(o=>o.value===prev))el.value=prev;}

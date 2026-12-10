@@ -1,4 +1,4 @@
-(async function(){
+(function(){
 const q=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const countryCodes={"england":"gb-eng","ingiltere":"gb-eng","scotland":"gb-sct","iskocya":"gb-sct","wales":"gb-wls","galler":"gb-wls","turkey":"tr","turkiye":"tr","spain":"es","ispanya":"es","italy":"it","italya":"it","germany":"de","almanya":"de","france":"fr","fransa":"fr","netherlands":"nl","hollanda":"nl","portugal":"pt","portekiz":"pt","belgium":"be","belcika":"be","brazil":"br","brezilya":"br","argentina":"ar","arjantin":"ar","austria":"at","avusturya":"at","switzerland":"ch","isvicre":"ch","greece":"gr","yunanistan":"gr","denmark":"dk","danimarka":"dk","norway":"no","norvec":"no","sweden":"se","isvec":"se","finland":"fi","finlandiya":"fi","poland":"pl","polonya":"pl","czech republic":"cz","czechia":"cz","cekya":"cz","croatia":"hr","hirvatistan":"hr","serbia":"rs","sirbistan":"rs","romania":"ro","romanya":"ro","bulgaria":"bg","bulgaristan":"bg","hungary":"hu","macaristan":"hu","slovakia":"sk","slovakya":"sk","slovenia":"si","slovenya":"si","ukraine":"ua","ukrayna":"ua","russia":"ru","rusya":"ru","ireland":"ie","irlanda":"ie","northern ireland":"gb","kuzey irlanda":"gb","usa":"us","abd":"us","mexico":"mx","meksika":"mx","japan":"jp","japonya":"jp","south korea":"kr","guney kore":"kr","china":"cn","cin":"cn","australia":"au","avustralya":"au","saudi arabia":"sa","suudi arabistan":"sa","qatar":"qa","katar":"qa","egypt":"eg","misir":"eg","morocco":"ma","fas":"ma","algeria":"dz","cezayir":"dz","tunisia":"tn","tunus":"tn","colombia":"co","kolombiya":"co","chile":"cl","sili":"cl","uruguay":"uy","peru":"pe","ecuador":"ec","ekvador":"ec","bolivia":"bo","bolivya":"bo","paraguay":"py","venezuela":"ve","iceland":"is","izlanda":"is","israel":"il","israil":"il","cyprus":"cy","kibris":"cy","georgia":"ge","gurcistan":"ge","azerbaijan":"az","azerbaycan":"az","kazakhstan":"kz","kazakistan":"kz","uzbekistan":"uz","ozbekistan":"uz","india":"in","hindistan":"in","indonesia":"id","endonezya":"id","thailand":"th","tayland":"th","vietnam":"vn","malaysia":"my","malezya":"my","singapore":"sg","singapur":"sg","iran":"ir","iraq":"iq","irak":"iq","jordan":"jo","urdun":"jo","lebanon":"lb","lubnan":"lb","oman":"om","umman":"om","bahrain":"bh","bahreyn":"bh","kuwait":"kw","kuveyt":"kw","south africa":"za","guney afrika":"za","nigeria":"ng","nijerya":"ng","kenya":"ke","tanzania":"tz","tanzanya":"tz","rwanda":"rw","ruanda":"rw","ethiopia":"et","etiyopya":"et","myanmar":"mm","honduras":"hn","guatemala":"gt","montenegro":"me","karadag":"me","albania":"al","arnavutluk":"al","malta":"mt","belarus":"by","botswana":"bw","new zealand":"nz","yeni zelanda":"nz","canada":"ca","kanada":"ca","europe":"eu","uefa":"eu","avrupa":"eu","caf":"world","afc":"world","conmebol":"world","concacaf":"world","world":"world","uluslararasi":"world"};
@@ -27,12 +27,17 @@ const fmt=x=>x==null?'—':'%'+x.toFixed(1).replace('.',',');
 const bar=(name,x)=>'<div class="perf-line"><span>'+esc(name)+'</span><div class="perf-track"><div class="perf-fill" style="width:'+(x.p??0)+'%"></div></div><small>'+fmt(x.p)+' · '+x.c+'/'+x.n+'</small></div>';
 function label(v,k){return typeof v==='boolean'?(k==='over_2_5'?(v?'Üst':'Alt'):(v?'Var':'Yok')):String(v??'—')}
 function cell(m,k){const x=m.settlement?.checks?.[k];if(!x)return '—';if(kgKeys.includes(k)&&typeof x.prediction==='boolean'){if(!x.prediction&&!x.actual)return '<span class="muted">Yok · kapsam dışı</span>';if(!x.prediction&&x.actual)return '<span class="perf-cell perf-bad">Kaçırılan Var</span><br><small>Gerçek: Var</small>';return '<span class="perf-cell '+(x.actual?'perf-ok':'perf-bad')+'">'+(x.actual?'✓ Var':'✗ Var')+'</span><br><small>Gerçek: '+(x.actual?'Var':'Yok')+'</small>'}return '<span class="perf-cell '+(x.correct?'perf-ok':'perf-bad')+'">'+(x.correct?'✓':'✗')+' '+esc(label(x.prediction,k))+'</span><br><small>Gerçek: '+esc(label(x.actual,k))+'</small>'}
+const auth=window.FootballAuth;
+if(!auth)return;
+let loadId=0;
+async function load(id){
 try{
-const url=new URL('../data/site.json',document.currentScript.src);const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();
+const d=await auth.bulletin();
+if(id!==loadId)return;
+q('#perf-updated').hidden=true;
 const map=new Map((d.archive||[]).filter(m=>!d.scope_enabled||m.scope_active===true).map(m=>[String(m.match_id),m]));for(const m of d.matches||[])if((!d.scope_enabled||m.scope_active===true)&&Date.parse(m.kickoff)<=Date.now()&&!map.has(String(m.match_id)))map.set(String(m.match_id),m);
 const all=[...map.values()].filter(m=>Number.isFinite(Date.parse(m.kickoff))).sort((a,b)=>Date.parse(b.kickoff)-Date.parse(a.kickoff));
 const dates=[...new Set(all.map(m=>day(m.kickoff)))].sort().reverse(),leagues=[...new Set(all.map(m=>m.league||'Diğer'))].sort((a,b)=>a.localeCompare(b,'tr'));
-q('#perf-updated').textContent='Son veri: '+new Date(d.generated_at).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' (TSİ)';
 q('#perf-date').innerHTML='<option value="">Tüm günler</option>'+dates.map(x=>'<option>'+esc(x)+'</option>').join('');
 q('#perf-league').innerHTML='<option value="">Tüm ligler</option>'+leagues.map(x=>'<option>'+esc(x)+'</option>').join('');
 q('#perf-date').value='';
@@ -75,5 +80,17 @@ q('#perf-trend').innerHTML=dates.length?dates.slice(0,30).reverse().map(t=>{cons
 q('#perf-detail').innerHTML=rows.length?rows.map(m=>'<tr><td><strong>'+esc(m.home_team)+' – '+esc(m.away_team)+'</strong><br><small>'+flagImage(m.league)+' '+esc(m.league)+' · '+esc(day(m.kickoff))+'</small></td><td>'+esc(m.settlement?.status==='finished'?(m.settlement.score+' / '+(m.settlement.half_score||'—')):m.settlement?.status==='void'?'İptal':'Bekleniyor')+(m.model_status!=='ready'?'<br><small>Tahmin yok</small>':'')+'</td>'+keys.map(k=>'<td>'+cell(m,k)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="9">Henüz kayıt yok.</td></tr>';
 }
 q('#perf-date').onchange=render;q('#perf-league').onchange=render;render();
-}catch(e){q('#perf-updated').textContent='Performans verisi yüklenemedi.';}
+}catch(e){
+ if(id!==loadId)return;
+ const status=q('#perf-updated');
+ status.textContent='Performans verisi yüklenemedi.';
+ status.hidden=false;
+}
+}
+function onSession(signed){
+ const id=++loadId;
+ if(signed)load(id);
+}
+auth.subscribe(onSession);
+onSession(auth.signedIn());
 })();

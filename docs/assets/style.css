@@ -247,7 +247,7 @@ body.fixed-shell::before,body.fixed-shell::after{display:block;opacity:.12}
 @media(max-width:400px){.goal-minute-table th,.goal-minute-table td{padding:5px 3px;font-size:10px}}
 
 /* Additional navigation item and exact double-half probability filter. */
-@media(min-width:951px) and (max-width:1160px){.fixed-shell>.topbar .nav{gap:10px}.fixed-shell>.topbar .navlinks{gap:3px}.fixed-shell>.topbar .navlinks a{font-size:13px;padding:8px 6px}.fixed-shell>.topbar .header-account{max-width:150px}.fixed-shell>.topbar #header-user-name{max-width:90px}}
+@media(min-width:951px) and (max-width:1160px){.fixed-shell>.topbar .nav{gap:10px}.fixed-shell>.topbar .navlinks{gap:3px}.fixed-shell>.topbar .navlinks a{font-size:13px;padding:8px 6px}.fixed-shell>.topbar .header-account{max-width:210px}.fixed-shell>.topbar #header-user-name{max-width:90px}}
 
 
 .kg-threshold,.kg-selection{margin-top:6px}
@@ -268,3 +268,10 @@ body.fixed-shell::before,body.fixed-shell::after{display:block;opacity:.12}
 .about-model-history li{display:grid;grid-template-columns:minmax(10em,1fr) minmax(13em,2fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .about-model-history time{color:var(--muted);font-variant-numeric:tabular-nums}
 @media(max-width:600px){.about-hero img{width:74px;height:74px}.about-model-details{grid-template-columns:1fr}.about-model-history li{grid-template-columns:1fr auto}.about-model-history time{grid-column:1/-1}.brand-logo{width:36px;height:36px}}
+
+.header-user-meta{display:grid;gap:2px;line-height:1.25;text-align:left;min-width:0}
+#header-last-update{font-size:10px;font-weight:400;white-space:nowrap}
+.login-required-card{max-width:410px;margin-inline:auto}
+.login-required-card h1{margin-top:0}
+.login-required-card p{color:var(--muted)}
+.login-required-card button{background:var(--bar-bg);color:var(--bar-text);padding:10px 16px;border:0;border-radius:8px;font:inherit;cursor:pointer}
