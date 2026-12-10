@@ -18,7 +18,7 @@ load_dotenv()
 
 STATIC_DIR = Path(__file__).resolve().parents[1] / "docs"
 
-app = FastAPI(title="Premier League Predictor", version="0.1.0")
+app = FastAPI(title="Kâhin", version="0.1.0")
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
 app.mount("/data", StaticFiles(directory=STATIC_DIR / "data"), name="data")
 
@@ -159,7 +159,7 @@ def statistics_page() -> RedirectResponse:
 
 @app.get("/{page}/", include_in_schema=False)
 def football_page(page: str) -> FileResponse:
-    if page not in {"statistics", "archive", "performance", "coupons"}:
+    if page not in {"statistics", "archive", "performance", "coupons", "about"}:
         raise HTTPException(status_code=404)
     return FileResponse(STATIC_DIR / page / "index.html")
 

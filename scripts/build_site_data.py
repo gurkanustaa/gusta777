@@ -276,6 +276,13 @@ def merge_fixtures(iddaa, fixtures, previous, start, end, cap=0):
         except (KeyError,ValueError,TypeError):continue
     return sorted(rows,key=lambda m:dt(m["kickoff"]))
 
+def model_transitions(previous, active, generated_at):
+    transitions = previous.get("model_transitions", [])
+    if previous.get("model") == active:
+        return transitions
+    return [*transitions, {"model": active, "activated_at": generated_at}]
+
+
 def fixture_selftest():
     scope_selftest()
     start=dt("2026-12-03T18:00:00Z");end=start+timedelta(hours=48)
@@ -295,7 +302,12 @@ def fixture_selftest():
     historical={**m,"first_half_btts":.25,"model_version":"Adaptive Football Model V5"}
     archive,_=archive_started({"archive":[historical]},[dict(historical,first_half_btts=.8)],end)
     assert archive==[historical]
-    print("Scoped fixture tests passed")
+    deployed = {"model": "history-scoped-half-ml-v5"}
+    transition = model_transitions(deployed, "adaptive-football-v6", start.isoformat())
+    assert transition == [{"model": "adaptive-football-v6", "activated_at": start.isoformat()}]
+    assert model_transitions({"model": "adaptive-football-v6", "model_transitions": transition},
+                             "adaptive-football-v6", end.isoformat()) == transition
+    print("Scoped fixture and model transition tests passed")
 
 def select_model(matches, history, fixtures, as_of):
     raw = collect(history.af, as_of, fixtures)
@@ -404,11 +416,13 @@ def main():
     print("API-Football configured:", bool(history.af.token), "| requests:", history.af.calls)
     print("History source errors:", ", ".join(sorted(history.errors | history.af.errors)) or "none")
     leagues = sorted({m["league"] for m in matches})
+    generated_at = datetime.now(timezone.utc).isoformat()
     payload = {
         "mode": "live",
         "source": "iddaa.com + API-Football",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": generated_at,
         "model": active,
+        "model_transitions": model_transitions(previous, active, generated_at),
         "validation_v6": validation,
         "half_ml_report": half_ml_report,
         "history_coverage": covered,

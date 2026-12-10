@@ -1,14 +1,6 @@
 (() => {
 "use strict";
 const BASE="https://wegygsyourlsrkymwxlv.supabase.co", KEY="sb_publishable_stZVg1mXS6evmKg66C9hrQ_6JpOpoNK";
-const modelVersion=document.getElementById("active-model-version");
-if(modelVersion){
- const names={"adaptive-football-v6":"Adaptive Football Model V6","history-scoped-half-ml-v5":"Adaptive Football Model V5","history-scoped-poisson-v4":"Poisson V4"};
- fetch(new URL("../data/site.json",document.currentScript.src),{cache:"no-store"})
-  .then(response=>{if(!response.ok)throw Error();return response.json()})
-  .then(data=>{modelVersion.textContent=names[data.model]||data.model||"Model sürümü bilinmiyor"})
-  .catch(()=>{modelVersion.textContent="Model sürümü yüklenemedi"});
-}
 const STORAGE="football-coupon-session-v1", $=id=>document.getElementById(id);
 const listeners=new Set();
 let session=null,epoch=0,refreshing=null,working=false;

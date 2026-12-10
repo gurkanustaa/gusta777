@@ -1,0 +1,97 @@
+[
+  {
+    "model": "iddaa-implied-poisson-v1",
+    "activated_at": "2026-12-03T06:55:40.833257+00:00",
+    "commit": "f4316969d6732bc33bdb6a50676a72bd7868088b"
+  },
+  {
+    "model": "history-weighted-poisson-v1",
+    "activated_at": "2026-12-03T07:15:03.555759+00:00",
+    "commit": "d4d6f7cefffb1a8349e1a08c2390a7732bdff589"
+  },
+  {
+    "model": "history-venue-season-poisson-v2",
+    "activated_at": "2026-12-03T10:22:12.146367+00:00",
+    "commit": "810a79fa11fd28117ffdfec80e596dc9cb4748e7"
+  },
+  {
+    "model": "history-tiered-season-poisson-v3",
+    "activated_at": "2026-12-03T18:57:05.239878+00:00",
+    "commit": "d537848faaed6a1d8c99d6b1401e0287335dec9b"
+  },
+  {
+    "model": "history-scoped-poisson-v4",
+    "activated_at": "2026-12-04T20:35:27.240141+00:00",
+    "commit": "96b3074ac2e312ec4661cb75d45e2ca284dab8eb"
+  },
+  {
+    "model": "history-scoped-half-ml-v5",
+    "activated_at": "2026-12-05T20:45:12.017507+00:00",
+    "commit": "289295cc0b5482550cb86be749e541b1488aa877"
+  },
+  {
+    "model": "history-scoped-poisson-v4",
+    "activated_at": "2026-12-06T13:48:56.658805+00:00",
+    "commit": "fdaca78681cdc5e674024f7e7231e7fbfe0073b9"
+  },
+  {
+    "model": "history-scoped-half-ml-v5",
+    "activated_at": "2026-12-06T14:27:42.045128+00:00",
+    "commit": "53406cee87852de3d10d634622303acea8eb6a36"
+  },
+  {
+    "model": "history-scoped-poisson-v4",
+    "activated_at": "2026-12-07T15:52:50.275620+00:00",
+    "commit": "ac20481afcc7e335931d840f9e4322f71faafaaa"
+  },
+  {
+    "model": "history-scoped-half-ml-v5",
+    "activated_at": "2026-12-07T16:59:57.310518+00:00",
+    "commit": "2b117474a097d7b540c317c4293cb19de157b4d1"
+  },
+  {
+    "model": "history-scoped-poisson-v4",
+    "activated_at": "2026-12-08T05:17:33.095326+00:00",
+    "commit": "636ffb6c926a4f33d1eaa8dc3fd754e88303868e"
+  },
+  {
+    "model": "history-scoped-half-ml-v5",
+    "activated_at": "2026-12-08T16:42:27.790202+00:00",
+    "commit": "fb051d74e502ac71ddd02c790291804a2fc2644c"
+  },
+  {
+    "model": "history-scoped-poisson-v4",
+    "activated_at": "2026-12-08T18:53:57.963762+00:00",
+    "commit": "3261aeddf3fc97d796c573cc0a88995a8361c361"
+  },
+  {
+    "model": "history-scoped-half-ml-v5",
+    "activated_at": "2026-12-09T04:58:06.013458+00:00",
+    "commit": "a518e9997156542fd1f8a8c565c045321be7c115"
+  },
+  {
+    "model": "history-scoped-poisson-v4",
+    "activated_at": "2026-12-09T18:59:22.781863+00:00",
+    "commit": "cbac1d3811449af10552d11a85a8d9bf810e4446"
+  },
+  {
+    "model": "history-scoped-half-ml-v5",
+    "activated_at": "2026-12-09T21:28:46.603791+00:00",
+    "commit": "fb934336a0382b0b5fd1d5d06f06602011b98ee9"
+  },
+  {
+    "model": "history-scoped-poisson-v4",
+    "activated_at": "2026-12-10T10:36:35.767360+00:00",
+    "commit": "8169e954a4eea41174dcf1c258bee3dc59cae840"
+  },
+  {
+    "model": "history-scoped-half-ml-v5",
+    "activated_at": "2026-12-10T15:13:00.380246+00:00",
+    "commit": "5d08bada87e89aee30fe0851170850d3cdedb46b"
+  },
+  {
+    "model": "adaptive-football-v6",
+    "activated_at": "2026-12-10T15:41:38.471520+00:00",
+    "commit": "5ee786a61d2993bccb7cfe808767238972435d1c"
+  }
+]

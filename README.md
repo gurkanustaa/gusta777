@@ -1,4 +1,4 @@
-# Premier League Predictor
+# Kâhin
 
 Premier League maç verilerini otomatik olarak toplayıp PostgreSQL'e yüklemek ve daha sonra maç sonucu tahmin modeli geliştirmek için başlangıç projesi.
 

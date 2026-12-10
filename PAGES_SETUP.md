@@ -21,4 +21,4 @@ Yayın adresi: `https://gurkanustaa.github.io/gusta777/`
 
 Repository > **Actions** > **Refresh iddaa bulletin** > **Run workflow** menüsünden `main` dalını seç. İş akışı iki saatte bir UTC 23. dakikada ve ayrıca 05:15 UTC'de çalışır. Her başarılı bülten üretimi `data/site.json` ve `docs/data/site.json` dosyalarını yeniler, V6 doğrulama raporunu kaydeder ve PostgreSQL eşitlemesini çalıştırır.
 
-Yayın adresi [Futbol Predictor](https://gurkanustaa.github.io/gusta777/).
+Yayın adresi [Kâhin](https://gurkanustaa.github.io/gusta777/).
