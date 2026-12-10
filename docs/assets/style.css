@@ -192,18 +192,18 @@ body.fixed-shell{height:100vh;height:100dvh;min-height:0;display:flex;flex-direc
 .coupon-login-notice{padding:18px 20px}.coupon-login-notice p{margin-bottom:0;color:var(--muted)}
 @media(max-width:950px){.fixed-shell>.topbar .nav{flex-wrap:wrap;gap:8px}.fixed-shell>.topbar .brand{order:0}.fixed-shell>.topbar .header-account{order:1}.fixed-shell>.topbar .navlinks{order:2;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.fixed-shell>.topbar .navlinks a{white-space:nowrap}.header-account-toggle{min-height:34px;padding:4px 7px}.header-user-icon{width:26px;height:26px}#header-user-name{max-width:100px}}
 
-/* Deep teal bars, off-white canvas and sage cards. */
-:root{--bg:#f7f9f4;--panel:#eaf3e8;--card-pastel:#eaf3e8;--card-inset:#f4f8f1;--bar-text:#d9eee0;--line:#c7dacb}
+/* Forest green bars, off-white canvas and sage cards. */
+:root{--bg:#f7f9f4;--panel:#eaf3e8;--card-pastel:#eaf3e8;--card-inset:#f4f8f1;--bar-bg:#245941;--bar-text:#d9eee0;--line:#c7dacb}
 body.fixed-shell{background:var(--bg);background-image:none}
 body.fixed-shell::before,body.fixed-shell::after{display:none}
 .fixed-shell>main{background:#fff;color:var(--text)}
-.fixed-shell>.topbar,.fixed-shell>.fixed-footer{background:var(--brand-ink);color:var(--bar-text);border-color:#2d6258}
+.fixed-shell>.topbar,.fixed-shell>.fixed-footer{background:var(--bar-bg);color:var(--bar-text);border-color:#397154}
 .fixed-shell>.topbar .brand,.fixed-shell>.topbar .navlinks a{color:var(--bar-text)}
-.fixed-shell>.topbar .navlinks a.active,.fixed-shell>.topbar .navlinks a:hover{background:var(--bar-text);color:var(--brand-ink)}
+.fixed-shell>.topbar .navlinks a.active,.fixed-shell>.topbar .navlinks a:hover{background:var(--bar-text);color:var(--bar-bg)}
 .fixed-shell>.topbar .navlinks a:focus-visible,.header-account-toggle:focus-visible{outline-color:var(--bar-text)}
-.fixed-shell .header-account-toggle{background:#25534a;color:var(--bar-text);border-color:#6d9d87}
-.fixed-shell .header-account-toggle:hover{background:#306055;border-color:var(--bar-text)}
-.fixed-shell .header-user-icon{background:var(--bar-text);color:var(--brand-ink)}
+.fixed-shell .header-account-toggle{background:#2e644c;color:var(--bar-text);border-color:#7dac8c}
+.fixed-shell .header-account-toggle:hover{background:#367052;border-color:var(--bar-text)}
+.fixed-shell .header-user-icon{background:var(--bar-text);color:var(--bar-bg)}
 .fixed-shell .header-account.is-signed-in .header-user-icon{background:var(--bar-text);color:#267343}
 .fixed-shell .header-account-popover{background:var(--card-pastel);color:var(--brand-ink);border-color:#a9c8b1}
 .fixed-shell .header-account-popover button:not(#header-signout){background:var(--brand-ink);color:var(--bar-text)}
