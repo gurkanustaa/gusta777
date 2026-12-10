@@ -18,7 +18,7 @@ from pressure_features import collect_pressure, vector as pressure_vector, summa
 
 VERSION="half-btts-pressure-v2"
 HALVES=("first_half_btts","second_half_btts")
-COUNTRIES=("England","Germany","Spain","Italy","Netherlands","France","Turkey","World")
+COUNTRIES=("England","Germany","Spain","Italy","Netherlands","France","Turkey","Portugal","World")
 MIN_ROWS=1200
 BUFFER=timedelta(hours=3)
 NAN=float("nan")
@@ -182,6 +182,29 @@ def logit(p):
     p=np.clip(p,1e-5,1-1e-5)
     return np.log(p/(1-p)).reshape(-1,1)
 
+def fit_v5(X, y, baseline, tr, cal):
+    # Positive-class weighting improves learning signal, not displayed probability.
+    w=np.where(y[tr]==1,min(4.,(1-y[tr].mean())/y[tr].mean()),1.)
+    tree=HistGradientBoostingClassifier(max_iter=150,learning_rate=.055,max_leaf_nodes=15,min_samples_leaf=35,l2_regularization=4,early_stopping=False,random_state=42)
+    net=make_pipeline(SimpleImputer(strategy="median",keep_empty_features=True),StandardScaler(),MLPClassifier(hidden_layer_sizes=(96,48,24),activation="relu",alpha=.02,batch_size=256,learning_rate_init=.001,max_iter=65,early_stopping=False,random_state=42))
+    tree.fit(X[tr],y[tr],sample_weight=w)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore",ConvergenceWarning)
+        net.fit(X[tr],y[tr],mlpclassifier__sample_weight=w)
+    prior=float(y[tr].mean())
+    def stack(x,b):
+        valid=np.isfinite(b)
+        return np.column_stack((logit(tree.predict_proba(x)[:,1]),logit(net.predict_proba(x)[:,1]),logit(np.where(valid,b,prior)),valid.astype(float)))
+    calibrator=LogisticRegression(C=.5,random_state=42).fit(stack(X[cal],baseline[cal]),y[cal])
+    return tree, net, calibrator, prior
+
+def predict_v5(model, x, baseline):
+    tree, net, calibrator, prior = model
+    valid = np.isfinite(baseline)
+    features = np.column_stack((logit(tree.predict_proba(x)[:, 1]), logit(net.predict_proba(x)[:, 1]),
+                                logit(np.where(valid, baseline, prior)), valid.astype(float)))
+    return calibrator.predict_proba(features)[:, 1]
+
 def train(history,now,pressure=None,score_reference=None):
     X,Y,B,dates,leagues=dataset(history,pressure)
     report={"version":VERSION,"generated_at":now.isoformat(),"historical_matches":len(history),"feature_rows":len(X),"competitions":len({r[2] for r in history}),"status":"insufficient","halves":{}}
@@ -196,20 +219,8 @@ def train(history,now,pressure=None,score_reference=None):
         y=Y[:,idx]
         if any(mask.sum()<100 or min(int(y[mask].sum()),int(mask.sum()-y[mask].sum()))<20 for mask in (tr,cal,val,te)):
             report["halves"][key]={"active":False,"reason":"Yetersiz pozitif/negatif test örneği"};continue
-        # Positive-class weighting improves learning signal, not displayed probability.
-        w=np.where(y[tr]==1,min(4.,(1-y[tr].mean())/y[tr].mean()),1.)
-        tree=HistGradientBoostingClassifier(max_iter=150,learning_rate=.055,max_leaf_nodes=15,min_samples_leaf=35,l2_regularization=4,early_stopping=False,random_state=42)
-        net=make_pipeline(SimpleImputer(strategy="median",keep_empty_features=True),StandardScaler(),MLPClassifier(hidden_layer_sizes=(96,48,24),activation="relu",alpha=.02,batch_size=256,learning_rate_init=.001,max_iter=65,early_stopping=False,random_state=42))
-        tree.fit(X[tr],y[tr],sample_weight=w)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore",ConvergenceWarning)
-            net.fit(X[tr],y[tr],mlpclassifier__sample_weight=w)
-        prior=float(y[tr].mean())
-        def stack(x,b):
-            valid=np.isfinite(b)
-            return np.column_stack((logit(tree.predict_proba(x)[:,1]),logit(net.predict_proba(x)[:,1]),logit(np.where(valid,b,prior)),valid.astype(float)))
-        calibrator=LogisticRegression(C=.5,random_state=42).fit(stack(X[cal],B[cal,idx]),y[cal])
-        def predict(x,b):return calibrator.predict_proba(stack(x,b))[:,1]
+        tree,net,calibrator,prior=fit_v5(X,y,B[:,idx],tr,cal)
+        def predict(x,b):return predict_v5((tree,net,calibrator,prior),x,b)
         pv=predict(X[val],B[val,idx]);pt=predict(X[te],B[te,idx]);t=threshold(y[val],pv)
         # Compare on exactly the same historical matches with a defined Poisson baseline.
         bv=val&np.isfinite(B[:,idx]);bt=te&np.isfinite(B[:,idx])
@@ -242,8 +253,18 @@ def apply(matches,af,now):
     try:
         history=collect(af,now,fixtures)
         pressure,pressure_report=collect_pressure(af,history,now)
+        return apply_prepared(matches, fixtures, now, history, pressure, pressure_report)
+    except Exception as e:
+        print("Half BTTS ML fallback:",type(e).__name__)
+        return {"version":VERSION,"generated_at":now.isoformat(),"status":"error","reason":type(e).__name__,"halves":{}}
+
+def pressure_eligible(history, report):
+    return report["full_matches"] >= max(1200, len(history)*.35)
+
+def apply_prepared(matches, fixtures, now, history, pressure, pressure_report):
+    try:
         # Avoid claiming a pressure-trained model before broad historical coverage.
-        use_pressure=pressure_report['full_matches']>=1200 and pressure_report['full_matches']>=len(history)*.35
+        use_pressure=pressure_eligible(history, pressure_report)
         if use_pressure:
             _,score_report=train(history,now)
             models,report=train(history,now,pressure,score_reference=score_report)

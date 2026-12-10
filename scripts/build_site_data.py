@@ -16,7 +16,9 @@ from history_model import History, unavailable, KEYS, key, dt
 from api_football import match_fixture
 from performance import update_performance, settle
 from goal_minutes import enrich as enrich_goal_minutes, enrich_archive as enrich_archive_goal_minutes
-from half_btts_ml import apply as apply_half_btts_ml
+from adaptive_v6 import VERSION as V6, Match, apply_validated, train_validate, verified
+from half_btts_ml import apply_prepared, collect, pressure_eligible
+from pressure_features import collect_pressure
 from league_scope import approved, approved_label, selftest as scope_selftest
 
 SB = "https://sportsbookv2.iddaa.com/sportsbook"
@@ -234,15 +236,23 @@ def api_row(f):
 
 def merge_fixtures(iddaa, fixtures, previous, start, end, cap=0):
     eligible={}
+    conflicting=set()
     by_day={}
     for f in fixtures:
         try:
             when=dt(f["fixture"]["date"])
             if not approved(f["league"]) or not start<when<=end or f["fixture"]["status"]["short"]!="NS":continue
             fid=str(f["fixture"]["id"])
+            home,away=(f["teams"][side] for side in ("home","away"))
+            if not home.get("id") or not away.get("id") or home["id"]==away["id"]:continue
+            if not home.get("name") or not away.get("name"):continue
+            if fid in eligible and f!=eligible[fid]:conflicting.add(fid)
             eligible[fid]=f
-            by_day.setdefault(when.date().isoformat(),[]).append(f)
         except (KeyError,ValueError,TypeError):continue
+    for fid in conflicting:eligible.pop(fid)
+    for f in eligible.values():
+        when=dt(f["fixture"]["date"])
+        by_day.setdefault(when.date().isoformat(),[]).append(f)
     previous_ids={}
     for m in previous.get("matches",[]):
         try:
@@ -269,7 +279,7 @@ def merge_fixtures(iddaa, fixtures, previous, start, end, cap=0):
 def fixture_selftest():
     scope_selftest()
     start=dt("2026-12-03T18:00:00Z");end=start+timedelta(hours=48)
-    f={"fixture":{"id":10,"date":"2026-12-03T20:00:00Z","status":{"short":"NS"}},"league":{"name":"Premier League","country":"England"},"teams":{"home":{"name":"Arsenal"},"away":{"name":"Chelsea"}}}
+    f={"fixture":{"id":10,"date":"2026-12-03T20:00:00Z","status":{"short":"NS"}},"league":{"name":"Premier League","country":"England"},"teams":{"home":{"id":1,"name":"Arsenal"},"away":{"id":2,"name":"Chelsea"}}}
     m={"match_id":"abc","league":"İngiltere Premier Lig","home_team":"Arsenal","away_team":"Chelsea","kickoff":"2026-12-03T20:00:00Z"}
     rows=merge_fixtures([m],[f],{},start,end,400)
     assert len(rows)==1 and rows[0]["api_fixture_id"]==10 and rows[0]["priority"]
@@ -279,6 +289,37 @@ def fixture_selftest():
     other={**f,"league":{"name":"Championship","country":"England"}}
     assert not merge_fixtures([m],[other],{},start,end,0)
     print("Scoped fixture tests passed")
+
+def select_model(matches, history, fixtures, as_of):
+    raw = collect(history.af, as_of, fixtures)
+    pressure, coverage = collect_pressure(history.af, raw, as_of)
+    clean, integrity = verified(Match(*row) for row in raw)
+    v5_pressure = pressure if pressure_eligible(raw, coverage) else None
+    features = pressure if pressure_eligible(clean, coverage) else None
+    try:
+        report, prepared = train_validate(clean, features, v5_pressure)
+        report.update(source="API-Football", integrity=integrity, pressure=coverage,
+                      pressure_features=features is not None)
+        if report.get("gate", {}).get("passed") and features is None:
+            report["gate"]["passed"] = False
+            report["gate"]["failures"].append("Canlı baskı verisi kapsama eşiği karşılanmadı.")
+        if report.get("gate", {}).get("passed"):
+            applied = apply_validated(matches, fixtures, clean, features, report, prepared, as_of)
+            if applied:
+                report["applied_matches"] = applied
+                return "adaptive-football-v6", report, None
+            report["gate"]["passed"] = False
+            report["gate"]["failures"].append("Güncel fikstürlerde V6 kapsamı yetersiz.")
+    except Exception as exc:
+        print("V6 validation error:", type(exc).__name__)
+        report = {"version": V6, "status": "error", "reason": type(exc).__name__}
+    baseline = apply_prepared(matches, fixtures, as_of, raw, pressure, coverage)
+    version = "history-scoped-half-ml-v5" if any(m.get("half_ml") for m in matches) else "history-scoped-poisson-v4"
+    for match in matches:
+        if match.get("model_status") == "ready":
+            match["model_version"] = "Adaptive Football Model V5" if match.get("half_ml") else "Poisson V4"
+    return version, report, baseline
+
 
 def main():
     previous = json.loads(OUTS[1].read_text(encoding="utf-8")) if OUTS[1].exists() else {}
@@ -344,7 +385,9 @@ def main():
             print("History error:", type(exc).__name__)
             m.update(unavailable("Geçmiş veri işlenemedi."))
     enrich_goal_minutes(matches,history.af,previous,datetime.now(timezone.utc))
-    half_ml_report=apply_half_btts_ml(matches,history.af,datetime.now(timezone.utc))
+    active, validation, half_ml_report = select_model(matches, history, fixtures, datetime.now(timezone.utc))
+    print("V6 validation:", validation.get("status"), "| test rows:", validation.get("test_rows"),
+          "| gate:", validation.get("gate"), "| active:", active)
     archive, matches = archive_started(previous, matches, datetime.now(timezone.utc))
     for m in archive:m["scope_active"]=approved_label(m.get("league"))
     enrich_archive_goal_minutes(archive,history.af,datetime.now(timezone.utc))
@@ -358,11 +401,12 @@ def main():
         "mode": "live",
         "source": "iddaa.com + API-Football",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "history-scoped-half-ml-v5" if any(m.get("half_ml") for m in matches) else "history-scoped-poisson-v4",
+        "model": active,
+        "validation_v6": validation,
         "half_ml_report": half_ml_report,
         "history_coverage": covered,
         "history_sources": sorted({m["history_source"] for m in matches if m.get("history_source")}),
-        "source_note": "Onaylı üst ligler ve kupalar · API-Football fikstürü, eşleşen İddaa piyasa verisi · aynı sezon ve en fazla son 10 maç. KG ve toplam gol bağımsız Poisson modeli.",
+        "source_note": "Üst ligler ve uluslararası turnuvalar · API-Football fikstürü ve eşleşen İddaa piyasa verisi.",
         "scope_enabled": True,
         "bulletin": {
             "matches": len(matches),
@@ -377,10 +421,12 @@ def main():
         "leagues": leagues,
     }
 
-    text = json.dumps(payload, ensure_ascii=False, indent=2)
+    text = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False)
     for path in OUTS:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(text, encoding="utf-8")
+        temporary.replace(path)
 
     # Normalized result-only records stay out of the public website payload.
     Path("data/history_sync.json").write_text(json.dumps(list(history.af.history_results.values()),ensure_ascii=False),encoding="utf-8")

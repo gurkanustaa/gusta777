@@ -3,8 +3,10 @@ name: Refresh iddaa bulletin
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches: ["main", "adaptive-football-v6"]
     paths:
+      - "scripts/adaptive_v6.py"
+      - "requirements.txt"
       - "scripts/build_site_data.py"
       - "scripts/performance.py"
       - "scripts/sync_supabase.py"
@@ -24,7 +26,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-iddaa
+  group: refresh-iddaa-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +36,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Python
@@ -43,7 +45,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install requests numpy==2.2.6 scikit-learn==1.7.2
+        run: pip install -r requirements.txt
 
       - name: Verify Football-Data.org connection
         env:
@@ -77,9 +79,11 @@ jobs:
           python scripts/build_site_data.py --selftest
 
       - name: Build current iddaa bulletin
+        timeout-minutes: 18
         env:
           SUPABASE_URL: https://wegygsyourlsrkymwxlv.supabase.co
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          FOOTBALL_SHADOW_VALIDATION: ${{ github.ref_name != 'main' && '1' || '0' }}
           OMP_NUM_THREADS: "2"
           OPENBLAS_NUM_THREADS: "2"
           MKL_NUM_THREADS: "2"
@@ -90,7 +94,17 @@ jobs:
           IDDAA_MAX_EVENTS: "0"
         run: python scripts/build_site_data.py
 
+      - name: Upload V6 validation report
+        run: jq '.validation_v6' docs/data/site.json > /tmp/v6-validation.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v6-validation
+          path: /tmp/v6-validation.json
+          retention-days: 14
+
       - name: Publish JSON into repository
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -117,6 +131,7 @@ jobs:
           exit 1
 
       - name: Sync PostgreSQL snapshot
+        if: github.ref == 'refs/heads/main'
         env:
           SUPABASE_URL: https://wegygsyourlsrkymwxlv.supabase.co
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

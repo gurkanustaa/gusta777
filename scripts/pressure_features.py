@@ -111,7 +111,7 @@ class Cache:
                 for row in rows:out[int(row["fixture_id"])]=row
         return out
     def put(self,rows):
-        if not self.enabled:return
+        if not self.enabled or os.getenv("FOOTBALL_SHADOW_VALIDATION") == "1":return
         for i in range(0,len(rows),200):
             self.rpc("football_ml_stats_put",{"p_rows":rows[i:i+200]})
 
