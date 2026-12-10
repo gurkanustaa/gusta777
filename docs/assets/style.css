@@ -230,3 +230,5 @@ body.fixed-shell::before,body.fixed-shell::after{display:block;opacity:.12}
 @media(min-width:951px) and (max-width:1160px){.fixed-shell>.topbar .nav{gap:10px}.fixed-shell>.topbar .navlinks{gap:3px}.fixed-shell>.topbar .navlinks a{font-size:13px;padding:8px 6px}.fixed-shell>.topbar .header-account{max-width:150px}.fixed-shell>.topbar #header-user-name{max-width:90px}}
 
 .model-version{display:block;font-size:11px;line-height:1.35;font-weight:600;letter-spacing:normal;margin-top:2px}
+
+.kg-threshold,.kg-selection{margin-top:6px}

@@ -98,10 +98,28 @@ function renderGoalMinutes(m){
  const info=s=>s?esc(s.matches+' maç · sezon '+s.season)+' · '+(s.through_date?esc('Veri bitişi: '+s.through_date+' (UTC)'):esc('Kayıt: '+turkeyDate(s.as_of))):'Veri yok';
  return `<details class="history-details goal-minute-details" open><summary>Dakika bazlı gol istatistikleri</summary><p class="muted">Aynı organizasyon ve sezon · tüm sahalar · sezon toplamı (son 10 maç değil)${[h,a].some(s=>s?.reconstructed)?' · Arşiv: maç gününden önceki güne kadar yeniden hesaplanan istatistik':''}</p><div class="goal-minute-wrap"><table class="goal-minute-table"><thead><tr><th rowspan="2" scope="col">Dakika</th><th colspan="2" scope="colgroup">${esc(m.home_team)}</th><th colspan="2" scope="colgroup">${esc(m.away_team)}</th></tr><tr><th class="goal-for" scope="col">Attığı</th><th class="goal-against" scope="col">Yediği</th><th class="goal-for" scope="col">Attığı</th><th class="goal-against" scope="col">Yediği</th></tr></thead><tbody>${bands.map(k=>'<tr><th scope="row">'+k+'′</th>'+cell(h,'for',k)+cell(h,'against',k)+cell(a,'for',k)+cell(a,'against',k)+'</tr>').join('')}</tbody></table></div><div class="goal-minute-meta"><small>${esc(m.home_team)}: ${info(h)}</small><small>${esc(m.away_team)}: ${info(a)}</small></div><p class="muted">Kaynak: API-Football · —: veri eksik. Uzatma aralıkları kaynakta gol varsa gösterilir.</p></details>`;
 }
+function renderHalfBtts(match,key,label){
+ const detail=match.half_ml?.halves?.[key];
+ const ready=match.model_status==='ready';
+ const probability=Number.isFinite(detail?.probability)?detail.probability:match[key];
+ const hasProbability=ready&&Number.isFinite(probability);
+ const threshold=detail?.threshold;
+ const pick=hasProbability&&typeof detail?.yes==='boolean'?detail.yes:
+  hasProbability&&Number.isFinite(threshold)?probability>=threshold:null;
+ return [true,false].map(yes=>{
+  const p=hasProbability?(yes?probability:1-probability):null;
+  return `<div class="kg ${cls(p)}">
+   <div class="label">${label} KG ${yes?'Var':'Yok'}</div>
+   <div class="value">${pct(p)}</div>
+   ${yes&&hasProbability&&Number.isFinite(threshold)?`<div class="kg-threshold muted">Var eşiği ${pct(threshold)}</div>`:''}
+   ${pick===yes?'<span class="pill kg-selection">Seçilen tahmin</span>':''}
+  </div>`;
+ }).join('');
+}
 function renderCard(m){
   const odds=m.iddaa_odds||{};const market=m.market||{};const ready=m.model_status==='ready';
   return `<article class="card">
-   <div class="match-top"><div><div class="league-tag">${leagueLabel(m.league)}</div><div class="muted">${esc(m.fixture_source||"iddaa.com")}</div><div class="date">${esc(turkeyDate(m.kickoff,m.kickoff_label))}</div></div><div class="badge">${esc(ready?m.model_label:'Yetersiz geçmiş veri')}</div></div>
+   <div class="match-top"><div><div class="league-tag">${leagueLabel(m.league)}</div><div class="muted">${esc(m.fixture_source||"iddaa.com")}</div><div class="date">${esc(turkeyDate(m.kickoff,m.kickoff_label))}</div></div>${ready?'':'<div class="badge">Yetersiz geçmiş veri</div>'}</div>
    ${document.body.dataset.page==='archive'?'<div class="source-note">Başlama saati geçti · Maç önü tahmini</div>':''}
    <div class="teams"><div class="team-block home"><div class="team">${esc(m.home_team)}</div>${formBadges(m.history_home)}</div><div class="vs">VS</div><div class="team-block away"><div class="team">${esc(m.away_team)}</div>${formBadges(m.history_away)}</div></div><div class="form-caption">Son maç formu · en yeni solda · G: Galibiyet · B: Beraberlik · M: Mağlubiyet</div>
    <div class="prob-row">
@@ -117,17 +135,14 @@ function renderCard(m){
    <div class="confidence"><span>Beklenen toplam gol</span><strong>${ready&&typeof m.expected_total_goals==='number'?m.expected_total_goals.toFixed(2).replace('.',','):'—'}</strong></div>
    <div class="prob-row" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['0-1','2-3','4-5','6+'].map(k=>`<div class="prob"><span>${k} gol</span><strong>${pct(ready?m.total_goals?.[k]:null)}</strong></div>`).join('')}</div>
    <div class="kg-grid">
-    <div class="kg ${cls(m.first_half_btts)}"><div class="label">İlk Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.first_half_btts:null)}</div></div>
-    <div class="kg ${cls(typeof m.first_half_btts==='number'?1-m.first_half_btts:null)}"><div class="label">İlk Yarı KG Yok</div><div class="value">${pct(m.model_status==='ready'&&typeof m.first_half_btts==='number'?1-m.first_half_btts:null)}</div></div>
-    <div class="kg ${cls(m.second_half_btts)}"><div class="label">2. Yarı KG Var</div><div class="value">${pct(m.model_status==='ready'?m.second_half_btts:null)}</div></div>
-    <div class="kg ${cls(typeof m.second_half_btts==='number'?1-m.second_half_btts:null)}"><div class="label">2. Yarı KG Yok</div><div class="value">${pct(m.model_status==='ready'&&typeof m.second_half_btts==='number'?1-m.second_half_btts:null)}</div></div>
+    ${renderHalfBtts(m,'first_half_btts','İlk Yarı')}
+    ${renderHalfBtts(m,'second_half_btts','2. Yarı')}
    </div>
-   ${m.half_ml?'<div class="source-note"><strong>KG Var ML · '+esc(m.half_ml.version)+'</strong><br>'+Object.entries(m.half_ml.halves||{}).map(([k,v])=>esc(k==='first_half_btts'?'İY KG':'2Y KG')+': '+pct(v.probability)+' · Var eşiği '+pct(v.threshold)+' · '+(v.yes?'KG Var sinyali':'Var sinyali yok')).join('<br>')+'</div>':''}
    ${renderGoalMinutes(m)}
    <div class="confidence"><span>Skor tahmini</span><strong>${esc(ready?m.predicted_score||'-':'-')}</strong></div>
    <div class="source-note">İddaa piyasa olasılığı: 1 ${pct(market.home_win)} · X ${pct(market.draw)} · 2 ${pct(market.away_win)} · 2,5 Üst ${pct(market.over_2_5)} · İY KG ${pct(market.first_half_btts)} · 2Y KG ${pct(market.second_half_btts)}</div>
    <p class="muted">${esc(ready?'Geçmiş veri: '+m.history_source+' · örneklem '+(m.history_home?.matches||0)+'/'+(m.history_away?.matches||0)+' maç':m.model_reason||'Yeni model verisi henüz yüklenmedi.')}</p>
-   <details class="history-details"><summary>${esc(m.model_label||"Son 10 maç ve takım istatistikleri")}</summary><p class="muted">${esc(m.sample_warning||"")}</p><strong>Ev sahibi · ${m.history_tier>1?"Tüm sahalar":"İç saha"}</strong>${renderHistory(m.history_home)}<strong>Deplasman · ${m.history_tier>1?"Tüm sahalar":"Dış saha"}</strong>${renderHistory(m.history_away)}</details>
+   <details class="history-details"><summary>Son 10 maç ve takım istatistikleri</summary><p class="muted">${esc(m.sample_warning||"")}</p><strong>Ev sahibi · ${m.history_tier>1?"Tüm sahalar":"İç saha"}</strong>${renderHistory(m.history_home)}<strong>Deplasman · ${m.history_tier>1?"Tüm sahalar":"Dış saha"}</strong>${renderHistory(m.history_away)}</details>
   </article>`;
 }
 
