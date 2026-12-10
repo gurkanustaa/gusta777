@@ -36,9 +36,32 @@ q('#perf-updated').textContent='Son veri: '+new Date(d.generated_at).toLocaleStr
 q('#perf-date').innerHTML='<option value="">Tüm günler</option>'+dates.map(x=>'<option>'+esc(x)+'</option>').join('');
 q('#perf-league').innerHTML='<option value="">Tüm ligler</option>'+leagues.map(x=>'<option>'+esc(x)+'</option>').join('');
 q('#perf-date').value='';
+function renderValidation(){
+ const root=q('#v6-validation-report'), report=d.validation_v6;
+ if(!root)return;
+ if(!report||report.status!=='tested'){
+  root.textContent=report?.reason||'V6 karşılaştırması henüz yayımlanmadı.';
+  return;
+ }
+ const label=key=>names[keys.indexOf(key)]||key;
+ const number=value=>typeof value==='number'?value.toFixed(4):'—';
+ const pressure=report.pressure?.metric_coverage?.full;
+ root.innerHTML='<p>'+esc(report.test_start)+' – '+esc(report.test_end)+' · '+esc(report.test_rows)+' test maçı · '+esc(report.folds?.length)+' zaman dilimi · '+esc(report.source)+'</p>'+
+  '<p>'+esc(d.model==='adaptive-football-v6'?'V6 aktif':'V5 referanslı yayın sürümü aktif')+' · '+esc(report.gate?.passed?'Başarı eşikleri karşılandı':'Canlıya geçiş eşikleri karşılanmadı')+'</p>'+
+  (report.gate?.failures?.length?'<ul>'+report.gate.failures.map(reason=>'<li>'+esc(reason)+'</li>').join('')+'</ul>':'')+
+  (pressure?'<p class="muted">MS veri kapsamı · Korner '+esc(pressure.corners)+' · Şut '+esc(pressure.shots)+' · İsabetli şut '+esc(pressure.shots_on)+' · xG '+esc(pressure.xg)+' · Topa sahip olma '+esc(pressure.possession)+'</p>':'')+
+  '<p class="muted">Log Loss ve Brier düşük, PR-AUC yüksek olmalıdır. Seçim ilk test dilimlerinde yapılır ve son dilimde ayrıca sınanır.</p>'+
+  '<div class="table-wrap"><table><thead><tr><th>Tahmin</th><th>Model</th><th>Maç</th><th>Log Loss</th><th>Brier</th><th>PR-AUC</th><th>Son dilim Log Loss</th></tr></thead><tbody>'+
+  Object.entries(report.markets).flatMap(([key,models])=>Object.entries(models).map(([model,m])=>'<tr><th scope="row">'+esc(label(key))+'</th><td>'+esc(model)+(report.winners?.[key]===model?' · Seçilen aday':'')+'</td><td>'+m.n+'</td><td>'+number(m.log_loss)+'</td><td>'+number(m.brier)+'</td><td>'+number(m.ap)+'</td><td>'+number(report.folds.at(-1)?.markets?.[key]?.[model]?.log_loss)+'</td></tr>')).join('')+'</tbody></table></div>';
+}
+renderValidation();
 function renderMlReport(){
  const root=q('#half-ml-report');if(!root)return;const r=d.half_ml_report;
- if(!r){root.textContent='KG Var makine öğrenmesi testi henüz yayımlanmadı.';return}
+ if(!r){
+  if(d.model==='adaptive-football-v6'){root.hidden=true;const heading=q('#half-ml-heading');if(heading)heading.hidden=true;}
+  else root.textContent='KG Var makine öğrenmesi testi henüz yayımlanmadı.';
+  return;
+ }
  const percent=x=>typeof x==='number'?fmt(x*100):'—',decimal=x=>typeof x==='number'?x.toFixed(3):'—';
  const titles={first_half_btts:'İlk yarı KG Var',second_half_btts:'İkinci yarı KG Var'};
  root.innerHTML='<p class="muted">'+esc(r.version)+' · '+esc(r.historical_matches??0)+' geçmiş maç · '+esc(r.feature_rows??0)+' eğitim/test satırı · '+esc(r.feature_count??0)+' özellik · '+esc(r.competitions??0)+' organizasyon</p>'+(r.pressure?'<p class="muted">Baskı istatistikleri: '+esc(r.pressure.full_matches)+' MS, '+esc(r.pressure.first_half_matches)+' İY, '+esc(r.pressure.second_half_matches)+' 2Y maç · '+(r.pressure_features_enabled?'Baskı özellikleri eğitimde kullanılıyor':'Baskı verisi biriktiriliyor; henüz skor modelinde')+'</p>':'')+'<p class="muted">Kronolojik ayrım: eğitim '+esc(r.split_rows?.train??'—')+' · kalibrasyon '+esc(r.split_rows?.calibration??'—')+' · eşik seçimi '+esc(r.split_rows?.threshold??'—')+' · bağımsız test '+esc(r.split_rows?.test??'—')+' · test başlangıcı '+esc(r.period?.test_start??'—')+'</p>'+Object.entries(titles).map(([k,title])=>{const h=r.halves?.[k];if(!h)return '<p>'+esc(title)+': '+esc(r.reason||'Yetersiz veri')+'</p>';const metrics=[['ML aday',h.candidate],['Sadece skor/form ML',h.score_only_candidate],['Poisson ayarlı eşik',h.poisson_tuned],['Poisson %50',h.poisson_50]].filter(x=>x[1]);return '<h3>'+esc(title)+' · '+(h.active?'ML etkin':'Poisson korunuyor')+'</h3><p class="muted">'+esc(h.reason||'')+(typeof h.precision_lift==='number'?' · KG Var lift: '+h.precision_lift.toFixed(2)+'×':'')+(h.pressure_added_value===true?' · Baskı verisinin ek katkısı doğrulandı':h.pressure_added_value===false?' · Baskı verisinin ek katkısı doğrulanmadı':'')+'</p><div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Model</th><th>Test n</th><th>Var doğru / tahmin</th><th>Precision</th><th>Recall</th><th>F1</th><th>PR-AUC (AP)</th><th>Brier</th><th>Var eşiği</th></tr></thead><tbody>'+metrics.map(([name,m])=>'<tr><td>'+esc(name)+'</td><td>'+m.n+'</td><td>'+m.true_yes+'/'+m.predicted_yes+'</td><td>'+percent(m.precision)+'</td><td>'+percent(m.recall)+'</td><td>'+percent(m.f1)+'</td><td>'+decimal(m.ap)+'</td><td>'+decimal(m.brier)+'</td><td>'+percent(m.threshold)+'</td></tr>').join('')+'</tbody></table></div>'}).join('')+'<p class="muted">Genel tarihsel testtir; günlük filtrelerden bağımsızdır. Precision = doğru Var / Var tahmini, recall = yakalanan Var / gerçekleşen Var. Brier düşük, PR-AUC yüksek olmalıdır. İki model ortak test maçlarında karşılaştırılır. Pozitif sınıf başarısı ve kalibrasyon birlikte iyileşmezse Poisson kullanılır.</p>';

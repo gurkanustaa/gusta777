@@ -5,42 +5,19 @@ import json
 from pathlib import Path
 import math
 import os
-import re
 import time
-import unicodedata
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 
 import requests
 from api_football import ApiFootball, selftest_matching
+from team_identity import key, teamkey
 
 UTC = timezone.utc
 WEIGHTS = (20,16,14,12,10,8,7,5,4,4)
 KEYS = ("home_win","draw","away_win","over_2_5","first_half_btts","second_half_btts","btts","expected_total_goals","total_goals")
 MIN_MATCHES = 1
-
-def key(s):
-    s = unicodedata.normalize("NFKD", str(s or "").lower().replace("ı","i"))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    s = " ".join(x for x in s.split() if x not in ("fc","cf","sc","fk","afc"))
-    return s
-
-ALIASES = {"manchester united":"man united","manchester city":"man city",
-           "tottenham hotspur":"tottenham","brighton hove albion":"brighton",
-           "brighton and hove albion":"brighton","wolverhampton wanderers":"wolves",
-           "nottingham forest":"nott m forest","newcastle united":"newcastle",
-           "west ham united":"west ham","leeds united":"leeds",
-           "bayern munchen":"bayern munich","borussia monchengladbach":"m gladbach",
-           "atletico madrid":"ath madrid","athletic bilbao":"ath bilbao",
-           "internazionale":"inter","paris saint germain":"paris sg",
-           "olympique marseille":"marseille","olympique lyonnais":"lyon",
-           "sporting cp":"sporting lisbon","besiktas jk":"besiktas",
-           "fenerbahce sk":"fenerbahce","galatasaray sk":"galatasaray"}
-def teamkey(s):
-    k=key(s)
-    return ALIASES.get(k,k)
 
 # Explicit competition mapping: never fuzzy-match a team across leagues.
 LEAGUES = {

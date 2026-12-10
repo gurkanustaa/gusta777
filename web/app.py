@@ -1,22 +1,26 @@
 from __future__ import annotations
 
+import json
 import os
+from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import mean
 
 import psycopg
 from dotenv import load_dotenv
-from fastapi import FastAPI, Query
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+
+from scripts.team_identity import teamkey
 
 load_dotenv()
 
-BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR = Path(__file__).resolve().parents[1] / "docs"
 
 app = FastAPI(title="Premier League Predictor", version="0.1.0")
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
+app.mount("/data", StaticFiles(directory=STATIC_DIR / "data"), name="data")
 
 
 def get_connection() -> psycopg.Connection:
@@ -28,10 +32,6 @@ def get_connection() -> psycopg.Connection:
         password=os.getenv("POSTGRES_PASSWORD", "premier"),
         row_factory=psycopg.rows.dict_row,
     )
-
-
-def clamp(value: float, low: float = 0.05, high: float = 0.95) -> float:
-    return max(low, min(high, value))
 
 
 def recent_team_matches(conn: psycopg.Connection, team_id: int, limit: int = 10) -> list[dict]:
@@ -83,15 +83,15 @@ def summarize_team(matches: list[dict], team_id: int) -> dict:
         is_home = match["home_team_id"] == team_id
         gf = match["home_score"] if is_home else match["away_score"]
         ga = match["away_score"] if is_home else match["home_score"]
-        h_ht = match["home_ht_score"] or 0
-        a_ht = match["away_ht_score"] or 0
-        h_2h = max((match["home_score"] or 0) - h_ht, 0)
-        a_2h = max((match["away_score"] or 0) - a_ht, 0)
+        h_ht = match["home_ht_score"]
+        a_ht = match["away_ht_score"]
 
         goals_for.append(gf)
         goals_against.append(ga)
-        fh_btts.append(int(h_ht > 0 and a_ht > 0))
-        sh_btts.append(int(h_2h > 0 and a_2h > 0))
+        if (h_ht is not None and a_ht is not None and
+                0 <= h_ht <= match["home_score"] and 0 <= a_ht <= match["away_score"]):
+            fh_btts.append(int(h_ht > 0 and a_ht > 0))
+            sh_btts.append(int(match["home_score"] > h_ht and match["away_score"] > a_ht))
         full_btts.append(int((match["home_score"] or 0) > 0 and (match["away_score"] or 0) > 0))
 
         if gf > ga:
@@ -111,42 +111,39 @@ def summarize_team(matches: list[dict], team_id: int) -> dict:
         "losses": losses,
         "goals_for_avg": round(mean(goals_for), 2),
         "goals_against_avg": round(mean(goals_against), 2),
-        "first_half_btts_rate": round(mean(fh_btts), 3),
-        "second_half_btts_rate": round(mean(sh_btts), 3),
+        "first_half_btts_rate": round(mean(fh_btts), 3) if fh_btts else None,
+        "second_half_btts_rate": round(mean(sh_btts), 3) if sh_btts else None,
         "full_match_btts_rate": round(mean(full_btts), 3),
         "points_per_match": round(mean(points), 2),
     }
 
 
-def provisional_prediction(home: dict, away: dict) -> dict:
-    # Geçici istatistiksel yaklaşım. ML modeli hazır olduğunda bu fonksiyon model servisiyle değiştirilecek.
-    total_ppm = max(home["points_per_match"] + away["points_per_match"], 0.1)
-    home_strength = home["points_per_match"] / total_ppm
-    away_strength = away["points_per_match"] / total_ppm
+def snapshot() -> dict:
+    try:
+        return json.loads((STATIC_DIR / "data" / "site.json").read_text())
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="Published forecast unavailable") from exc
 
-    draw_prob = clamp(0.30 - abs(home_strength - away_strength) * 0.18, 0.18, 0.34)
-    remaining = 1.0 - draw_prob
-    home_prob = remaining * (0.56 * home_strength + 0.44 * 0.52)
-    away_prob = max(remaining - home_prob, 0.05)
 
-    total = home_prob + draw_prob + away_prob
-    home_prob, draw_prob, away_prob = home_prob / total, draw_prob / total, away_prob / total
-
-    fh_btts = clamp((home["first_half_btts_rate"] + away["first_half_btts_rate"]) / 2, 0.05, 0.80)
-    sh_btts = clamp((home["second_half_btts_rate"] + away["second_half_btts_rate"]) / 2, 0.05, 0.90)
-    full_btts = clamp((home["full_match_btts_rate"] + away["full_match_btts_rate"]) / 2, 0.10, 0.92)
-
-    confidence = clamp(0.48 + abs(home_prob - away_prob) * 0.55, 0.48, 0.82)
-
+def published_prediction(fixture: dict, feed: dict) -> dict | None:
+    # This service's Sportmonks fixtures are Premier League fixtures. Require the
+    # same competition, oriented canonical names and a unique nearby kickoff.
+    home, away = teamkey(fixture["home_team"]), teamkey(fixture["away_team"])
+    matches = [
+        match for match in feed["matches"]
+        if match.get("scope_active") is True and match.get("league") == "England · Premier League"
+        and teamkey(match["home_team"]) == home and teamkey(match["away_team"]) == away
+        and abs(datetime.fromisoformat(match["kickoff"]) - fixture["starting_at"]) <= timedelta(minutes=90)
+    ]
+    if len(matches) != 1 or matches[0].get("model_status") != "ready":
+        return None
+    match = matches[0]
     return {
-        "home_win": round(home_prob, 3),
-        "draw": round(draw_prob, 3),
-        "away_win": round(away_prob, 3),
-        "first_half_btts_yes": round(fh_btts, 3),
-        "second_half_btts_yes": round(sh_btts, 3),
-        "full_match_btts_yes": round(full_btts, 3),
-        "confidence": round(confidence, 3),
-        "model": "provisional_recent-form_v1",
+        "home_win": match["home_win"], "draw": match["draw"], "away_win": match["away_win"],
+        "first_half_btts_yes": match.get("first_half_btts"),
+        "second_half_btts_yes": match.get("second_half_btts"),
+        "full_match_btts_yes": match.get("btts"), "confidence": match.get("confidence"),
+        "model": match.get("model_version", feed["model"]),
     }
 
 
@@ -156,8 +153,15 @@ def home_page() -> FileResponse:
 
 
 @app.get("/statistics")
-def statistics_page() -> FileResponse:
-    return FileResponse(STATIC_DIR / "statistics.html")
+def statistics_page() -> RedirectResponse:
+    return RedirectResponse("/statistics/")
+
+
+@app.get("/{page}/", include_in_schema=False)
+def football_page(page: str) -> FileResponse:
+    if page not in {"statistics", "archive", "performance", "coupons"}:
+        raise HTTPException(status_code=404)
+    return FileResponse(STATIC_DIR / page / "index.html")
 
 
 @app.get("/health")
@@ -167,6 +171,7 @@ def health() -> dict:
 
 @app.get("/api/upcoming")
 def upcoming(limit: int = Query(10, ge=1, le=30)) -> list[dict]:
+    feed = snapshot()
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -186,6 +191,7 @@ def upcoming(limit: int = Query(10, ge=1, le=30)) -> list[dict]:
                 WHERE m.starting_at >= NOW()
                   AND m.home_score IS NULL
                   AND m.away_score IS NULL
+                  AND m.league_id = 8
                 ORDER BY m.starting_at
                 LIMIT %s
                 """,
@@ -199,7 +205,7 @@ def upcoming(limit: int = Query(10, ge=1, le=30)) -> list[dict]:
             away_form = summarize_team(recent_team_matches(conn, fixture["away_team_id"]), fixture["away_team_id"])
             fixture["home_form"] = home_form
             fixture["away_form"] = away_form
-            fixture["prediction"] = provisional_prediction(home_form, away_form)
+            fixture["prediction"] = published_prediction(fixture, feed)
             result.append(fixture)
 
         return result

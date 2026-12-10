@@ -1,6 +1,6 @@
 # GitHub Pages kurulumu
 
-Bu proje statik web sitesini `docs/` klasöründen yayınlar.
+GitHub Pages, `main` dalının kök dizinini yayınlar. Kök ve `docs/` rotaları aynı üretilen tahminleri kullanır.
 
 ## 1. Pages'i aç
 
@@ -8,34 +8,17 @@ GitHub repository > **Settings** > **Pages** bölümüne git.
 
 - Source: **Deploy from a branch**
 - Branch: **main**
-- Folder: **/docs**
+- Folder: **/ (root)**
 - Save
 
 Yayın adresi: `https://gurkanustaa.github.io/gusta777/`
 
-## 2. Sportmonks token'i Secret olarak ekle
+## 2. Actions kaynaklarını yapılandır
 
-Repository > **Settings** > **Secrets and variables** > **Actions** > **New repository secret**
-
-Name:
-
-`SPORTMONKS_API_TOKEN`
-
-Value alanına Sportmonks API token'ını yaz.
-
-Token hiçbir zaman `docs/`, `.env` veya başka bir public dosyaya yazılmamalıdır.
+`API_FOOTBALL_TOKEN` fikstür, sonuçlar ve baskı verileri için kullanılır. `SUPABASE_SECRET_KEY` baskı önbelleği ve PostgreSQL bülten aktarımı içindir. İsteğe bağlı kaynaklar `FOOTBALL_DATA_API_TOKEN` ve `SPORTMONKS_API_TOKEN` ile yapılandırılır. Anahtarlar GitHub Actions Secrets alanında saklanır.
 
 ## 3. İlk veri güncellemesini çalıştır
 
-Repository > **Actions** > **Update Premier League site data** > **Run workflow**.
+Repository > **Actions** > **Refresh iddaa bulletin** > **Run workflow** menüsünden `main` dalını seç. İş akışı iki saatte bir UTC 23. dakikada ve ayrıca 05:15 UTC'de çalışır. Her başarılı bülten üretimi `data/site.json` ve `docs/data/site.json` dosyalarını yeniler, V6 doğrulama raporunu kaydeder ve PostgreSQL eşitlemesini çalıştırır.
 
-Workflow gerçek Premier League verisini çekip `docs/data/site.json` dosyasını günceller. Sonraki güncellemeler her gün otomatik çalışır.
-
-## Sayfalar
-
-- Ana sayfa: `https://gurkanustaa.github.io/gusta777/`
-- İstatistikler: `https://gurkanustaa.github.io/gusta777/statistics.html`
-
-## Tahminler
-
-İlk sürüm `Trend v0` modelidir. Son 10 maçtan form, gol ortalamaları ve ilk/ikinci yarı KG oranlarını kullanır. Bu geçici istatistik modelinin yerini daha sonra backtest edilmiş ML/Poisson ensemble modeli alacaktır.
+Yayın adresi [Futbol Predictor](https://gurkanustaa.github.io/gusta777/).

@@ -158,11 +158,20 @@ GUSTA777_PROJECT_ROOT=/opt/airflow/gusta777
 
 ayarlanabilir.
 
-## Sonraki aşama
+## Yayındaki model ve doğrulama
 
-1. xG/xGA, şut ve topa sahip olma gibi istatistikleri model feature'larına eklemek
-2. ELO rating hesaplamak
-3. Zaman bazlı train/test ayrımı yapmak
-4. Poisson + XGBoost/LightGBM modellerini karşılaştırmak
-5. Gelecek haftanın maçları için 1-X-2 olasılıklarını üretmek
-6. Log Loss, Brier Score ve kalibrasyon ile modeli ölçmek
+GitHub Pages bülten, istatistik ve arşiv sayfalarını aynı yayın dosyasından besler. Kupon adayları bu dosyadan Supabase PostgreSQL'e aktarılan olasılıkları okur. Kupon olasılıkları ve maç öncesi arşiv tahminleri oluşturuldukları anda kaydedilir.
+
+V6, lig ve saha bazında Bayesçi gol oranları, Dixon–Coles skor dağılımı ve rakip gücüyle düzeltilen Elo kullanır. İki yarının KG olasılıklarını ayrı ayrı modeller. Her yarı için Dixon–Coles, LightGBM ve CatBoost adaylarını aynı test maçlarında karşılaştırır. API-Football baskı özellikleri yalnız geçmiş maçlardan gelir. Eksik istatistikler eksik değer olarak işlenir. Ülke kupaları veri kapsamı dışındadır. Portekiz kapsamı Primeira Liga'dır.
+
+Walk-forward doğrulama üç test dilimi kullanır. Her dilimde eğitim ve kalibrasyon testten önce tamamlanır. Aday seçimi ilk iki dilimde yapılır ve son dilim bağımsız geçiş kontrolüdür. Üretime geçiş için en az 600 test maçı ve 60 gün, toplamda ve son dilimde ortalama Log Loss ile Brier iyileşmesi, her pazarda en fazla %2 göreli kayıp, yarı KG PR-AUC değerlerinde en fazla 0,01 mutlak kayıp ve yeterli canlı veri kapsamı gerekir. Eşikler karşılanmadığında otomatik yenileme V5 akışını kullanır. Son karar ve ölçümler Performans sayfasında görünür.
+
+Depodaki OpenFootball kayıtlarıyla doğrulama komutu
+
+```bash
+python scripts/adaptive_v6.py --selftest
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \
+  python scripts/adaptive_v6.py --report /tmp/gusta-v6-validation.json
+```
+
+OpenFootball testi skor ve form özelliklerini kapsar. API-Football ve PostgreSQL baskı verisiyle yapılan üretim karşılaştırması `Refresh iddaa bulletin` GitHub Actions çalışmasında oluşur. Aynı iş akışı zamanlanmış bülten yayını ve PostgreSQL eşitlemesini yürütür.

@@ -149,8 +149,8 @@ class Form:
             self.venue[r.league, team, home].appendleft(row)
             self.season[r.league, r.season, team].appendleft(row)
             self.season_venue[r.league, r.season, team, home].appendleft(row)
-            if self.pressure is not None and r.id in self.pressure:
-                self.pressure_history[team].append(pressure_vector(self.pressure[r.id], home, goals))
+            if self.pressure is not None:
+                self.pressure_history[team].append(pressure_vector(self.pressure.get(r.id, {}), home, goals))
 
     def features(self, r):
         home = self.venue[r.league, r.home, True]
@@ -482,11 +482,53 @@ def apply_validated(matches, fixtures, history, pressure, report, prepared, now)
     return len(updates)
 
 
+def selftest():
+    from datetime import timedelta, timezone
+
+    base = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    history = [
+        Match(1, base, 10, 2025, 1, 2, 1, 0, 2, 1),
+        Match(2, base, 10, 2025, 3, 4, 0, 1, 1, 1),
+    ]
+    clean, audit = verified([*history, history[0]])
+    assert clean == history and audit["duplicate"] == 1
+    assert verified([history[0], Match(1, base, 10, 2025, 2, 1)])[0] == []
+    assert verified([Match(1, base, 10, 2025, 1, 1)])[1]["invalid_identity"] == 1
+    state = Form({})
+    target = Match(3, base + timedelta(days=7), 10, 2025, 1, 4)
+    assert state.features(target) is None
+    for row in history:
+        state.add(row)
+    features, rates, advantage, _, _, elo, opponents = state.features(target)
+    assert elo[0] > 1500 and opponents == [1500., 1500.]
+    assert rates[0] != DEFAULT_RATES[0] and np.isnan(features).any()
+    assert state.features(Match(3, target.date, 11, target.season, target.home, target.away)) is None
+    grid = score_grid(rates[:2], advantage, .2, -.1)
+    assert np.isclose(grid.sum(), 1.) and (grid > 0).all()
+    assert np.isclose(score_markets(grid)["result"].sum(), 1.)
+    assert np.isclose(score_markets(grid)["total_goals"].sum(), 1.)
+    assert not np.isclose(grid[0, 0, 0], score_grid(rates[:2], advantage, .2, 0.)[0, 0, 0])
+    assert np.array_equal(dataset(history, None, None), ())
+    dates = np.arange("2025-01", "2026-01", dtype="datetime64[D]").astype(str)
+    previous = np.zeros(len(dates), dtype=bool)
+    for train, cal, test, *_ in folds(dates):
+        assert max(dates[train]) < min(dates[cal]) < min(dates[test])
+        assert not (test & previous).any()
+        previous |= test
+    print("V6 integrity, Elo, league isolation, Dixon-Coles and walk-forward tests passed")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--history", type=Path, default=Path("data/history"))
-    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args()
+    if args.selftest:
+        selftest()
+        return
+    if not args.report:
+        parser.error("--report is required for walk-forward validation")
     history, integrity = archive_history(args.history)
     report, _ = train_validate(history)
     report.update(source="OpenFootball", integrity=integrity, pressure_features=False)

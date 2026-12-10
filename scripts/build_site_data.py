@@ -288,6 +288,13 @@ def fixture_selftest():
     assert not merge_fixtures([],[f],{},end,end+timedelta(days=1),400)
     other={**f,"league":{"name":"Championship","country":"England"}}
     assert not merge_fixtures([m],[other],{},start,end,0)
+    cup={**f,"league":{"name":"Taça de Portugal","country":"Portugal"}}
+    assert not merge_fixtures([m],[cup],{},start,end)
+    swapped={**f,"teams":{"home":f["teams"]["away"],"away":f["teams"]["home"]}}
+    assert not merge_fixtures([m],[f,swapped],{},start,end)
+    historical={**m,"first_half_btts":.25,"model_version":"Adaptive Football Model V5"}
+    archive,_=archive_started({"archive":[historical]},[dict(historical,first_half_btts=.8)],end)
+    assert archive==[historical]
     print("Scoped fixture tests passed")
 
 def select_model(matches, history, fixtures, as_of):

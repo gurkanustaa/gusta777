@@ -143,7 +143,7 @@ def selftest():
         calls.append((path,params))
         d=copy.deepcopy(data);d["team"]["id"]=params["team"];return d
     af=SimpleNamespace(enabled=True,calls=0,limit=300,remaining=500,by_day={"2026-12-03":[f]},request=request)
-    m={"scope_active":True,"api_fixture_id":100,"kickoff":"2026-12-03T20:00:00Z"}
+    m={"scope_active":True,"api_fixture_id":100,"api_league_id":39,"league":"England · Premier League","home_team":"A","away_team":"B","kickoff":"2026-12-03T20:00:00Z"}
     enrich_archive([m],af,now)
     assert len(m["goal_minutes"])==2 and all(s["through_date"]=="2026-12-02" for s in m["goal_minutes"].values())
     assert len(calls)==2 and all(p["date"]=="2026-12-02" for _,p in calls)

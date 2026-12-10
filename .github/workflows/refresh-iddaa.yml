@@ -11,6 +11,7 @@ on:
       - "scripts/performance.py"
       - "scripts/sync_supabase.py"
       - "scripts/history_model.py"
+      - "scripts/team_identity.py"
       - "scripts/api_football.py"
       - "scripts/goal_minutes.py"
       - "scripts/half_btts_ml.py"
@@ -76,6 +77,7 @@ jobs:
           python scripts/goal_minutes.py
           python scripts/pressure_features.py
           python scripts/half_btts_ml.py
+          python scripts/adaptive_v6.py --selftest
           python scripts/build_site_data.py --selftest
 
       - name: Build current iddaa bulletin

@@ -67,8 +67,15 @@ def match_fixture(m,fixtures):
     fid=m.get("api_fixture_id")
     if fid is not None:
         matches=[f for f in fixtures if str(f.get("fixture",{}).get("id"))==str(fid)]
-        if len(matches)==1:return matches[0]
-        return None
+        if len(matches)!=1:return None
+        f=matches[0]
+        try:
+            if m.get("api_league_id") is not None and str(m["api_league_id"])!=str(f["league"]["id"]):
+                return None
+            home=similarity(m["home_team"],f["teams"]["home"]["name"])
+            away=similarity(m["away_team"],f["teams"]["away"]["name"])
+            return f if min(home,away)>=.86 and compatible(m,f) else None
+        except (KeyError,TypeError,ValueError):return None
     scored=[]
     for f in fixtures:
         try:
@@ -293,6 +300,12 @@ def selftest_matching():
     assert match_fixture(m,[fixture("Manchester United","Arsenal",country="Spain")]) is None
     assert match_fixture(m,[fixture("Manchester United","Arsenal",league="U20 League")]) is None
     assert match_fixture(m,[fixture("Manchester United","Arsenal",date="2026-12-03T23:00:00Z")]) is None
+    good["fixture"]["id"]=12
+    good["league"]["id"]=39
+    with_id={**m,"api_fixture_id":12,"api_league_id":39}
+    assert match_fixture(with_id,[good])==good
+    assert match_fixture({**with_id,"api_league_id":40},[good]) is None
+    assert match_fixture({**with_id,"away_team":"Chelsea"},[good]) is None
     assert similarity("Villarreal B","Villarreal")==0.0
     assert similarity("Yeni Zelanda (K)","New Zealand W")==1.0
     print("API-Football matching tests passed")
