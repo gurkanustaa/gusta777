@@ -7,8 +7,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import log_loss
 
-from adaptive_v6 import (BUFFER, HALVES, Form, archive_history, calibrated, classifier, fit_score,
+from adaptive_v6 import (AWAY, BUFFER, HALVES, HOME, Form, archive_history, calibrated, classifier, fit_score, logit,
                          folds, half_probability, half_targets, probabilities, score_grid, score_markets)
 
 TZ = ZoneInfo("Europe/Istanbul")
@@ -61,7 +63,14 @@ def full_choices(h, a):
     }
 
 
-def predict_folds(history, pressure, families):
+def btts_features(grid, p):
+    home = np.sum(grid*HOME, axis=(1,2))
+    away = np.sum(grid*AWAY, axis=(1,2))
+    imbalance = np.abs(home-away)/np.maximum(home+away, .01)
+    return np.column_stack((logit(p), imbalance))
+
+
+def predict_folds(history, pressure, families, calibrate_btts=False):
     rows, days, x, rates, edge, scores = samples(history, pressure)
     if len(rows) < 1200 or len(np.unique(days)) < 150:
         raise ValueError("Insufficient historical fixtures or dates")
@@ -73,6 +82,12 @@ def predict_folds(history, pressure, families):
         grids = score_grid(rates[test, :2], edge[test], *fit)
         modes = np.column_stack(np.unravel_index(grids.reshape(len(grids), -1).argmax(axis=1), grids.shape[1:]))
         markets = score_markets(grids)
+        if calibrate_btts:
+            calibration_grid = score_grid(rates[cal, :2], edge[cal], *fit)
+            raw_cal = score_markets(calibration_grid)["btts"]
+            y_cal = (ft[cal]>0).all(axis=1)
+            model = LogisticRegression(C=2.).fit(btts_features(calibration_grid, raw_cal), y_cal)
+            markets["btts_calibrated"] = model.predict_proba(btts_features(grids, markets["btts"]))[:, 1]
         for i, market in enumerate(HALVES):
             y = halves[i]
             family = families[market]
@@ -148,7 +163,8 @@ def choose_thresholds(dev):
 
 def compare(history, pressure=None, families=None):
     families = families or {k:"CatBoost" for k in HALVES}
-    first, second, holdout = predict_folds(history, pressure, families)
+    partitions = predict_folds(history, pressure, families, calibrate_btts=True)
+    first, second, holdout = partitions
     dev = {**first, **second}
     thresholds = choose_thresholds(dev)
     results = {name: {str(n): evaluate(holdout, profile, n, RULES, thresholds) for n in LENGTHS}
@@ -167,7 +183,37 @@ def compare(history, pressure=None, families=None):
     winner = max(improved, key=improved.get) if improved else None
     return {"development_period":[min(dev),max(dev)],"test_period":[min(holdout),max(holdout)],
             "test_matches":sum(map(len,holdout.values())), "families":families,
-            "thresholds":thresholds,"results":results,"paired":paired,"winner":winner}
+            "thresholds":thresholds,"results":results,"paired":paired,"winner":winner,"kg_calibration":kg_validation(partitions)}
+
+
+def kg_validation(partitions):
+    """Compare a pre-match BTTS calibrator, leaving all other markets and rules identical."""
+    holdout = partitions[-1]
+    rows = [m for fixtures in holdout.values() for m in fixtures]
+    y = np.asarray([m[4]["btts"]=="yes" for m in rows])
+    def measures(key):
+        p = np.asarray([m[2][key][1] for m in rows])
+        return {"brier": float(np.mean((p-y)**2)), "log_loss": float(log_loss(y,p))}
+    metrics = {key:measures(key) for key in ("btts","btts_calibrated")}
+    result = {}
+    for profile, markets in PROFILES.items():
+        result[profile] = {}
+        for length in LENGTHS:
+            rule = "score_agreement" if profile=="full_match" and length==5 else "v6"
+            scores = {"current":[],"calibrated":[]}
+            for day in holdout.values():
+                if len(day)<length:
+                    continue
+                adjusted = [(t,i,{**p,"btts":p["btts_calibrated"]},choice,actual)
+                            for t,i,p,choice,actual in day]
+                for key, candidates in (("current",day),("calibrated",adjusted)):
+                    picked = rank(candidates, markets, rule, THRESHOLDS)[:length]
+                    scores[key].append(sum(m[3] for m in picked))
+            result[profile][str(length)] = {
+                key:{"coupons":len(outcomes),"correct":sum(outcomes),"entire_coupons":outcomes.count(length)}
+                for key,outcomes in scores.items()
+            }
+    return {"matches":len(rows),"period":[min(holdout),max(holdout)],"metrics":metrics,"coupons":result}
 
 
 def main():
