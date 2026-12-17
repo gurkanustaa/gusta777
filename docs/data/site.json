@@ -1,7 +1,7 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2026-12-17T08:43:50.212366+00:00",
+  "generated_at": "2026-12-17T11:42:51.043929+00:00",
   "model": "adaptive-football-v6",
   "model_transitions": [],
   "validation_v6": {
@@ -397,10 +397,10 @@
           "first_half_btts": {
             "V5": {
               "n": 1342,
-              "log_loss": 0.5149133014402222,
-              "brier": 0.16660095031681676,
+              "log_loss": 0.514889335705016,
+              "brier": 0.16659246325558336,
               "accuracy": 0.6743666169895678,
-              "ap": 0.2469327418607027,
+              "ap": 0.24720664191351188,
               "precision": 0.2610062893081761,
               "recall": 0.2912280701754386
             },
@@ -415,19 +415,19 @@
             },
             "LightGBM": {
               "n": 1342,
-              "log_loss": 0.5144137093069437,
-              "brier": 0.1663664935778591,
-              "accuracy": 0.6400894187779433,
-              "ap": 0.25889362163933605,
-              "precision": 0.2608695652173913,
+              "log_loss": 0.5144417108790086,
+              "brier": 0.16637577826040914,
+              "accuracy": 0.639344262295082,
+              "ap": 0.25857087026723036,
+              "precision": 0.26024096385542167,
               "recall": 0.37894736842105264
             },
             "CatBoost": {
               "n": 1342,
-              "log_loss": 0.5134923757477599,
-              "brier": 0.1659990733537605,
+              "log_loss": 0.5134167397799819,
+              "brier": 0.1659758738856916,
               "accuracy": 0.6236959761549925,
-              "ap": 0.25901387479197013,
+              "ap": 0.25932350938152166,
               "precision": 0.25225225225225223,
               "recall": 0.3929824561403509
             }
@@ -435,11 +435,11 @@
           "second_half_btts": {
             "V5": {
               "n": 1342,
-              "log_loss": 0.6199293834211883,
-              "brier": 0.21380061656645666,
-              "accuracy": 0.6289120715350224,
-              "ap": 0.3226611353741577,
-              "precision": 0.32677165354330706,
+              "log_loss": 0.6199406393765153,
+              "brier": 0.2138061895485777,
+              "accuracy": 0.6296572280178837,
+              "ap": 0.32247946167992775,
+              "precision": 0.32806324110671936,
               "recall": 0.20243902439024392
             },
             "Dixon-Coles": {
@@ -453,20 +453,20 @@
             },
             "LightGBM": {
               "n": 1342,
-              "log_loss": 0.6135845878756745,
-              "brier": 0.21138740559055136,
+              "log_loss": 0.6135974296758206,
+              "brier": 0.2113934120180455,
               "accuracy": 0.40312965722801786,
-              "ap": 0.33475170686389544,
+              "ap": 0.3346155577236665,
               "precision": 0.31037827352085356,
               "recall": 0.7804878048780488
             },
             "CatBoost": {
               "n": 1342,
-              "log_loss": 0.6130681228401827,
-              "brier": 0.21116922125431445,
-              "accuracy": 0.5752608047690015,
-              "ap": 0.3418288752222906,
-              "precision": 0.34,
+              "log_loss": 0.6130595936133693,
+              "brier": 0.2111642449224703,
+              "accuracy": 0.5745156482861401,
+              "ap": 0.3419657957515985,
+              "precision": 0.3393213572854291,
               "recall": 0.4146341463414634
             }
           }
@@ -570,10 +570,10 @@
       "first_half_btts": {
         "V5": {
           "n": 3662,
-          "log_loss": 0.4986844608096471,
-          "brier": 0.1594081007240474,
+          "log_loss": 0.49867567817266006,
+          "brier": 0.15940499050117052,
           "accuracy": 0.7187329328235936,
-          "ap": 0.22135321109863626,
+          "ap": 0.22146972993349873,
           "precision": 0.23909249563699825,
           "recall": 0.18741450068399454
         },
@@ -588,19 +588,19 @@
         },
         "LightGBM": {
           "n": 3662,
-          "log_loss": 0.49824070592745967,
-          "brier": 0.15922848141077076,
-          "accuracy": 0.5535226652102676,
-          "ap": 0.23184027967006557,
-          "precision": 0.22064276885043263,
+          "log_loss": 0.498250967563099,
+          "brier": 0.1592318839350695,
+          "accuracy": 0.5532495903877662,
+          "ap": 0.23167145207037534,
+          "precision": 0.2205064854848672,
           "recall": 0.4883720930232558
         },
         "CatBoost": {
           "n": 3662,
-          "log_loss": 0.49652710485994855,
-          "brier": 0.15864652748441,
+          "log_loss": 0.4964993868182342,
+          "brier": 0.1586380256585912,
           "accuracy": 0.5759148006553796,
-          "ap": 0.2415967786135643,
+          "ap": 0.24175208467721754,
           "precision": 0.22996057818659657,
           "recall": 0.478796169630643
         }
@@ -608,11 +608,11 @@
       "second_half_btts": {
         "V5": {
           "n": 3662,
-          "log_loss": 0.6089641834289229,
-          "brier": 0.20880089183434883,
-          "accuracy": 0.5423265974877116,
-          "ap": 0.3092551569339992,
-          "precision": 0.30224867724867727,
+          "log_loss": 0.6089683083584829,
+          "brier": 0.20880293414510973,
+          "accuracy": 0.542599672310213,
+          "ap": 0.30919762581512766,
+          "precision": 0.30244870946393115,
           "recall": 0.42393320964749537
         },
         "Dixon-Coles": {
@@ -626,20 +626,20 @@
         },
         "LightGBM": {
           "n": 3662,
-          "log_loss": 0.6066742386130454,
-          "brier": 0.20789861891200598,
+          "log_loss": 0.606678944701466,
+          "brier": 0.20790082006593746,
           "accuracy": 0.500819224467504,
-          "ap": 0.3178219549375947,
+          "ap": 0.31777310878496345,
           "precision": 0.30407523510971785,
           "recall": 0.5398886827458256
         },
         "CatBoost": {
           "n": 3662,
-          "log_loss": 0.6060926438341241,
-          "brier": 0.20767327640514327,
-          "accuracy": 0.5592572364827962,
-          "ap": 0.3228856112517082,
-          "precision": 0.3120617110799439,
+          "log_loss": 0.6060895181589783,
+          "brier": 0.20767145274666848,
+          "accuracy": 0.558984161660295,
+          "ap": 0.32293709978727403,
+          "precision": 0.3118430273300631,
           "recall": 0.41280148423005564
         }
       }
@@ -666,7 +666,7 @@
       "first_half_matches": 0,
       "second_half_matches": 0,
       "cached_matches": 9848,
-      "requests": 38,
+      "requests": 40,
       "persistent_cache": true,
       "metric_coverage": {
         "full": {
@@ -679,7 +679,7 @@
           "attacks": 0,
           "dangerous_attacks": 0,
           "passes": 9424,
-          "pass_pct": 8588,
+          "pass_pct": 8590,
           "red_cards": 2739
         },
         "first": {
@@ -724,8 +724,8 @@
     "matches": 84,
     "leagues": 8,
     "over_2_5_avg": 0.6058128481274453,
-    "first_half_btts_avg": 0.21994917139800663,
-    "second_half_btts_avg": 0.32257614130665013,
+    "first_half_btts_avg": 0.22000673108523214,
+    "second_half_btts_avg": 0.32261542779343017,
     "horizon_hours": 168
   },
   "matches": [
@@ -782,8 +782,8 @@
       "draw": 0.1119424729252568,
       "away_win": 0.05982623094715009,
       "over_2_5": 0.7158976437379655,
-      "first_half_btts": 0.21970315281406746,
-      "second_half_btts": 0.3056706577329883,
+      "first_half_btts": 0.2197611394429309,
+      "second_half_btts": 0.3056515628422499,
       "btts": 0.47300056011903246,
       "expected_total_goals": 3.7605852168197105,
       "total_goals": {
@@ -868,12 +868,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21970315281406746,
+            "probability": 0.2197611394429309,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3056706577329883,
+            "probability": 0.3056515628422499,
             "threshold": 0.3,
             "yes": true
           }
@@ -934,8 +934,8 @@
       "draw": 0.20488307788404825,
       "away_win": 0.1448788160540755,
       "over_2_5": 0.533002050174829,
-      "first_half_btts": 0.19611627223766434,
-      "second_half_btts": 0.3230421006230674,
+      "first_half_btts": 0.19601429010635693,
+      "second_half_btts": 0.32310877292171425,
       "btts": 0.4699105445304967,
       "expected_total_goals": 2.828387704971201,
       "total_goals": {
@@ -1020,12 +1020,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19611627223766434,
+            "probability": 0.19601429010635693,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3230421006230674,
+            "probability": 0.32310877292171425,
             "threshold": 0.3,
             "yes": true
           }
@@ -1086,8 +1086,8 @@
       "draw": 0.2413485818055091,
       "away_win": 0.2698903823501864,
       "over_2_5": 0.5337906867780693,
-      "first_half_btts": 0.2885435333909671,
-      "second_half_btts": 0.3040475238267425,
+      "first_half_btts": 0.28912818794380946,
+      "second_half_btts": 0.304020548137501,
       "btts": 0.5444151700131405,
       "expected_total_goals": 2.831496331509852,
       "total_goals": {
@@ -1172,12 +1172,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2885435333909671,
+            "probability": 0.28912818794380946,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3040475238267425,
+            "probability": 0.304020548137501,
             "threshold": 0.3,
             "yes": true
           }
@@ -1238,8 +1238,8 @@
       "draw": 0.2044327916922096,
       "away_win": 0.13131017447744348,
       "over_2_5": 0.5092592754482681,
-      "first_half_btts": 0.18239656047950503,
-      "second_half_btts": 0.3380827239929395,
+      "first_half_btts": 0.1822084738243368,
+      "second_half_btts": 0.33822546867378506,
       "btts": 0.4380462259075876,
       "expected_total_goals": 2.726867563068824,
       "total_goals": {
@@ -1324,12 +1324,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18239656047950503,
+            "probability": 0.1822084738243368,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3380827239929395,
+            "probability": 0.33822546867378506,
             "threshold": 0.3,
             "yes": true
           }
@@ -1390,8 +1390,8 @@
       "draw": 0.23820624155001435,
       "away_win": 0.42892439724077175,
       "over_2_5": 0.5770736596274234,
-      "first_half_btts": 0.18911832416680224,
-      "second_half_btts": 0.3347773629186652,
+      "first_half_btts": 0.18897171848030891,
+      "second_half_btts": 0.3349032647689367,
       "btts": 0.5901530175647948,
       "expected_total_goals": 3.02487363708698,
       "total_goals": {
@@ -1476,12 +1476,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18911832416680224,
+            "probability": 0.18897171848030891,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3347773629186652,
+            "probability": 0.3349032647689367,
             "threshold": 0.3,
             "yes": true
           }
@@ -1542,8 +1542,8 @@
       "draw": 0.2316228368857264,
       "away_win": 0.24081195335897476,
       "over_2_5": 0.5513882049523586,
-      "first_half_btts": 0.2013482508629057,
-      "second_half_btts": 0.27960820872451597,
+      "first_half_btts": 0.20128053185652406,
+      "second_half_btts": 0.2794658307908587,
       "btts": 0.5474210404984994,
       "expected_total_goals": 2.908797110423624,
       "total_goals": {
@@ -1628,12 +1628,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2013482508629057,
+            "probability": 0.20128053185652406,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.27960820872451597,
+            "probability": 0.2794658307908587,
             "threshold": 0.3,
             "yes": false
           }
@@ -1694,8 +1694,8 @@
       "draw": 0.2562184760994982,
       "away_win": 0.28513947548095214,
       "over_2_5": 0.48362948122443294,
-      "first_half_btts": 0.18372027677907687,
-      "second_half_btts": 0.32079071154313676,
+      "first_half_btts": 0.18354024754582146,
+      "second_half_btts": 0.3208461314087285,
       "btts": 0.5103731545739226,
       "expected_total_goals": 2.620079685518058,
       "total_goals": {
@@ -1780,12 +1780,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18372027677907687,
+            "probability": 0.18354024754582146,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.32079071154313676,
+            "probability": 0.3208461314087285,
             "threshold": 0.3,
             "yes": true
           }
@@ -1846,8 +1846,8 @@
       "draw": 0.24172589388523338,
       "away_win": 0.36911543276424785,
       "over_2_5": 0.5675982308086615,
-      "first_half_btts": 0.30016452241637526,
-      "second_half_btts": 0.29204183468452694,
+      "first_half_btts": 0.30084364981186,
+      "second_half_btts": 0.291957366126856,
       "btts": 0.5853676199982657,
       "expected_total_goals": 2.981488701047463,
       "total_goals": {
@@ -1932,12 +1932,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.30016452241637526,
+            "probability": 0.30084364981186,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.29204183468452694,
+            "probability": 0.291957366126856,
             "threshold": 0.3,
             "yes": false
           }
@@ -1998,8 +1998,8 @@
       "draw": 0.2100496135003345,
       "away_win": 0.12459341228324466,
       "over_2_5": 0.4756173689739455,
-      "first_half_btts": 0.24197654228359808,
-      "second_half_btts": 0.2943393917967357,
+      "first_half_btts": 0.24219688573098394,
+      "second_half_btts": 0.29426581223340953,
       "btts": 0.40593819137171017,
       "expected_total_goals": 2.5874204130857335,
       "total_goals": {
@@ -2084,12 +2084,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24197654228359808,
+            "probability": 0.24219688573098394,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2943393917967357,
+            "probability": 0.29426581223340953,
             "threshold": 0.3,
             "yes": false
           }
@@ -2150,8 +2150,8 @@
       "draw": 0.23878769439146824,
       "away_win": 0.5045249654325552,
       "over_2_5": 0.5349499661353067,
-      "first_half_btts": 0.17585142765602774,
-      "second_half_btts": 0.29955640482095247,
+      "first_half_btts": 0.1756243393193461,
+      "second_half_btts": 0.29950775355135734,
       "btts": 0.541032509626001,
       "expected_total_goals": 2.8365476576179267,
       "total_goals": {
@@ -2236,12 +2236,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17585142765602774,
+            "probability": 0.1756243393193461,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29955640482095247,
+            "probability": 0.29950775355135734,
             "threshold": 0.3,
             "yes": false
           }
@@ -2302,8 +2302,8 @@
       "draw": 0.2447551487907124,
       "away_win": 0.2967337925875126,
       "over_2_5": 0.5349761327708547,
-      "first_half_btts": 0.2204303031407398,
-      "second_half_btts": 0.2915144903272879,
+      "first_half_btts": 0.22049343190896323,
+      "second_half_btts": 0.2914275304223729,
       "btts": 0.5521376085531832,
       "expected_total_goals": 2.8366183682310124,
       "total_goals": {
@@ -2388,12 +2388,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2204303031407398,
+            "probability": 0.22049343190896323,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.2915144903272879,
+            "probability": 0.2914275304223729,
             "threshold": 0.3,
             "yes": false
           }
@@ -2454,8 +2454,8 @@
       "draw": 0.23849703918368398,
       "away_win": 0.2907400713681501,
       "over_2_5": 0.5582813702931898,
-      "first_half_btts": 0.1697108187202647,
-      "second_half_btts": 0.30954547012884037,
+      "first_half_btts": 0.1694484659240708,
+      "second_half_btts": 0.30954528567540573,
       "btts": 0.5685268004176214,
       "expected_total_goals": 2.9394822542032344,
       "total_goals": {
@@ -2540,12 +2540,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1697108187202647,
+            "probability": 0.1694484659240708,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30954547012884037,
+            "probability": 0.30954528567540573,
             "threshold": 0.3,
             "yes": true
           }
@@ -2606,8 +2606,8 @@
       "draw": 0.10356856639278318,
       "away_win": 0.0535497125247978,
       "over_2_5": 0.7318703894407151,
-      "first_half_btts": 0.20182276964901685,
-      "second_half_btts": 0.29315368003930703,
+      "first_half_btts": 0.20175819469373235,
+      "second_half_btts": 0.2930744739552308,
       "btts": 0.46886793783200276,
       "expected_total_goals": 3.8618483724561274,
       "total_goals": {
@@ -2692,12 +2692,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20182276964901685,
+            "probability": 0.20175819469373235,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29315368003930703,
+            "probability": 0.2930744739552308,
             "threshold": 0.3,
             "yes": false
           }
@@ -2758,8 +2758,8 @@
       "draw": 0.16388200491746466,
       "away_win": 0.1068910744821895,
       "over_2_5": 0.6237436498995682,
-      "first_half_btts": 0.20872260975430781,
-      "second_half_btts": 0.29555341816769065,
+      "first_half_btts": 0.20870440945317256,
+      "second_half_btts": 0.29548561472229906,
       "btts": 0.4920774926233481,
       "expected_total_goals": 3.2497961650024028,
       "total_goals": {
@@ -2844,12 +2844,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20872260975430781,
+            "probability": 0.20870440945317256,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.29555341816769065,
+            "probability": 0.29548561472229906,
             "threshold": 0.3,
             "yes": false
           }
@@ -2910,8 +2910,8 @@
       "draw": 0.22657838783062348,
       "away_win": 0.18141598170082,
       "over_2_5": 0.5054443095399709,
-      "first_half_btts": 0.21867082565326942,
-      "second_half_btts": 0.31023968736083934,
+      "first_half_btts": 0.21872153199821032,
+      "second_half_btts": 0.31024290502663054,
       "btts": 0.48040218552267333,
       "expected_total_goals": 2.71067378758676,
       "total_goals": {
@@ -2996,12 +2996,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21867082565326942,
+            "probability": 0.21872153199821032,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31023968736083934,
+            "probability": 0.31024290502663054,
             "threshold": 0.3,
             "yes": true
           }
@@ -3062,8 +3062,8 @@
       "draw": 0.26318834075411235,
       "away_win": 0.34929163770851906,
       "over_2_5": 0.47559758524076684,
-      "first_half_btts": 0.21151465528173494,
-      "second_half_btts": 0.30832943847532174,
+      "first_half_btts": 0.2115155586805476,
+      "second_half_btts": 0.30832330488233506,
       "btts": 0.5131147469280767,
       "expected_total_goals": 2.5872609411410084,
       "total_goals": {
@@ -3148,12 +3148,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21151465528173494,
+            "probability": 0.2115155586805476,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30832943847532174,
+            "probability": 0.30832330488233506,
             "threshold": 0.3,
             "yes": true
           }
@@ -3214,8 +3214,8 @@
       "draw": 0.1868099772871195,
       "away_win": 0.13221814126634143,
       "over_2_5": 0.583039647182308,
-      "first_half_btts": 0.22462113853212365,
-      "second_half_btts": 0.29303840542132775,
+      "first_half_btts": 0.22471412498195176,
+      "second_half_btts": 0.29295865311975955,
       "btts": 0.49376888387966855,
       "expected_total_goals": 3.053221448617754,
       "total_goals": {
@@ -3300,12 +3300,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22462113853212365,
+            "probability": 0.22471412498195176,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.29303840542132775,
+            "probability": 0.29295865311975955,
             "threshold": 0.3,
             "yes": false
           }
@@ -3366,8 +3366,8 @@
       "draw": 0.24783759513769552,
       "away_win": 0.27189564947693506,
       "over_2_5": 0.5089230411209377,
-      "first_half_btts": 0.1906573674128815,
-      "second_half_btts": 0.28256349929202895,
+      "first_half_btts": 0.1905204532196633,
+      "second_half_btts": 0.282434723375678,
       "btts": 0.5261584203592313,
       "expected_total_goals": 2.725196797776566,
       "total_goals": {
@@ -3452,12 +3452,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1906573674128815,
+            "probability": 0.1905204532196633,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.28256349929202895,
+            "probability": 0.282434723375678,
             "threshold": 0.3,
             "yes": false
           }
@@ -3518,8 +3518,8 @@
       "draw": 0.2386728987493704,
       "away_win": 0.3434681351877656,
       "over_2_5": 0.577696440757948,
-      "first_half_btts": 0.19921618672763797,
-      "second_half_btts": 0.3116466669242502,
+      "first_half_btts": 0.19913441534955142,
+      "second_half_btts": 0.31165679253237394,
       "btts": 0.5917169621422547,
       "expected_total_goals": 3.027739511783395,
       "total_goals": {
@@ -3604,12 +3604,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19921618672763797,
+            "probability": 0.19913441534955142,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3116466669242502,
+            "probability": 0.31165679253237394,
             "threshold": 0.3,
             "yes": true
           }
@@ -3670,8 +3670,8 @@
       "draw": 0.21932269733215778,
       "away_win": 0.5435168913645856,
       "over_2_5": 0.6006815908664273,
-      "first_half_btts": 0.21464160045995123,
-      "second_half_btts": 0.3329349935597759,
+      "first_half_btts": 0.21466412020474707,
+      "second_half_btts": 0.33305153640842605,
       "btts": 0.5831414899220129,
       "expected_total_goals": 3.135974300254472,
       "total_goals": {
@@ -3756,12 +3756,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21464160045995123,
+            "probability": 0.21466412020474707,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3329349935597759,
+            "probability": 0.33305153640842605,
             "threshold": 0.3,
             "yes": true
           }
@@ -3822,8 +3822,8 @@
       "draw": 0.21623138689358282,
       "away_win": 0.49056837230966427,
       "over_2_5": 0.6598655121543814,
-      "first_half_btts": 0.32659689363916466,
-      "second_half_btts": 0.3234951454205583,
+      "first_half_btts": 0.32749385356455857,
+      "second_half_btts": 0.32356408657619495,
       "btts": 0.6466025179393561,
       "expected_total_goals": 3.4354869966903943,
       "total_goals": {
@@ -3908,12 +3908,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.32659689363916466,
+            "probability": 0.32749385356455857,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3234951454205583,
+            "probability": 0.32356408657619495,
             "threshold": 0.3,
             "yes": true
           }
@@ -3974,8 +3974,8 @@
       "draw": 0.18257037525637387,
       "away_win": 0.20943366029859958,
       "over_2_5": 0.7385187501796153,
-      "first_half_btts": 0.26589414144621804,
-      "second_half_btts": 0.3438445506262468,
+      "first_half_btts": 0.26629820731948006,
+      "second_half_btts": 0.34401680566849013,
       "btts": 0.677564822966844,
       "expected_total_goals": 3.9019146927023076,
       "total_goals": {
@@ -4060,12 +4060,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.26589414144621804,
+            "probability": 0.26629820731948006,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3438445506262468,
+            "probability": 0.34401680566849013,
             "threshold": 0.3,
             "yes": true
           }
@@ -4126,8 +4126,8 @@
       "draw": 0.09043163100440213,
       "away_win": 0.05160576024723388,
       "over_2_5": 0.7986981297278095,
-      "first_half_btts": 0.25685379843559625,
-      "second_half_btts": 0.35375355502709105,
+      "first_half_btts": 0.25718744727143605,
+      "second_half_btts": 0.3539769601313306,
       "btts": 0.5286341717644429,
       "expected_total_goals": 4.346489425108789,
       "total_goals": {
@@ -4212,12 +4212,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.25685379843559625,
+            "probability": 0.25718744727143605,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.35375355502709105,
+            "probability": 0.3539769601313306,
             "threshold": 0.3,
             "yes": true
           }
@@ -4278,8 +4278,8 @@
       "draw": 0.12183226220288099,
       "away_win": 0.7956074016201375,
       "over_2_5": 0.7569405437837171,
-      "first_half_btts": 0.17523492041809394,
-      "second_half_btts": 0.3166557718608622,
+      "first_half_btts": 0.17500423224725106,
+      "second_half_btts": 0.31669062631111783,
       "btts": 0.5631618292683765,
       "expected_total_goals": 4.029205422979786,
       "total_goals": {
@@ -4364,12 +4364,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17523492041809394,
+            "probability": 0.17500423224725106,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3166557718608622,
+            "probability": 0.31669062631111783,
             "threshold": 0.3,
             "yes": true
           }
@@ -4430,8 +4430,8 @@
       "draw": 0.21111186166429793,
       "away_win": 0.18839927726947664,
       "over_2_5": 0.5777271252928222,
-      "first_half_btts": 0.21826110196264362,
-      "second_half_btts": 0.2922292880434918,
+      "first_half_btts": 0.21830892535316088,
+      "second_half_btts": 0.29214570579617866,
       "btts": 0.5392753646115839,
       "expected_total_goals": 3.0282209997202987,
       "total_goals": {
@@ -4516,12 +4516,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21826110196264362,
+            "probability": 0.21830892535316088,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2922292880434918,
+            "probability": 0.29214570579617866,
             "threshold": 0.3,
             "yes": false
           }
@@ -4582,8 +4582,8 @@
       "draw": 0.24141041382413553,
       "away_win": 0.26661920307192044,
       "over_2_5": 0.5313509885371287,
-      "first_half_btts": 0.23307698305724506,
-      "second_half_btts": 0.31579043332750795,
+      "first_half_btts": 0.23323130880099635,
+      "second_half_btts": 0.31582100105014055,
       "btts": 0.5415727029586994,
       "expected_total_goals": 2.82092877242523,
       "total_goals": {
@@ -4668,12 +4668,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23307698305724506,
+            "probability": 0.23323130880099635,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.31579043332750795,
+            "probability": 0.31582100105014055,
             "threshold": 0.3,
             "yes": true
           }
@@ -4734,8 +4734,8 @@
       "draw": 0.22041256563918693,
       "away_win": 0.24486880257025936,
       "over_2_5": 0.6033080932087076,
-      "first_half_btts": 0.21466081555191788,
-      "second_half_btts": 0.3096046284990911,
+      "first_half_btts": 0.21468346883696066,
+      "second_half_btts": 0.30960473379612435,
       "btts": 0.5883184990703607,
       "expected_total_goals": 3.1485621290131207,
       "total_goals": {
@@ -4820,12 +4820,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21466081555191788,
+            "probability": 0.21468346883696066,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3096046284990911,
+            "probability": 0.30960473379612435,
             "threshold": 0.3,
             "yes": true
           }
@@ -4886,8 +4886,8 @@
       "draw": 0.16853221112865233,
       "away_win": 0.14011044868932798,
       "over_2_5": 0.6846185526072159,
-      "first_half_btts": 0.2250056321185114,
-      "second_half_btts": 0.3179844215232042,
+      "first_half_btts": 0.22510137645742437,
+      "second_half_btts": 0.3180258695187833,
       "btts": 0.58172965586085,
       "expected_total_goals": 3.5732716567286467,
       "total_goals": {
@@ -4972,12 +4972,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2250056321185114,
+            "probability": 0.22510137645742437,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3179844215232042,
+            "probability": 0.3180258695187833,
             "threshold": 0.3,
             "yes": true
           }
@@ -5038,8 +5038,8 @@
       "draw": 0.25011538754475227,
       "away_win": 0.36016758168990776,
       "over_2_5": 0.5301362136460156,
-      "first_half_btts": 0.23182738184326754,
-      "second_half_btts": 0.29858958850236655,
+      "first_half_btts": 0.2319725544824509,
+      "second_half_btts": 0.2985362967662725,
       "btts": 0.5560732141734012,
       "expected_total_goals": 2.815622703091423,
       "total_goals": {
@@ -5124,12 +5124,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23182738184326754,
+            "probability": 0.2319725544824509,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.29858958850236655,
+            "probability": 0.2985362967662725,
             "threshold": 0.3,
             "yes": false
           }
@@ -5190,8 +5190,8 @@
       "draw": 0.1514664900483444,
       "away_win": 0.13542117453169336,
       "over_2_5": 0.758075563144839,
-      "first_half_btts": 0.2929912870612385,
-      "second_half_btts": 0.3429233269387469,
+      "first_half_btts": 0.2919595640881769,
+      "second_half_btts": 0.34268057272351066,
       "btts": 0.6388748207966133,
       "expected_total_goals": 4.035845918790753,
       "total_goals": {
@@ -5276,12 +5276,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2929912870612385,
+            "probability": 0.2919595640881769,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3429233269387469,
+            "probability": 0.34268057272351066,
             "threshold": 0.3,
             "yes": true
           }
@@ -5342,8 +5342,8 @@
       "draw": 0.22133311077476528,
       "away_win": 0.21172751862089442,
       "over_2_5": 0.5644876304582509,
-      "first_half_btts": 0.22176822251728096,
-      "second_half_btts": 0.35391817492014005,
+      "first_half_btts": 0.22504731886185267,
+      "second_half_btts": 0.35227769194755815,
       "btts": 0.5434559874701765,
       "expected_total_goals": 2.9676072365269492,
       "total_goals": {
@@ -5428,12 +5428,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22176822251728096,
+            "probability": 0.22504731886185267,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.35391817492014005,
+            "probability": 0.35227769194755815,
             "threshold": 0.3,
             "yes": true
           }
@@ -5494,8 +5494,8 @@
       "draw": 0.18606336822162028,
       "away_win": 0.2071690827526066,
       "over_2_5": 0.718771898303846,
-      "first_half_btts": 0.26934292798167997,
-      "second_half_btts": 0.345937947181846,
+      "first_half_btts": 0.26977413189897137,
+      "second_half_btts": 0.3461209683083892,
       "btts": 0.66031188899916,
       "expected_total_goals": 3.7755510557170147,
       "total_goals": {
@@ -5580,12 +5580,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.26934292798167997,
+            "probability": 0.26977413189897137,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.345937947181846,
+            "probability": 0.3461209683083892,
             "threshold": 0.3,
             "yes": true
           }
@@ -5646,8 +5646,8 @@
       "draw": 0.21482917795411838,
       "away_win": 0.28296802259782944,
       "over_2_5": 0.6597443818161111,
-      "first_half_btts": 0.2254365075397665,
-      "second_half_btts": 0.35995491941030355,
+      "first_half_btts": 0.22553534609346013,
+      "second_half_btts": 0.3602105577657248,
       "btts": 0.6439613721118338,
       "expected_total_goals": 3.434863648680154,
       "total_goals": {
@@ -5732,12 +5732,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2254365075397665,
+            "probability": 0.22553534609346013,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.35995491941030355,
+            "probability": 0.3602105577657248,
             "threshold": 0.3,
             "yes": true
           }
@@ -5798,8 +5798,8 @@
       "draw": 0.1933138055917699,
       "away_win": 0.13427640650372527,
       "over_2_5": 0.5597052398764194,
-      "first_half_btts": 0.20245447104473663,
-      "second_half_btts": 0.3014921433103991,
+      "first_half_btts": 0.20239409082373896,
+      "second_half_btts": 0.3014528107112975,
       "btts": 0.47856339660149794,
       "expected_total_goals": 2.946402208102765,
       "total_goals": {
@@ -5884,12 +5884,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20245447104473663,
+            "probability": 0.20239409082373896,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3014921433103991,
+            "probability": 0.3014528107112975,
             "threshold": 0.3,
             "yes": true
           }
@@ -5950,8 +5950,8 @@
       "draw": 0.24033381089834288,
       "away_win": 0.22243293792899954,
       "over_2_5": 0.49950627200547965,
-      "first_half_btts": 0.21591347659447588,
-      "second_half_btts": 0.31200212169673586,
+      "first_half_btts": 0.2159448539369523,
+      "second_half_btts": 0.3120139951943393,
       "btts": 0.5002085918305935,
       "expected_total_goals": 2.6857690980234867,
       "total_goals": {
@@ -6036,12 +6036,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21591347659447588,
+            "probability": 0.2159448539369523,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31200212169673586,
+            "probability": 0.3120139951943393,
             "threshold": 0.3,
             "yes": true
           }
@@ -6102,8 +6102,8 @@
       "draw": 0.21112754707874604,
       "away_win": 0.21207740133208441,
       "over_2_5": 0.6090511005276361,
-      "first_half_btts": 0.20163268853884814,
-      "second_half_btts": 0.3009613241266399,
+      "first_half_btts": 0.20156685343441627,
+      "second_half_btts": 0.3009194325226001,
       "btts": 0.5773652307322702,
       "expected_total_goals": 3.176466653589813,
       "total_goals": {
@@ -6188,12 +6188,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20163268853884814,
+            "probability": 0.20156685343441627,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3009613241266399,
+            "probability": 0.3009194325226001,
             "threshold": 0.3,
             "yes": true
           }
@@ -6254,8 +6254,8 @@
       "draw": 0.25673547485676823,
       "away_win": 0.3334209134572538,
       "over_2_5": 0.49863942012686263,
-      "first_half_btts": 0.20731362107732995,
-      "second_half_btts": 0.31062016538465576,
+      "first_half_btts": 0.20728585276424097,
+      "second_half_btts": 0.31062524942280634,
       "btts": 0.5298946826475573,
       "expected_total_goals": 2.682102142808242,
       "total_goals": {
@@ -6340,12 +6340,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20731362107732995,
+            "probability": 0.20728585276424097,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31062016538465576,
+            "probability": 0.31062524942280634,
             "threshold": 0.3,
             "yes": true
           }
@@ -6406,8 +6406,8 @@
       "draw": 0.1934324006437176,
       "away_win": 0.6128300063773279,
       "over_2_5": 0.6647679322594409,
-      "first_half_btts": 0.2075135433302719,
-      "second_half_btts": 0.3575403993872534,
+      "first_half_btts": 0.20748712962448038,
+      "second_half_btts": 0.3577834692866579,
       "btts": 0.609538671963464,
       "expected_total_goals": 3.4624157765352463,
       "total_goals": {
@@ -6492,12 +6492,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2075135433302719,
+            "probability": 0.20748712962448038,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3575403993872534,
+            "probability": 0.3577834692866579,
             "threshold": 0.3,
             "yes": true
           }
@@ -6558,8 +6558,8 @@
       "draw": 0.08749550547316193,
       "away_win": 0.04650175274386918,
       "over_2_5": 0.7883024887742562,
-      "first_half_btts": 0.19989900011936323,
-      "second_half_btts": 0.30405895811536554,
+      "first_half_btts": 0.19982171584845687,
+      "second_half_btts": 0.3040320378571881,
       "btts": 0.500467806938378,
       "expected_total_goals": 4.263423023013091,
       "total_goals": {
@@ -6644,12 +6644,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19989900011936323,
+            "probability": 0.19982171584845687,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.30405895811536554,
+            "probability": 0.3040320378571881,
             "threshold": 0.3,
             "yes": true
           }
@@ -6710,8 +6710,8 @@
       "draw": 0.2321212456850644,
       "away_win": 0.29771134490082984,
       "over_2_5": 0.5898043857762328,
-      "first_half_btts": 0.2049477077274785,
-      "second_half_btts": 0.36074568866550916,
+      "first_half_btts": 0.20490398517965927,
+      "second_half_btts": 0.3610054480715352,
       "btts": 0.594061126245662,
       "expected_total_goals": 3.084195081469546,
       "total_goals": {
@@ -6796,12 +6796,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2049477077274785,
+            "probability": 0.20490398517965927,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.36074568866550916,
+            "probability": 0.3610054480715352,
             "threshold": 0.3,
             "yes": true
           }
@@ -6862,8 +6862,8 @@
       "draw": 0.23945780756423912,
       "away_win": 0.18736077387855346,
       "over_2_5": 0.4654101889860749,
-      "first_half_btts": 0.25264372609649194,
-      "second_half_btts": 0.32283093073585045,
+      "first_half_btts": 0.25294496663570437,
+      "second_half_btts": 0.3228965460065954,
       "btts": 0.45481200417264406,
       "expected_total_goals": 2.5459833190272043,
       "total_goals": {
@@ -6948,12 +6948,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.25264372609649194,
+            "probability": 0.25294496663570437,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.32283093073585045,
+            "probability": 0.3228965460065954,
             "threshold": 0.3,
             "yes": true
           }
@@ -7014,8 +7014,8 @@
       "draw": 0.2553750330759418,
       "away_win": 0.4468361972156221,
       "over_2_5": 0.4926620356484066,
-      "first_half_btts": 0.20953270251143252,
-      "second_half_btts": 0.313335735341685,
+      "first_half_btts": 0.2095200254873346,
+      "second_half_btts": 0.3133541762068631,
       "btts": 0.5200456163356874,
       "expected_total_goals": 2.657292798802635,
       "total_goals": {
@@ -7100,12 +7100,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20953270251143252,
+            "probability": 0.2095200254873346,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.313335735341685,
+            "probability": 0.3133541762068631,
             "threshold": 0.3,
             "yes": true
           }
@@ -7166,8 +7166,8 @@
       "draw": 0.22867978716008788,
       "away_win": 0.42387424002468366,
       "over_2_5": 0.624414813861081,
-      "first_half_btts": 0.3065831997689369,
-      "second_half_btts": 0.32926246637584405,
+      "first_half_btts": 0.30731490715640786,
+      "second_half_btts": 0.32936041814207007,
       "btts": 0.6279708208436602,
       "expected_total_goals": 3.251861261824882,
       "total_goals": {
@@ -7252,12 +7252,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.3065831997689369,
+            "probability": 0.30731490715640786,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.32926246637584405,
+            "probability": 0.32936041814207007,
             "threshold": 0.3,
             "yes": true
           }
@@ -7318,8 +7318,8 @@
       "draw": 0.21286078803189112,
       "away_win": 0.2728994396339445,
       "over_2_5": 0.6616058888840202,
-      "first_half_btts": 0.20075894357570956,
-      "second_half_btts": 0.309456269038923,
+      "first_half_btts": 0.20068732828220093,
+      "second_half_btts": 0.30945564774751305,
       "btts": 0.6425746255841218,
       "expected_total_goals": 3.444909605557185,
       "total_goals": {
@@ -7404,12 +7404,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20075894357570956,
+            "probability": 0.20068732828220093,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.309456269038923,
+            "probability": 0.30945564774751305,
             "threshold": 0.3,
             "yes": true
           }
@@ -7470,8 +7470,8 @@
       "draw": 0.25994649227794514,
       "away_win": 0.34846806084888066,
       "over_2_5": 0.488304631299128,
-      "first_half_btts": 0.19055002560547207,
-      "second_half_btts": 0.32456012400291834,
+      "first_half_btts": 0.19041243319003104,
+      "second_half_btts": 0.32463440447864395,
       "btts": 0.5230061317910322,
       "expected_total_goals": 2.639291455685707,
       "total_goals": {
@@ -7556,12 +7556,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19055002560547207,
+            "probability": 0.19041243319003104,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.32456012400291834,
+            "probability": 0.32463440447864395,
             "threshold": 0.3,
             "yes": true
           }
@@ -7622,8 +7622,8 @@
       "draw": 0.2013224029299902,
       "away_win": 0.16911108489003682,
       "over_2_5": 0.5902352182931875,
-      "first_half_btts": 0.21337748736030485,
-      "second_half_btts": 0.35225322997201863,
+      "first_half_btts": 0.21339124069208282,
+      "second_half_btts": 0.35246886087111434,
       "btts": 0.5345389880740616,
       "expected_total_goals": 3.0866598534822054,
       "total_goals": {
@@ -7708,12 +7708,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21337748736030485,
+            "probability": 0.21339124069208282,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.35225322997201863,
+            "probability": 0.35246886087111434,
             "threshold": 0.3,
             "yes": true
           }
@@ -7774,8 +7774,8 @@
       "draw": 0.20903296397604104,
       "away_win": 0.5004881475306919,
       "over_2_5": 0.6921021423216683,
-      "first_half_btts": 0.2444996643141688,
-      "second_half_btts": 0.37184430695562515,
+      "first_half_btts": 0.24473897650750162,
+      "second_half_btts": 0.3721621274768379,
       "btts": 0.6709040972097283,
       "expected_total_goals": 3.6151652438263504,
       "total_goals": {
@@ -7860,12 +7860,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2444996643141688,
+            "probability": 0.24473897650750162,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.37184430695562515,
+            "probability": 0.3721621274768379,
             "threshold": 0.3,
             "yes": true
           }
@@ -7926,8 +7926,8 @@
       "draw": 0.06026705388936957,
       "away_win": 0.0324155904112342,
       "over_2_5": 0.8730117343415779,
-      "first_half_btts": 0.2397527417491473,
-      "second_half_btts": 0.34654059685079885,
+      "first_half_btts": 0.2399564565921424,
+      "second_half_btts": 0.34672672148936445,
       "btts": 0.5454107774376754,
       "expected_total_goals": 5.0857856857500785,
       "total_goals": {
@@ -8012,12 +8012,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2397527417491473,
+            "probability": 0.2399564565921424,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.34654059685079885,
+            "probability": 0.34672672148936445,
             "threshold": 0.3,
             "yes": true
           }
@@ -8078,8 +8078,8 @@
       "draw": 0.25541780694935523,
       "away_win": 0.2276485046582416,
       "over_2_5": 0.44900003474038386,
-      "first_half_btts": 0.18420507183214935,
-      "second_half_btts": 0.28120712178998253,
+      "first_half_btts": 0.18402800742190156,
+      "second_half_btts": 0.2810720899877165,
       "btts": 0.4646880942474872,
       "expected_total_goals": 2.48024746931183,
       "total_goals": {
@@ -8164,12 +8164,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18420507183214935,
+            "probability": 0.18402800742190156,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.28120712178998253,
+            "probability": 0.2810720899877165,
             "threshold": 0.3,
             "yes": false
           }
@@ -8230,8 +8230,8 @@
       "draw": 0.23629232790306656,
       "away_win": 0.3355759185984511,
       "over_2_5": 0.5864081749555738,
-      "first_half_btts": 0.19920373651376938,
-      "second_half_btts": 0.2772834221721867,
+      "first_half_btts": 0.19912188343626053,
+      "second_half_btts": 0.2771304188674988,
       "btts": 0.5976128555956007,
       "expected_total_goals": 3.068220861534119,
       "total_goals": {
@@ -8316,12 +8316,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19920373651376938,
+            "probability": 0.19912188343626053,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2772834221721867,
+            "probability": 0.2771304188674988,
             "threshold": 0.3,
             "yes": false
           }
@@ -8382,8 +8382,8 @@
       "draw": 0.20989005500382424,
       "away_win": 0.20172118515683124,
       "over_2_5": 0.6012955059814374,
-      "first_half_btts": 0.2315295266062958,
-      "second_half_btts": 0.33327589219219605,
+      "first_half_btts": 0.2316725219175015,
+      "second_half_btts": 0.3333941651568963,
       "btts": 0.56557346087504,
       "expected_total_goals": 3.1390597013465316,
       "total_goals": {
@@ -8468,12 +8468,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2315295266062958,
+            "probability": 0.2316725219175015,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.33327589219219605,
+            "probability": 0.3333941651568963,
             "threshold": 0.3,
             "yes": true
           }
@@ -8534,8 +8534,8 @@
       "draw": 0.2410334271557307,
       "away_win": 0.4710385989752308,
       "over_2_5": 0.5459975225730965,
-      "first_half_btts": 0.20435416291630773,
-      "second_half_btts": 0.3410148831220573,
+      "first_half_btts": 0.20430646022515422,
+      "second_half_btts": 0.34117262241945595,
       "btts": 0.5585294573935355,
       "expected_total_goals": 2.8848682805378916,
       "total_goals": {
@@ -8620,12 +8620,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20435416291630773,
+            "probability": 0.20430646022515422,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3410148831220573,
+            "probability": 0.34117262241945595,
             "threshold": 0.3,
             "yes": true
           }
@@ -8686,8 +8686,8 @@
       "draw": 0.20814613508281063,
       "away_win": 0.20066985277018892,
       "over_2_5": 0.6075920576612732,
-      "first_half_btts": 0.19440144032938572,
-      "second_half_btts": 0.32103151442656075,
+      "first_half_btts": 0.19428839284871668,
+      "second_half_btts": 0.3210881360089784,
       "btts": 0.5697333331747304,
       "expected_total_goals": 3.1694361431212332,
       "total_goals": {
@@ -8772,12 +8772,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19440144032938572,
+            "probability": 0.19428839284871668,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.32103151442656075,
+            "probability": 0.3210881360089784,
             "threshold": 0.3,
             "yes": true
           }
@@ -8838,8 +8838,8 @@
       "draw": 0.19555182974628793,
       "away_win": 0.1621153177702373,
       "over_2_5": 0.6035025671139579,
-      "first_half_btts": 0.2289898171622963,
-      "second_half_btts": 0.31165410837847685,
+      "first_half_btts": 0.2291143171432536,
+      "second_half_btts": 0.31166427056765744,
       "btts": 0.5388358929575577,
       "expected_total_goals": 3.1499040134975247,
       "total_goals": {
@@ -8924,12 +8924,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2289898171622963,
+            "probability": 0.2291143171432536,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.31165410837847685,
+            "probability": 0.31166427056765744,
             "threshold": 0.3,
             "yes": true
           }
@@ -8990,8 +8990,8 @@
       "draw": 0.20356832423653115,
       "away_win": 0.37141146470159503,
       "over_2_5": 0.7504640238807102,
-      "first_half_btts": 0.2648218997426533,
-      "second_half_btts": 0.3792129271805611,
+      "first_half_btts": 0.2652175580285458,
+      "second_half_btts": 0.3795694840993111,
       "btts": 0.7282216071154098,
       "expected_total_goals": 3.981517000523601,
       "total_goals": {
@@ -9076,12 +9076,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2648218997426533,
+            "probability": 0.2652175580285458,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3792129271805611,
+            "probability": 0.3795694840993111,
             "threshold": 0.3,
             "yes": true
           }
@@ -9142,8 +9142,8 @@
       "draw": 0.21569743140969763,
       "away_win": 0.4680013748518461,
       "over_2_5": 0.6748717636283884,
-      "first_half_btts": 0.2967900347426536,
-      "second_half_btts": 0.3649836145640749,
+      "first_half_btts": 0.2974416260494342,
+      "second_half_btts": 0.36526549766683375,
       "btts": 0.6628410654322584,
       "expected_total_goals": 3.5173907898351073,
       "total_goals": {
@@ -9228,12 +9228,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2967900347426536,
+            "probability": 0.2974416260494342,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3649836145640749,
+            "probability": 0.36526549766683375,
             "threshold": 0.3,
             "yes": true
           }
@@ -9294,8 +9294,8 @@
       "draw": 0.23505907335586884,
       "away_win": 0.29838072583225345,
       "over_2_5": 0.5771964491160088,
-      "first_half_btts": 0.21862763534105345,
-      "second_half_btts": 0.318198249598252,
+      "first_half_btts": 0.21867803760842086,
+      "second_half_btts": 0.3182407600405277,
       "btts": 0.5846109085059451,
       "expected_total_goals": 3.0254744810925693,
       "total_goals": {
@@ -9380,12 +9380,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21862763534105345,
+            "probability": 0.21867803760842086,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.318198249598252,
+            "probability": 0.3182407600405277,
             "threshold": 0.3,
             "yes": true
           }
@@ -9446,8 +9446,8 @@
       "draw": 0.23815453343682338,
       "away_win": 0.2841641265774131,
       "over_2_5": 0.5560206155730135,
-      "first_half_btts": 0.2022969204320334,
-      "second_half_btts": 0.32809175347437025,
+      "first_half_btts": 0.20223549303253482,
+      "second_half_btts": 0.32818379765327077,
       "btts": 0.5652068367571645,
       "expected_total_goals": 2.9293684520592524,
       "total_goals": {
@@ -9532,12 +9532,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2022969204320334,
+            "probability": 0.20223549303253482,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.32809175347437025,
+            "probability": 0.32818379765327077,
             "threshold": 0.3,
             "yes": true
           }
@@ -9598,8 +9598,8 @@
       "draw": 0.10995493798291375,
       "away_win": 0.057070325227452826,
       "over_2_5": 0.7136570766450935,
-      "first_half_btts": 0.17735641564839483,
-      "second_half_btts": 0.31259149962858146,
+      "first_half_btts": 0.1771381693333469,
+      "second_half_btts": 0.31260627366081145,
       "btts": 0.4631537286016921,
       "expected_total_goals": 3.7469160319755663,
       "total_goals": {
@@ -9684,12 +9684,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17735641564839483,
+            "probability": 0.1771381693333469,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31259149962858146,
+            "probability": 0.31260627366081145,
             "threshold": 0.3,
             "yes": true
           }
@@ -9750,8 +9750,8 @@
       "draw": 0.2477408543904056,
       "away_win": 0.251135010912357,
       "over_2_5": 0.4953376499029623,
-      "first_half_btts": 0.19366163952115528,
-      "second_half_btts": 0.3227174555699394,
+      "first_half_btts": 0.19354384406059116,
+      "second_half_btts": 0.3227825029673234,
       "btts": 0.5091508858622658,
       "expected_total_goals": 2.6684022694756084,
       "total_goals": {
@@ -9836,12 +9836,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19366163952115528,
+            "probability": 0.19354384406059116,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3227174555699394,
+            "probability": 0.3227825029673234,
             "threshold": 0.3,
             "yes": true
           }
@@ -9902,8 +9902,8 @@
       "draw": 0.23639073493340634,
       "away_win": 0.3068942180531343,
       "over_2_5": 0.575470200933903,
-      "first_half_btts": 0.2211083101362149,
-      "second_half_btts": 0.3285136541323601,
+      "first_half_btts": 0.22117624389521867,
+      "second_half_btts": 0.32860782621222345,
       "btts": 0.5849996192484516,
       "expected_total_goals": 3.0175141555769924,
       "total_goals": {
@@ -9988,12 +9988,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2211083101362149,
+            "probability": 0.22117624389521867,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3285136541323601,
+            "probability": 0.32860782621222345,
             "threshold": 0.3,
             "yes": true
           }
@@ -10054,8 +10054,8 @@
       "draw": 0.19336867369403934,
       "away_win": 0.21359021762807406,
       "over_2_5": 0.6926135729195555,
-      "first_half_btts": 0.26297231986167474,
-      "second_half_btts": 0.36743306923448277,
+      "first_half_btts": 0.26335350955070097,
+      "second_half_btts": 0.3677277667950325,
       "btts": 0.6428626024883455,
       "expected_total_goals": 3.618486460313836,
       "total_goals": {
@@ -10140,12 +10140,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.26297231986167474,
+            "probability": 0.26335350955070097,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.36743306923448277,
+            "probability": 0.3677277667950325,
             "threshold": 0.3,
             "yes": true
           }
@@ -10206,8 +10206,8 @@
       "draw": 0.22568754591199464,
       "away_win": 0.559762105256082,
       "over_2_5": 0.5495644974161269,
-      "first_half_btts": 0.22026007619149082,
-      "second_half_btts": 0.32186312451101173,
+      "first_half_btts": 0.22032200014185832,
+      "second_half_btts": 0.3219238995705134,
       "btts": 0.533750391970107,
       "expected_total_goals": 2.9007664783347877,
       "total_goals": {
@@ -10292,12 +10292,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22026007619149082,
+            "probability": 0.22032200014185832,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.32186312451101173,
+            "probability": 0.3219238995705134,
             "threshold": 0.3,
             "yes": true
           }
@@ -10358,8 +10358,8 @@
       "draw": 0.24284405761616495,
       "away_win": 0.41083500056609384,
       "over_2_5": 0.5597685682980704,
-      "first_half_btts": 0.17413572081029827,
-      "second_half_btts": 0.2871058896752528,
+      "first_half_btts": 0.1738986467205527,
+      "second_half_btts": 0.28699822107963535,
       "btts": 0.5781735606030401,
       "expected_total_goals": 2.94611425393882,
       "total_goals": {
@@ -10444,12 +10444,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17413572081029827,
+            "probability": 0.1738986467205527,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2871058896752528,
+            "probability": 0.28699822107963535,
             "threshold": 0.3,
             "yes": false
           }
@@ -10510,8 +10510,8 @@
       "draw": 0.17727105680656022,
       "away_win": 0.6424258387486671,
       "over_2_5": 0.7202883877135383,
-      "first_half_btts": 0.22173788505288572,
-      "second_half_btts": 0.341875104395726,
+      "first_half_btts": 0.22181028946726092,
+      "second_half_btts": 0.34203725189371365,
       "btts": 0.6449874382232502,
       "expected_total_goals": 3.785239894200502,
       "total_goals": {
@@ -10596,12 +10596,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22173788505288572,
+            "probability": 0.22181028946726092,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.341875104395726,
+            "probability": 0.34203725189371365,
             "threshold": 0.3,
             "yes": true
           }
@@ -10662,8 +10662,8 @@
       "draw": 0.17690748832256736,
       "away_win": 0.14667611457292706,
       "over_2_5": 0.6588481611829299,
-      "first_half_btts": 0.2372588403376251,
-      "second_half_btts": 0.31780330416104596,
+      "first_half_btts": 0.23744400997062515,
+      "second_half_btts": 0.3178438525211789,
       "btts": 0.5676731929539981,
       "expected_total_goals": 3.4308997865581494,
       "total_goals": {
@@ -10748,12 +10748,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2372588403376251,
+            "probability": 0.23744400997062515,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.31780330416104596,
+            "probability": 0.3178438525211789,
             "threshold": 0.3,
             "yes": true
           }
@@ -10814,8 +10814,8 @@
       "draw": 0.130007617867255,
       "away_win": 0.07335581522901878,
       "over_2_5": 0.6781384747964065,
-      "first_half_btts": 0.23248187883729418,
-      "second_half_btts": 0.3304114550140543,
+      "first_half_btts": 0.23263184183786956,
+      "second_half_btts": 0.33051521369433046,
       "btts": 0.47455258356202185,
       "expected_total_goals": 3.53805512103629,
       "total_goals": {
@@ -10900,12 +10900,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23248187883729418,
+            "probability": 0.23263184183786956,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3304114550140543,
+            "probability": 0.33051521369433046,
             "threshold": 0.3,
             "yes": true
           }
@@ -10966,8 +10966,8 @@
       "draw": 0.22520460791073488,
       "away_win": 0.4864147401734205,
       "over_2_5": 0.6154918043582482,
-      "first_half_btts": 0.2430789116014375,
-      "second_half_btts": 0.3365613354137124,
+      "first_half_btts": 0.24330752947140935,
+      "second_half_btts": 0.3366963195572043,
       "btts": 0.6114635795627117,
       "expected_total_goals": 3.2077130132420217,
       "total_goals": {
@@ -11052,12 +11052,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2430789116014375,
+            "probability": 0.24330752947140935,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3365613354137124,
+            "probability": 0.3366963195572043,
             "threshold": 0.3,
             "yes": true
           }
@@ -11118,8 +11118,8 @@
       "draw": 0.23057349522111611,
       "away_win": 0.2492259183713183,
       "over_2_5": 0.5631551309727388,
-      "first_half_btts": 0.24832199794192164,
-      "second_half_btts": 0.3473101785386696,
+      "first_half_btts": 0.24859024568589333,
+      "second_half_btts": 0.34750026899583875,
       "btts": 0.5596186813305808,
       "expected_total_goals": 2.96148383110848,
       "total_goals": {
@@ -11204,12 +11204,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24832199794192164,
+            "probability": 0.24859024568589333,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3473101785386696,
+            "probability": 0.34750026899583875,
             "threshold": 0.3,
             "yes": true
           }
@@ -11270,8 +11270,8 @@
       "draw": 0.23688106179720442,
       "away_win": 0.25992934468933937,
       "over_2_5": 0.545236148349851,
-      "first_half_btts": 0.19040327901852983,
-      "second_half_btts": 0.3154438100267516,
+      "first_half_btts": 0.1902647599591572,
+      "second_half_btts": 0.31547266234048804,
       "btts": 0.549909245373495,
       "expected_total_goals": 2.8815490743351444,
       "total_goals": {
@@ -11356,12 +11356,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19040327901852983,
+            "probability": 0.1902647599591572,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3154438100267516,
+            "probability": 0.31547266234048804,
             "threshold": 0.3,
             "yes": true
           }
@@ -11422,8 +11422,8 @@
       "draw": 0.2622986040671062,
       "away_win": 0.3486901120288252,
       "over_2_5": 0.47901891279225756,
-      "first_half_btts": 0.18405149190888498,
-      "second_half_btts": 0.31419275932831536,
+      "first_half_btts": 0.18387348746041468,
+      "second_half_btts": 0.31421542847045514,
       "btts": 0.5157631708722611,
       "expected_total_goals": 2.6012071418985867,
       "total_goals": {
@@ -11508,12 +11508,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18405149190888498,
+            "probability": 0.18387348746041468,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31419275932831536,
+            "probability": 0.31421542847045514,
             "threshold": 0.3,
             "yes": true
           }
@@ -11574,8 +11574,8 @@
       "draw": 0.23466290842709134,
       "away_win": 0.2987994842899202,
       "over_2_5": 0.5791484667710639,
-      "first_half_btts": 0.19405350300743207,
-      "second_half_btts": 0.3021314714444348,
+      "first_half_btts": 0.19393822054705703,
+      "second_half_btts": 0.302095224566863,
       "btts": 0.5861849731891474,
       "expected_total_goals": 3.034489141071627,
       "total_goals": {
@@ -11660,12 +11660,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19405350300743207,
+            "probability": 0.19393822054705703,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3021314714444348,
+            "probability": 0.302095224566863,
             "threshold": 0.3,
             "yes": true
           }
@@ -11726,8 +11726,8 @@
       "draw": 0.22304120822802928,
       "away_win": 0.23549796427775382,
       "over_2_5": 0.5827904617811479,
-      "first_half_btts": 0.19313797097099691,
-      "second_half_btts": 0.3148187863252803,
+      "first_half_btts": 0.1930168241261172,
+      "second_half_btts": 0.3148445479263437,
       "btts": 0.5688706144521164,
       "expected_total_goals": 3.051516074619806,
       "total_goals": {
@@ -11812,12 +11812,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19313797097099691,
+            "probability": 0.1930168241261172,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3148187863252803,
+            "probability": 0.3148445479263437,
             "threshold": 0.3,
             "yes": true
           }
@@ -11878,8 +11878,8 @@
       "draw": 0.0908402613299337,
       "away_win": 0.05136206560316865,
       "over_2_5": 0.794955379919496,
-      "first_half_btts": 0.24965235699973,
-      "second_half_btts": 0.32102808802732824,
+      "first_half_btts": 0.2499307303126146,
+      "second_half_btts": 0.32108469250736493,
       "btts": 0.5238728642423162,
       "expected_total_goals": 4.316059306548867,
       "total_goals": {
@@ -11964,12 +11964,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24965235699973,
+            "probability": 0.2499307303126146,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.32102808802732824,
+            "probability": 0.32108469250736493,
             "threshold": 0.3,
             "yes": true
           }
@@ -12030,8 +12030,8 @@
       "draw": 0.24011897132757457,
       "away_win": 0.353305332471601,
       "over_2_5": 0.5730915567938177,
-      "first_half_btts": 0.2594649110740334,
-      "second_half_btts": 0.3697102030868709,
+      "first_half_btts": 0.2598187861919352,
+      "second_half_btts": 0.3700168300678886,
       "btts": 0.5889236895191869,
       "expected_total_goals": 3.006560329551222,
       "total_goals": {
@@ -12116,12 +12116,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2594649110740334,
+            "probability": 0.2598187861919352,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3697102030868709,
+            "probability": 0.3700168300678886,
             "threshold": 0.3,
             "yes": true
           }
@@ -12182,8 +12182,8 @@
       "draw": 0.13859313036386528,
       "away_win": 0.776906525618739,
       "over_2_5": 0.676033910173338,
-      "first_half_btts": 0.21608081145487132,
-      "second_half_btts": 0.36532312787142585,
+      "first_half_btts": 0.21611335691283695,
+      "second_half_btts": 0.3656067860128567,
       "btts": 0.49605920293184763,
       "expected_total_goals": 3.525964044916196,
       "total_goals": {
@@ -12268,12 +12268,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21608081145487132,
+            "probability": 0.21611335691283695,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.36532312787142585,
+            "probability": 0.3656067860128567,
             "threshold": 0.3,
             "yes": true
           }
@@ -12334,8 +12334,8 @@
       "draw": 0.25032825065577297,
       "away_win": 0.22941552454264763,
       "over_2_5": 0.4685590692775868,
-      "first_half_btts": 0.2014427569541491,
-      "second_half_btts": 0.3258599412327359,
+      "first_half_btts": 0.20137566364728637,
+      "second_half_btts": 0.3259407494480217,
       "btts": 0.48021271271743593,
       "expected_total_goals": 2.5587051404991525,
       "total_goals": {
@@ -12420,12 +12420,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2014427569541491,
+            "probability": 0.20137566364728637,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3258599412327359,
+            "probability": 0.3259407494480217,
             "threshold": 0.3,
             "yes": true
           }
@@ -12500,8 +12500,8 @@
       "draw": 0.19405460806637978,
       "away_win": 0.13961972931953948,
       "over_2_5": 0.5674493528753313,
-      "first_half_btts": 0.22694302402724903,
-      "second_half_btts": 0.30166793525194374,
+      "first_half_btts": 0.22705271119417714,
+      "second_half_btts": 0.30162945072166775,
       "btts": 0.4901448280826621,
       "expected_total_goals": 2.981396900252648,
       "total_goals": {
@@ -12586,12 +12586,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22694302402724903,
+            "probability": 0.22705271119417714,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.30166793525194374,
+            "probability": 0.30162945072166775,
             "threshold": 0.3,
             "yes": true
           }
@@ -12666,8 +12666,8 @@
       "draw": 0.07558632345211387,
       "away_win": 0.8855195715367578,
       "over_2_5": 0.8163793533810064,
-      "first_half_btts": 0.17821181737580333,
-      "second_half_btts": 0.3181792457986005,
+      "first_half_btts": 0.17799863066733337,
+      "second_half_btts": 0.31822166180221906,
       "btts": 0.5017956316920679,
       "expected_total_goals": 4.498244807259255,
       "total_goals": {
@@ -12752,12 +12752,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17821181737580333,
+            "probability": 0.17799863066733337,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3181792457986005,
+            "probability": 0.31822166180221906,
             "threshold": 0.3,
             "yes": true
           }
@@ -12832,8 +12832,8 @@
       "draw": 0.21307222829700104,
       "away_win": 0.47458465404766986,
       "over_2_5": 0.6854599412785478,
-      "first_half_btts": 0.24557948510821995,
-      "second_half_btts": 0.3766895257322737,
+      "first_half_btts": 0.2458269476988216,
+      "second_half_btts": 0.37703280329636685,
       "btts": 0.6703503776509575,
       "expected_total_goals": 3.5769586863789806,
       "total_goals": {
@@ -12918,12 +12918,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.24557948510821995,
+            "probability": 0.2458269476988216,
             "threshold": 0.22000000000000003,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3766895257322737,
+            "probability": 0.37703280329636685,
             "threshold": 0.3,
             "yes": true
           }
@@ -12984,8 +12984,8 @@
       "draw": 0.22980691007782594,
       "away_win": 0.48549435032893384,
       "over_2_5": 0.5925807096858825,
-      "first_half_btts": 0.2052463295893874,
-      "second_half_btts": 0.321816335812135,
+      "first_half_btts": 0.20257850463465257,
+      "second_half_btts": 0.3218768770476986,
       "btts": 0.5930987938155895,
       "expected_total_goals": 3.0973073954395334,
       "total_goals": {
@@ -13070,12 +13070,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2052463295893874,
+            "probability": 0.20257850463465257,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.321816335812135,
+            "probability": 0.3218768770476986,
             "threshold": 0.3,
             "yes": true
           }
@@ -13150,8 +13150,8 @@
       "draw": 0.20568010654876917,
       "away_win": 0.616760808186513,
       "over_2_5": 0.5849457441437769,
-      "first_half_btts": 0.19998573305736203,
-      "second_half_btts": 0.33275566610180907,
+      "first_half_btts": 0.1999090196526954,
+      "second_half_btts": 0.33287129913019314,
       "btts": 0.5370569239278794,
       "expected_total_goals": 3.0617991507344398,
       "total_goals": {
@@ -13236,12 +13236,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19998573305736203,
+            "probability": 0.1999090196526954,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.33275566610180907,
+            "probability": 0.33287129913019314,
             "threshold": 0.3,
             "yes": true
           }
@@ -13302,8 +13302,8 @@
       "draw": 0.22817978859647292,
       "away_win": 0.2395590854501989,
       "over_2_5": 0.5646947227749363,
-      "first_half_btts": 0.19533954708205886,
-      "second_half_btts": 0.31214553721185956,
+      "first_half_btts": 0.19523254267469317,
+      "second_half_btts": 0.3121581162359975,
       "btts": 0.5569353576750754,
       "expected_total_goals": 2.9684672010120075,
       "total_goals": {
@@ -13388,12 +13388,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19533954708205886,
+            "probability": 0.19523254267469317,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.31214553721185956,
+            "probability": 0.3121581162359975,
             "threshold": 0.3,
             "yes": true
           }
@@ -13454,8 +13454,8 @@
       "draw": 0.10124883878780343,
       "away_win": 0.052753757415054135,
       "over_2_5": 0.7410256715280746,
-      "first_half_btts": 0.18527238683914854,
-      "second_half_btts": 0.3218309977306718,
+      "first_half_btts": 0.18510187572423678,
+      "second_half_btts": 0.32189161223660284,
       "btts": 0.4748174442873767,
       "expected_total_goals": 3.9219473967705905,
       "total_goals": {
@@ -13540,12 +13540,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18527238683914854,
+            "probability": 0.18510187572423678,
             "threshold": 0.22000000000000003,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3218309977306718,
+            "probability": 0.32189161223660284,
             "threshold": 0.3,
             "yes": true
           }
