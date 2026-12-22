@@ -1,7 +1,7 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2026-12-22T16:02:57.260728+00:00",
+  "generated_at": "2026-12-22T21:39:42.715599+00:00",
   "model": "adaptive-football-v6",
   "model_transitions": [],
   "validation_v6": {
@@ -397,10 +397,10 @@
           "first_half_btts": {
             "V5": {
               "n": 1406,
-              "log_loss": 0.5101005856521201,
-              "brier": 0.1644052542738505,
+              "log_loss": 0.510135298062992,
+              "brier": 0.1644155331913862,
               "accuracy": 0.7183499288762447,
-              "ap": 0.23605115342055782,
+              "ap": 0.2359420749291359,
               "precision": 0.27510917030567683,
               "recall": 0.2150170648464164
             },
@@ -415,19 +415,19 @@
             },
             "LightGBM": {
               "n": 1406,
-              "log_loss": 0.5106522492727312,
-              "brier": 0.1645932806297519,
+              "log_loss": 0.5106530836528582,
+              "brier": 0.16459358308148742,
               "accuracy": 0.4473684210526316,
-              "ap": 0.23959366597024362,
+              "ap": 0.23957322741092346,
               "precision": 0.22055427251732102,
               "recall": 0.6518771331058021
             },
             "CatBoost": {
               "n": 1406,
-              "log_loss": 0.5078863328040181,
-              "brier": 0.1637416011031418,
+              "log_loss": 0.5078765710236091,
+              "brier": 0.16373928428777135,
               "accuracy": 0.6465149359886202,
-              "ap": 0.2455022416778504,
+              "ap": 0.2455055605422691,
               "precision": 0.2536231884057971,
               "recall": 0.3583617747440273
             }
@@ -435,10 +435,10 @@
           "second_half_btts": {
             "V5": {
               "n": 1406,
-              "log_loss": 0.6183425078639394,
-              "brier": 0.21308149284897474,
+              "log_loss": 0.6183650664920797,
+              "brier": 0.2130916610945012,
               "accuracy": 0.5611664295874822,
-              "ap": 0.319305137330982,
+              "ap": 0.31916317955166534,
               "precision": 0.3266423357664234,
               "recall": 0.41920374707259955
             },
@@ -453,19 +453,19 @@
             },
             "LightGBM": {
               "n": 1406,
-              "log_loss": 0.6124796061370834,
-              "brier": 0.21081767330942974,
+              "log_loss": 0.612475844820755,
+              "brier": 0.21081601062849673,
               "accuracy": 0.414651493598862,
-              "ap": 0.3384972395875988,
+              "ap": 0.3385261059369297,
               "precision": 0.3146067415730337,
               "recall": 0.7868852459016393
             },
             "CatBoost": {
               "n": 1406,
-              "log_loss": 0.6124370020837875,
-              "brier": 0.2108232987689636,
+              "log_loss": 0.6124529235858307,
+              "brier": 0.21082996737344975,
               "accuracy": 0.5782361308677099,
-              "ap": 0.33511984228891856,
+              "ap": 0.3350710737552284,
               "precision": 0.3416030534351145,
               "recall": 0.41920374707259955
             }
@@ -569,10 +569,10 @@
       "first_half_btts": {
         "V5": {
           "n": 3712,
-          "log_loss": 0.4979895649895116,
-          "brier": 0.15916003251056818,
+          "log_loss": 0.4980027130632416,
+          "brier": 0.1591639258721132,
           "accuracy": 0.7009698275862069,
-          "ap": 0.22879139803468676,
+          "ap": 0.22874451472189675,
           "precision": 0.23903818953323905,
           "recall": 0.22807017543859648
         },
@@ -587,19 +587,19 @@
         },
         "LightGBM": {
           "n": 3712,
-          "log_loss": 0.4988108575460305,
-          "brier": 0.15942922520000966,
+          "log_loss": 0.49881117358548593,
+          "brier": 0.15942933976012283,
           "accuracy": 0.5191271551724138,
-          "ap": 0.22694821524579337,
+          "ap": 0.2269420013079434,
           "precision": 0.21905274488697524,
           "recall": 0.5492577597840755
         },
         "CatBoost": {
           "n": 3712,
-          "log_loss": 0.497396647585237,
-          "brier": 0.15897601426009467,
+          "log_loss": 0.49739295010052387,
+          "brier": 0.15897513671634173,
           "accuracy": 0.6193426724137931,
-          "ap": 0.23204536632033834,
+          "ap": 0.2320473555726803,
           "precision": 0.2303370786516854,
           "recall": 0.3873144399460189
         }
@@ -607,10 +607,10 @@
       "second_half_btts": {
         "V5": {
           "n": 3712,
-          "log_loss": 0.6087393794688254,
-          "brier": 0.2086865241841244,
+          "log_loss": 0.6087479240354109,
+          "brier": 0.2086903756262608,
           "accuracy": 0.5713900862068966,
-          "ap": 0.3118219185109398,
+          "ap": 0.31176415719065326,
           "precision": 0.3111279333838001,
           "recall": 0.37637362637362637
         },
@@ -625,19 +625,19 @@
         },
         "LightGBM": {
           "n": 3712,
-          "log_loss": 0.6082892823092032,
-          "brier": 0.20847339822957778,
+          "log_loss": 0.6082878576295812,
+          "brier": 0.20847276845334076,
           "accuracy": 0.5094288793103449,
-          "ap": 0.31630673212696936,
+          "ap": 0.31631866843204065,
           "precision": 0.3141254462009179,
           "recall": 0.5641025641025641
         },
         "CatBoost": {
           "n": 3712,
-          "log_loss": 0.6058695262113728,
-          "brier": 0.2076039465074414,
+          "log_loss": 0.6058755568234074,
+          "brier": 0.20760647238511043,
           "accuracy": 0.5662715517241379,
-          "ap": 0.3202127756074067,
+          "ap": 0.3201809458247123,
           "precision": 0.33482142857142855,
           "recall": 0.4807692307692308
         }
@@ -678,7 +678,7 @@
           "attacks": 0,
           "dangerous_attacks": 0,
           "passes": 9506,
-          "pass_pct": 8658,
+          "pass_pct": 8660,
           "red_cards": 2822
         },
         "first": {
@@ -710,34 +710,34 @@
       }
     },
     "pressure_features": true,
-    "applied_matches": 16
+    "applied_matches": 19
   },
   "half_ml_report": null,
-  "history_coverage": 16,
+  "history_coverage": 19,
   "history_sources": [
     "API-Football"
   ],
   "source_note": "Üst ligler ve uluslararası turnuvalar · API-Football fikstürü ve eşleşen İddaa piyasa verisi.",
   "scope_enabled": true,
   "bulletin": {
-    "matches": 16,
+    "matches": 19,
     "leagues": 2,
-    "over_2_5_avg": 0.593126179652908,
-    "first_half_btts_avg": 0.20950515441645842,
-    "second_half_btts_avg": 0.31715004335396685,
+    "over_2_5_avg": 0.5697357386570446,
+    "first_half_btts_avg": 0.2118774294249921,
+    "second_half_btts_avg": 0.31912624414520774,
     "horizon_hours": 168
   },
   "matches": [
     {
-      "match_id": "af:1575574",
-      "api_fixture_id": 1575574,
-      "api_league_id": 94,
+      "match_id": "af:1557527",
+      "api_fixture_id": 1557527,
+      "api_league_id": 39,
       "scope_active": true,
       "fixture_source": "API-Football",
-      "league": "Portugal · Primeira Liga",
-      "home_team": "SC Braga",
-      "away_team": "Academico Viseu",
-      "kickoff": "2026-12-22T18:45:00Z",
+      "league": "England · Premier League",
+      "home_team": "Aston Villa",
+      "away_team": "Leeds",
+      "kickoff": "2026-12-26T12:30:00Z",
       "priority": true,
       "market": {},
       "iddaa_odds": {},
@@ -746,65 +746,1766 @@
       "history_source": "API-Football",
       "history_tier": 1,
       "history_home": {
-        "team": "SC Braga",
-        "matches": 6,
-        "half_matches": 6,
-        "wins": 4,
-        "draws": 0,
+        "team": "Aston Villa",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 4,
         "losses": 2,
-        "gf_avg": 1.9,
-        "ga_avg": 1.3,
-        "over_rate": 0.775,
-        "btts_rate": 0.575,
-        "fh_rate": 0.25,
-        "sh_rate": 0.25,
-        "form": "G G M M G G",
+        "gf_avg": 1.5978260869565217,
+        "ga_avg": 1.4456521739130435,
+        "over_rate": 0.6630434782608695,
+        "btts_rate": 0.7934782608695652,
+        "fh_rate": 0.08695652173913043,
+        "sh_rate": 0.2717391304347826,
+        "form": "B G B B G B M M",
         "recent": []
       },
       "history_away": {
-        "team": "Academico Viseu",
+        "team": "Leeds",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 3,
+        "losses": 3,
+        "gf_avg": 0.8260869565217391,
+        "ga_avg": 1.0108695652173914,
+        "over_rate": 0.2391304347826087,
+        "btts_rate": 0.31521739130434784,
+        "fh_rate": 0.15217391304347827,
+        "sh_rate": 0.08695652173913043,
+        "form": "B M G M B M B G",
+        "recent": []
+      },
+      "home_win": 0.5143566308406305,
+      "draw": 0.23767093864812985,
+      "away_win": 0.2479724305112394,
+      "over_2_5": 0.5335143025878031,
+      "first_half_btts": 0.19967787661303216,
+      "second_half_btts": 0.3182676231610382,
+      "btts": 0.5368795125130612,
+      "expected_total_goals": 2.830382506609273,
+      "total_goals": {
+        "0-1": 0.23323724283864963,
+        "2-3": 0.4501164655845364,
+        "4-5": 0.24408309527239952,
+        "6+": 0.07256319630441439
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.722315849172683,
+      "expected_goals_away": 1.1080666574365896,
+      "h2h_count": 0,
+      "sample_coverage": 0.8,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 66,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 7,
+            "16-30": 3,
+            "31-45": 4,
+            "46-60": 5,
+            "61-75": 4,
+            "76-90": 8,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 29,
+          "against": {
+            "0-15": 3,
+            "16-30": 4,
+            "31-45": 4,
+            "46-60": 5,
+            "61-75": null,
+            "76-90": 6,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 23
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 63,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 1,
+            "31-45": 4,
+            "46-60": 5,
+            "61-75": 1,
+            "76-90": 8,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 22,
+          "against": {
+            "0-15": null,
+            "16-30": 2,
+            "31-45": 5,
+            "46-60": null,
+            "61-75": 4,
+            "76-90": 2,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 12
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1661.6047248427853,
+      "elo_away": 1583.1154396373831,
+      "opponent_elo_home": 1582.4893585556197,
+      "opponent_elo_away": 1596.5303955506265,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.19967787661303216,
+            "threshold": 0.2,
+            "yes": false
+          },
+          "second_half_btts": {
+            "probability": 0.3182676231610382,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557530",
+      "api_fixture_id": 1557530,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Everton",
+      "away_team": "Sunderland",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Everton",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 3,
+        "draws": 3,
+        "losses": 1,
+        "gf_avg": 1.5862068965517242,
+        "ga_avg": 1.264367816091954,
+        "over_rate": 0.4827586206896552,
+        "btts_rate": 0.6666666666666666,
+        "fh_rate": 0.41379310344827586,
+        "sh_rate": 0.4827586206896552,
+        "form": "B B G M G B G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Sunderland",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 1,
+        "draws": 2,
+        "losses": 5,
+        "gf_avg": 0.9130434782608695,
+        "ga_avg": 1.576086956521739,
+        "over_rate": 0.44565217391304346,
+        "btts_rate": 0.5217391304347826,
+        "fh_rate": 0.31521739130434784,
+        "sh_rate": 0.29347826086956524,
+        "form": "G M B M M M B M",
+        "recent": []
+      },
+      "home_win": 0.4459541795746381,
+      "draw": 0.24223675617526594,
+      "away_win": 0.3118090642500961,
+      "over_2_5": 0.5530844527231444,
+      "first_half_btts": 0.23822388991832552,
+      "second_half_btts": 0.29421658932737743,
+      "btts": 0.56888757546758,
+      "expected_total_goals": 2.9163061829348336,
+      "total_goals": {
+        "0-1": 0.21929224995451174,
+        "2-3": 0.4453361627134876,
+        "4-5": 0.25470276257850355,
+        "6+": 0.08066882475349721
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.6132801921507776,
+      "expected_goals_away": 1.303025990784056,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 45,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 1,
+            "31-45": 1,
+            "46-60": 4,
+            "61-75": 5,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 18,
+          "against": {
+            "0-15": 2,
+            "16-30": 5,
+            "31-45": 2,
+            "46-60": 6,
+            "61-75": 5,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 23
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 746,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 0,
+            "31-45": 5,
+            "46-60": 2,
+            "61-75": 3,
+            "76-90": 2,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 14,
+          "against": {
+            "0-15": 3,
+            "16-30": 4,
+            "31-45": 5,
+            "46-60": 7,
+            "61-75": 1,
+            "76-90": 5,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 25
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1521.008432735922,
+      "elo_away": 1518.4280273728677,
+      "opponent_elo_home": 1567.405765919471,
+      "opponent_elo_away": 1556.4091740270408,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.23822388991832552,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.29421658932737743,
+            "threshold": 0.31,
+            "yes": false
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557531",
+      "api_fixture_id": 1557531,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Fulham",
+      "away_team": "Brighton",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Fulham",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 1,
+        "draws": 2,
+        "losses": 4,
+        "gf_avg": 0.9425287356321839,
+        "ga_avg": 1.6206896551724137,
+        "over_rate": 0.3563218390804598,
+        "btts_rate": 0.632183908045977,
+        "fh_rate": 0.3563218390804598,
+        "sh_rate": 0.3563218390804598,
+        "form": "M M B G B M M",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Brighton",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 3,
+        "draws": 2,
+        "losses": 3,
+        "gf_avg": 0.8478260869565217,
+        "ga_avg": 0.7391304347826086,
+        "over_rate": 0.13043478260869565,
+        "btts_rate": 0.05434782608695652,
+        "fh_rate": 0.05434782608695652,
+        "sh_rate": 0.05434782608695652,
+        "form": "B B M G M G G M",
+        "recent": []
+      },
+      "home_win": 0.2482426383347315,
+      "draw": 0.25656006523768937,
+      "away_win": 0.4951972964275789,
+      "over_2_5": 0.4613111452354037,
+      "first_half_btts": 0.21672635020322986,
+      "second_half_btts": 0.3413446327631793,
+      "btts": 0.4824523983126504,
+      "expected_total_goals": 2.5295135039961765,
+      "total_goals": {
+        "0-1": 0.28789178512083136,
+        "2-3": 0.4602942803481203,
+        "4-5": 0.20394448441943494,
+        "6+": 0.04786945011161326
+      },
+      "predicted_score": "0-1",
+      "confidence": null,
+      "expected_goals_home": 0.9947104154549172,
+      "expected_goals_away": 1.5348030885412594,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 36,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 1,
+            "16-30": 5,
+            "31-45": 2,
+            "46-60": 2,
+            "61-75": null,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 15,
+          "against": {
+            "0-15": 3,
+            "16-30": 2,
+            "31-45": 3,
+            "46-60": 4,
+            "61-75": 5,
+            "76-90": 8,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 23
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 51,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 4,
+            "16-30": 4,
+            "31-45": 7,
+            "46-60": 5,
+            "61-75": 4,
+            "76-90": 6,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 32,
+          "against": {
+            "0-15": 6,
+            "16-30": 1,
+            "31-45": 1,
+            "46-60": null,
+            "61-75": 3,
+            "76-90": 2,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 11
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1509.3180626933206,
+      "elo_away": 1624.1017631334507,
+      "opponent_elo_home": 1586.0728538053822,
+      "opponent_elo_away": 1577.9979809959425,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.21672635020322986,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.3413446327631793,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557533",
+      "api_fixture_id": 1557533,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Ipswich",
+      "away_team": "Brentford",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Ipswich",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 2,
+        "draws": 2,
+        "losses": 3,
+        "gf_avg": 1.0574712643678161,
+        "ga_avg": 1.896551724137931,
+        "over_rate": 0.7701149425287356,
+        "btts_rate": 0.6781609195402298,
+        "fh_rate": 0.40229885057471265,
+        "sh_rate": 0.27586206896551724,
+        "form": "M B M B G M G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Brentford",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 2,
+        "draws": 4,
+        "losses": 1,
+        "gf_avg": 1.8275862068965518,
+        "ga_avg": 0.9540229885057471,
+        "over_rate": 0.39080459770114945,
+        "btts_rate": 0.42528735632183906,
+        "fh_rate": 0.20689655172413793,
+        "sh_rate": 0.20689655172413793,
+        "form": "G G M B B B B",
+        "recent": []
+      },
+      "home_win": 0.11630319666516228,
+      "draw": 0.16491787498069663,
+      "away_win": 0.7187789283541411,
+      "over_2_5": 0.6450466846119032,
+      "first_half_btts": 0.21604065259025879,
+      "second_half_btts": 0.30342105276443115,
+      "btts": 0.5221392471936823,
+      "expected_total_goals": 3.3584696489014747,
+      "total_goals": {
+        "0-1": 0.15980592758257628,
+        "2-3": 0.40867132680677937,
+        "4-5": 0.3012808103684288,
+        "6+": 0.13024193524221558
+      },
+      "predicted_score": "0-2",
+      "confidence": null,
+      "expected_goals_home": 0.8715607407630342,
+      "expected_goals_away": 2.4869089081384406,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 57,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 1,
+            "16-30": 6,
+            "31-45": 2,
+            "46-60": 3,
+            "61-75": 3,
+            "76-90": 6,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 18,
+          "against": {
+            "0-15": 10,
+            "16-30": 3,
+            "31-45": 5,
+            "46-60": 4,
+            "61-75": 6,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 35
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 55,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 5,
+            "16-30": 3,
+            "31-45": 5,
+            "46-60": 3,
+            "61-75": 3,
+            "76-90": 9,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 29,
+          "against": {
+            "0-15": 2,
+            "16-30": 3,
+            "31-45": 5,
+            "46-60": 4,
+            "61-75": 2,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 17
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1380.333611697827,
+      "elo_away": 1588.2724366170914,
+      "opponent_elo_home": 1569.4072051268017,
+      "opponent_elo_away": 1594.1538785631535,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.21604065259025879,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.30342105276443115,
+            "threshold": 0.31,
+            "yes": false
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557536",
+      "api_fixture_id": 1557536,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Tottenham",
+      "away_team": "Bournemouth",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Tottenham",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 3,
+        "draws": 3,
+        "losses": 2,
+        "gf_avg": 1.4565217391304348,
+        "ga_avg": 0.8695652173913043,
+        "over_rate": 0.1956521739130435,
+        "btts_rate": 0.5869565217391305,
+        "fh_rate": 0.0,
+        "sh_rate": 0.1956521739130435,
+        "form": "B B G G G M B M",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Bournemouth",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 3,
+        "draws": 1,
+        "losses": 3,
+        "gf_avg": 1.7126436781609196,
+        "ga_avg": 2.1839080459770117,
+        "over_rate": 1.0,
+        "btts_rate": 0.8620689655172413,
+        "fh_rate": 0.5057471264367817,
+        "sh_rate": 0.27586206896551724,
+        "form": "M G G G M B M",
+        "recent": []
+      },
+      "home_win": 0.34296020380958603,
+      "draw": 0.2409226770693346,
+      "away_win": 0.41611711912107935,
+      "over_2_5": 0.5684198473739351,
+      "first_half_btts": 0.194243455461311,
+      "second_half_btts": 0.3457600799468966,
+      "btts": 0.584614350063909,
+      "expected_total_goals": 2.985304160844194,
+      "total_goals": {
+        "0-1": 0.20869806223878606,
+        "2-3": 0.4408473134301376,
+        "4-5": 0.26290566157190665,
+        "6+": 0.08754896275916958
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.407356190371322,
+      "expected_goals_away": 1.5779479704728718,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 47,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 3,
+            "16-30": 1,
+            "31-45": 2,
+            "46-60": 4,
+            "61-75": 2,
+            "76-90": 5,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 17,
+          "against": {
+            "0-15": 1,
+            "16-30": 2,
+            "31-45": 3,
+            "46-60": 2,
+            "61-75": 5,
+            "76-90": 4,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 17
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 35,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 3,
+            "16-30": 3,
+            "31-45": 8,
+            "46-60": 3,
+            "61-75": 2,
+            "76-90": 1,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 22,
+          "against": {
+            "0-15": 3,
+            "16-30": 2,
+            "31-45": 3,
+            "46-60": 6,
+            "61-75": 5,
+            "76-90": 5,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 22
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1526.595700206332,
+      "elo_away": 1612.2900894188072,
+      "opponent_elo_home": 1553.0931927351774,
+      "opponent_elo_away": 1581.1856767116105,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.194243455461311,
+            "threshold": 0.2,
+            "yes": false
+          },
+          "second_half_btts": {
+            "probability": 0.3457600799468966,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557532",
+      "api_fixture_id": 1557532,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Hull City",
+      "away_team": "Liverpool",
+      "kickoff": "2026-12-26T17:30:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Hull City",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 3,
+        "draws": 5,
+        "losses": 0,
+        "gf_avg": 1.565217391304348,
+        "ga_avg": 0.717391304347826,
+        "over_rate": 0.21739130434782608,
+        "btts_rate": 0.5,
+        "fh_rate": 0.17391304347826086,
+        "sh_rate": 0.21739130434782608,
+        "form": "G B G B B B B G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Liverpool",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 4,
+        "draws": 2,
+        "losses": 1,
+        "gf_avg": 1.4022988505747127,
+        "ga_avg": 1.3333333333333333,
+        "over_rate": 0.6091954022988506,
+        "btts_rate": 0.5632183908045977,
+        "fh_rate": 0.1839080459770115,
+        "sh_rate": 0.3793103448275862,
+        "form": "M B G G G G B",
+        "recent": []
+      },
+      "home_win": 0.33953117272965955,
+      "draw": 0.24926798401777897,
+      "away_win": 0.41120084325256145,
+      "over_2_5": 0.5315734456581751,
+      "first_half_btts": 0.2249590851213534,
+      "second_half_btts": 0.31028887226454765,
+      "btts": 0.5559701824033273,
+      "expected_total_goals": 2.8218951074239778,
+      "total_goals": {
+        "0-1": 0.23450051809573727,
+        "2-3": 0.4507598909170262,
+        "4-5": 0.24300622943529374,
+        "6+": 0.07173336155194271
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.3295070363116654,
+      "expected_goals_away": 1.4923880711123125,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 64,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": null,
+            "16-30": 5,
+            "31-45": 4,
+            "46-60": 3,
+            "61-75": 4,
+            "76-90": 5,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 22,
+          "against": {
+            "0-15": 4,
+            "16-30": 1,
+            "31-45": 3,
+            "46-60": 1,
+            "61-75": 5,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 16
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 40,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 6,
+            "16-30": 2,
+            "31-45": 3,
+            "46-60": 4,
+            "61-75": 3,
+            "76-90": 6,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 23,
+          "against": {
+            "0-15": 1,
+            "16-30": 4,
+            "31-45": 2,
+            "46-60": 2,
+            "61-75": 3,
+            "76-90": 4,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 16
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1544.678412386603,
+      "elo_away": 1649.0373220016447,
+      "opponent_elo_home": 1562.7991039903968,
+      "opponent_elo_away": 1554.3684249092769,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.2249590851213534,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.31028887226454765,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557535",
+      "api_fixture_id": 1557535,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Newcastle",
+      "away_team": "Manchester City",
+      "kickoff": "2026-12-26T20:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Newcastle",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 3,
+        "losses": 3,
+        "gf_avg": 1.0869565217391304,
+        "ga_avg": 1.2826086956521738,
+        "over_rate": 0.5434782608695652,
+        "btts_rate": 0.5434782608695652,
+        "fh_rate": 0.07608695652173914,
+        "sh_rate": 0.3804347826086957,
+        "form": "M G B M M G B B",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Manchester City",
         "matches": 7,
         "half_matches": 7,
         "wins": 3,
         "draws": 2,
         "losses": 2,
-        "gf_avg": 1.2873563218390804,
-        "ga_avg": 1.3793103448275863,
-        "over_rate": 0.5632183908045977,
-        "btts_rate": 0.5632183908045977,
-        "fh_rate": 0.0,
-        "sh_rate": 0.47126436781609193,
-        "form": "M M G G G B B",
+        "gf_avg": 1.6551724137931034,
+        "ga_avg": 1.4367816091954022,
+        "over_rate": 0.6781609195402298,
+        "btts_rate": 0.7931034482758621,
+        "fh_rate": 0.1839080459770115,
+        "sh_rate": 0.5632183908045977,
+        "form": "B B M M G G G",
         "recent": []
       },
-      "home_win": 0.5392418530549659,
-      "draw": 0.22659321624191353,
-      "away_win": 0.23416493070312072,
-      "over_2_5": 0.5671324596596333,
-      "first_half_btts": 0.20271738635778128,
-      "second_half_btts": 0.2986744423565746,
-      "btts": 0.5565565664832117,
-      "expected_total_goals": 2.9796076902242103,
+      "home_win": 0.2663634898539773,
+      "draw": 0.2337985932975192,
+      "away_win": 0.4998379168485034,
+      "over_2_5": 0.5637714559361117,
+      "first_half_btts": 0.2163983291788288,
+      "second_half_btts": 0.3402056576772352,
+      "btts": 0.5661069104313375,
+      "expected_total_goals": 2.9643051701579126,
       "total_goals": {
-        "0-1": 0.2097324850280607,
-        "2-3": 0.44099847376221524,
-        "4-5": 0.2622326084821029,
-        "6+": 0.08703643272762131
+        "0-1": 0.21196450486581048,
+        "2-3": 0.4421400772574365,
+        "4-5": 0.26043848388612656,
+        "6+": 0.08545693399062626
       },
       "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.8516173400553366,
-      "expected_goals_away": 1.1279903501688737,
+      "expected_goals_home": 1.2081219829082381,
+      "expected_goals_away": 1.7561831872496745,
       "h2h_count": 0,
-      "sample_coverage": 0.6,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 34,
+          "matches": 16,
+          "as_of": "2026-12-22T12:40:40.088651+00:00",
+          "for": {
+            "0-15": 6,
+            "16-30": 1,
+            "31-45": 4,
+            "46-60": 7,
+            "61-75": 4,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 25,
+          "against": {
+            "0-15": 4,
+            "16-30": null,
+            "31-45": 5,
+            "46-60": 4,
+            "61-75": 1,
+            "76-90": 6,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 21
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 50,
+          "matches": 16,
+          "as_of": "2026-12-22T12:40:40.088651+00:00",
+          "for": {
+            "0-15": 1,
+            "16-30": 5,
+            "31-45": 6,
+            "46-60": 10,
+            "61-75": 4,
+            "76-90": 6,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 32,
+          "against": {
+            "0-15": 4,
+            "16-30": 5,
+            "31-45": 2,
+            "46-60": 2,
+            "61-75": 2,
+            "76-90": 6,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 21
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1583.100450446386,
+      "elo_away": 1691.4669991872881,
+      "opponent_elo_home": 1586.689946742803,
+      "opponent_elo_away": 1592.6813072414766,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.2163983291788288,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.3402056576772352,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557528",
+      "api_fixture_id": 1557528,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Coventry",
+      "away_team": "Chelsea",
+      "kickoff": "2026-12-27T14:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Coventry",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 4,
+        "draws": 0,
+        "losses": 4,
+        "gf_avg": 1.5434782608695652,
+        "ga_avg": 2.369565217391304,
+        "over_rate": 0.6630434782608695,
+        "btts_rate": 0.3695652173913043,
+        "fh_rate": 0.15217391304347827,
+        "sh_rate": 0.21739130434782608,
+        "form": "M G G G M G M M",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Chelsea",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 2,
+        "draws": 1,
+        "losses": 4,
+        "gf_avg": 1.6666666666666667,
+        "ga_avg": 2.0919540229885056,
+        "over_rate": 0.7011494252873564,
+        "btts_rate": 0.5862068965517241,
+        "fh_rate": 0.1724137931034483,
+        "sh_rate": 0.4942528735632184,
+        "form": "B M M G M M G",
+        "recent": []
+      },
+      "home_win": 0.2640314950410896,
+      "draw": 0.2086042198965966,
+      "away_win": 0.5273642850623138,
+      "over_2_5": 0.6751448593472189,
+      "first_half_btts": 0.22233351762727888,
+      "second_half_btts": 0.3133727770714173,
+      "btts": 0.6503509111382951,
+      "expected_total_goals": 3.519186913069322,
+      "total_goals": {
+        "0-1": 0.14138866191512214,
+        "2-3": 0.39320987310720185,
+        "4-5": 0.31468703101177864,
+        "6+": 0.15071443396589737
+      },
+      "predicted_score": "1-2",
+      "confidence": null,
+      "expected_goals_home": 1.4237378243549819,
+      "expected_goals_away": 2.0954490887143398,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 1346,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 2,
+            "31-45": 2,
+            "46-60": 6,
+            "61-75": null,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 17,
+          "against": {
+            "0-15": 6,
+            "16-30": 4,
+            "31-45": 5,
+            "46-60": 5,
+            "61-75": 5,
+            "76-90": 10,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 34
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 49,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 7,
+            "16-30": 3,
+            "31-45": 2,
+            "46-60": 5,
+            "61-75": 7,
+            "76-90": 9,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 30,
+          "against": {
+            "0-15": 2,
+            "16-30": 4,
+            "31-45": 4,
+            "46-60": 8,
+            "61-75": 3,
+            "76-90": 5,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 29
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1482.2976456063573,
+      "elo_away": 1572.2192657408204,
+      "opponent_elo_home": 1531.2107892456213,
+      "opponent_elo_away": 1590.1192297833852,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.22233351762727888,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.3133727770714173,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1575588",
+      "api_fixture_id": 1575588,
+      "api_league_id": 94,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "Portugal · Primeira Liga",
+      "home_team": "Santa Clara",
+      "away_team": "Estrela",
+      "kickoff": "2026-12-27T15:30:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Santa Clara",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 4,
+        "losses": 2,
+        "gf_avg": 1.3804347826086956,
+        "ga_avg": 1.2391304347826086,
+        "over_rate": 0.5978260869565217,
+        "btts_rate": 0.7282608695652174,
+        "fh_rate": 0.05434782608695652,
+        "sh_rate": 0.391304347826087,
+        "form": "B B M M B G G B",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Estrela",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 1,
+        "draws": 3,
+        "losses": 3,
+        "gf_avg": 1.5862068965517242,
+        "ga_avg": 2.0229885057471266,
+        "over_rate": 0.6781609195402298,
+        "btts_rate": 0.8620689655172413,
+        "fh_rate": 0.6206896551724138,
+        "sh_rate": 0.6781609195402298,
+        "form": "M B M M B G B",
+        "recent": []
+      },
+      "home_win": 0.5954875953270331,
+      "draw": 0.2076220057237276,
+      "away_win": 0.19689039894923943,
+      "over_2_5": 0.605607274543676,
+      "first_half_btts": 0.19502467681033067,
+      "second_half_btts": 0.3029140525455325,
+      "btts": 0.5660058840209865,
+      "expected_total_goals": 3.159938060328316,
+      "total_goals": {
+        "0-1": 0.1842627513364457,
+        "2-3": 0.42709200917715484,
+        "4-5": 0.2821906700316494,
+        "6+": 0.10645456945475004
+      },
+      "predicted_score": "2-1",
+      "confidence": null,
+      "expected_goals_home": 2.072888600962763,
+      "expected_goals_away": 1.087049459365553,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
       "sample_warning": null,
       "goal_minutes": {
         "home": {
           "league_id": 94,
           "season": 2026,
+          "team_id": 227,
+          "matches": 15,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 4,
+            "31-45": 3,
+            "46-60": 3,
+            "61-75": 1,
+            "76-90": 3,
+            "91-105": 3,
+            "106-120": null
+          },
+          "for_total": 21,
+          "against": {
+            "0-15": null,
+            "16-30": 1,
+            "31-45": 4,
+            "46-60": 3,
+            "61-75": 4,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 13
+        },
+        "away": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 15130,
+          "matches": 15,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 0,
+            "16-30": 2,
+            "31-45": 4,
+            "46-60": 7,
+            "61-75": 7,
+            "76-90": 2,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 22,
+          "against": {
+            "0-15": 6,
+            "16-30": 3,
+            "31-45": 3,
+            "46-60": 6,
+            "61-75": 2,
+            "76-90": 7,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 27
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1525.4622414625092,
+      "elo_away": 1418.5749177289986,
+      "opponent_elo_home": 1559.2811259652394,
+      "opponent_elo_away": 1512.125410880703,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.19502467681033067,
+            "threshold": 0.2,
+            "yes": false
+          },
+          "second_half_btts": {
+            "probability": 0.3029140525455325,
+            "threshold": 0.31,
+            "yes": false
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557534",
+      "api_fixture_id": 1557534,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Manchester United",
+      "away_team": "Nottingham Forest",
+      "kickoff": "2026-12-27T16:30:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Manchester United",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 2,
+        "draws": 2,
+        "losses": 3,
+        "gf_avg": 1.8505747126436782,
+        "ga_avg": 2.3908045977011496,
+        "over_rate": 0.7931034482758621,
+        "btts_rate": 0.5862068965517241,
+        "fh_rate": 0.2413793103448276,
+        "sh_rate": 0.3563218390804598,
+        "form": "G M B M B M G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Nottingham Forest",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 1,
+        "draws": 4,
+        "losses": 3,
+        "gf_avg": 1.065217391304348,
+        "ga_avg": 1.7282608695652173,
+        "over_rate": 0.43478260869565216,
+        "btts_rate": 0.717391304347826,
+        "fh_rate": 0.5869565217391305,
+        "sh_rate": 0.34782608695652173,
+        "form": "B B M M B M G B",
+        "recent": []
+      },
+      "home_win": 0.4230058844019688,
+      "draw": 0.22415770563838908,
+      "away_win": 0.35283640995964194,
+      "over_2_5": 0.6477677863039398,
+      "first_half_btts": 0.22088144760556758,
+      "second_half_btts": 0.34584426159695836,
+      "btts": 0.6464791792106372,
+      "expected_total_goals": 3.3713725928845495,
+      "total_goals": {
+        "0-1": 0.1576087036223395,
+        "2-3": 0.4082455960213463,
+        "4-5": 0.30259434729464146,
+        "6+": 0.13155135306167276
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.7722206774724942,
+      "expected_goals_away": 1.599151915412055,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 33,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 2,
+            "31-45": 4,
+            "46-60": 2,
+            "61-75": 4,
+            "76-90": 7,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 21,
+          "against": {
+            "0-15": 5,
+            "16-30": 4,
+            "31-45": 6,
+            "46-60": 9,
+            "61-75": 3,
+            "76-90": 8,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 35
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 65,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 4,
+            "16-30": 3,
+            "31-45": 3,
+            "46-60": 4,
+            "61-75": 3,
+            "76-90": 1,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 17,
+          "against": {
+            "0-15": 1,
+            "16-30": 1,
+            "31-45": 5,
+            "46-60": 5,
+            "61-75": 3,
+            "76-90": 5,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 21
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1558.9833964166028,
+      "elo_away": 1557.1731176466235,
+      "opponent_elo_home": 1568.8237913118278,
+      "opponent_elo_away": 1565.664287211394,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.22088144760556758,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.34584426159695836,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557529",
+      "api_fixture_id": 1557529,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Crystal Palace",
+      "away_team": "Arsenal",
+      "kickoff": "2026-12-27T19:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Crystal Palace",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 2,
+        "draws": 0,
+        "losses": 5,
+        "gf_avg": 1.5977011494252873,
+        "ga_avg": 2.2528735632183907,
+        "over_rate": 0.8620689655172413,
+        "btts_rate": 0.8620689655172413,
+        "fh_rate": 0.20689655172413793,
+        "sh_rate": 0.7471264367816092,
+        "form": "G M M M G M M",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Arsenal",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 4,
+        "draws": 3,
+        "losses": 1,
+        "gf_avg": 1.141304347826087,
+        "ga_avg": 0.9565217391304348,
+        "over_rate": 0.2391304347826087,
+        "btts_rate": 0.5434782608695652,
+        "fh_rate": 0.0,
+        "sh_rate": 0.15217391304347827,
+        "form": "B B B G G M G G",
+        "recent": []
+      },
+      "home_win": 0.11477223404903387,
+      "draw": 0.16229343808761265,
+      "away_win": 0.7229343278633534,
+      "over_2_5": 0.6534631820288737,
+      "first_half_btts": 0.23162430735439504,
+      "second_half_btts": 0.3241809356952236,
+      "btts": 0.5267685306198294,
+      "expected_total_goals": 3.402740188565395,
+      "total_goals": {
+        "0-1": 0.15469916780017345,
+        "2-3": 0.40435472145770784,
+        "4-5": 0.30512991073209456,
+        "6+": 0.1358162000100242
+      },
+      "predicted_score": "0-2",
+      "confidence": null,
+      "expected_goals_home": 0.8792299375414953,
+      "expected_goals_away": 2.5235102510239,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 52,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 4,
+            "16-30": 1,
+            "31-45": 8,
+            "46-60": 4,
+            "61-75": 1,
+            "76-90": 5,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 22,
+          "against": {
+            "0-15": 5,
+            "16-30": 4,
+            "31-45": 5,
+            "46-60": 10,
+            "61-75": 1,
+            "76-90": 12,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 38
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 42,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 4,
+            "16-30": 4,
+            "31-45": 3,
+            "46-60": 8,
+            "61-75": 6,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 28,
+          "against": {
+            "0-15": 1,
+            "16-30": 0,
+            "31-45": 6,
+            "46-60": 5,
+            "61-75": 1,
+            "76-90": 1,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 14
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1511.4967690850424,
+      "elo_away": 1775.8000687701035,
+      "opponent_elo_home": 1567.1155012061631,
+      "opponent_elo_away": 1566.9581159303018,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.23162430735439504,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.3241809356952236,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1575586",
+      "api_fixture_id": 1575586,
+      "api_league_id": 94,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "Portugal · Primeira Liga",
+      "home_team": "Maritimo",
+      "away_team": "SC Braga",
+      "kickoff": "2026-12-28T18:00:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Maritimo",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 1,
+        "draws": 1,
+        "losses": 5,
+        "gf_avg": 0.8160919540229885,
+        "ga_avg": 1.9540229885057472,
+        "over_rate": 0.7586206896551724,
+        "btts_rate": 0.6436781609195402,
+        "fh_rate": 0.13793103448275862,
+        "sh_rate": 0.41379310344827586,
+        "form": "M M M M M B G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "SC Braga",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 3,
+        "losses": 3,
+        "gf_avg": 1.108695652173913,
+        "ga_avg": 1.315217391304348,
+        "over_rate": 0.43478260869565216,
+        "btts_rate": 0.6086956521739131,
+        "fh_rate": 0.14130434782608695,
+        "sh_rate": 0.2717391304347826,
+        "form": "M B G M B M G B",
+        "recent": []
+      },
+      "home_win": 0.19974452725841554,
+      "draw": 0.22157104641603442,
+      "away_win": 0.5786844263255497,
+      "over_2_5": 0.5498607358147151,
+      "first_half_btts": 0.17960064478993887,
+      "second_half_btts": 0.3293113532406089,
+      "btts": 0.5256863282638351,
+      "expected_total_goals": 2.9021872504252286,
+      "total_goals": {
+        "0-1": 0.22178989454169717,
+        "2-3": 0.4458264102122978,
+        "4-5": 0.25298417839887327,
+        "6+": 0.07939951684713155
+      },
+      "predicted_score": "0-1",
+      "confidence": null,
+      "expected_goals_home": 1.0022814054340923,
+      "expected_goals_away": 1.8999058449911363,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 214,
+          "matches": 14,
+          "as_of": "2026-12-22T12:40:40.088651+00:00",
+          "for": {
+            "0-15": 0,
+            "16-30": 4,
+            "31-45": 1,
+            "46-60": 2,
+            "61-75": 2,
+            "76-90": 4,
+            "91-105": 1,
+            "106-120": 0
+          },
+          "for_total": 14,
+          "against": {
+            "0-15": 3,
+            "16-30": 5,
+            "31-45": 6,
+            "46-60": 8,
+            "61-75": 1,
+            "76-90": 6,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 29
+        },
+        "away": {
+          "league_id": 94,
+          "season": 2026,
           "team_id": 217,
           "matches": 14,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
           "for": {
             "0-15": 2,
             "16-30": 1,
@@ -822,57 +2523,332 @@
             "31-45": 3,
             "46-60": 3,
             "61-75": 2,
-            "76-90": 4,
-            "91-105": 0,
+            "76-90": 3,
+            "91-105": 1,
             "106-120": 0
           },
           "against_total": 17
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1442.4695880627673,
+      "elo_away": 1604.4906171059333,
+      "opponent_elo_home": 1533.2856570355095,
+      "opponent_elo_away": 1505.463186062058,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.17960064478993887,
+            "threshold": 0.2,
+            "yes": false
+          },
+          "second_half_btts": {
+            "probability": 0.3293113532406089,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1575585",
+      "api_fixture_id": 1575585,
+      "api_league_id": 94,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "Portugal · Primeira Liga",
+      "home_team": "GIL Vicente",
+      "away_team": "Arouca",
+      "kickoff": "2026-12-28T18:45:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "GIL Vicente",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 3,
+        "draws": 2,
+        "losses": 3,
+        "gf_avg": 1.0108695652173914,
+        "ga_avg": 1.3695652173913044,
+        "over_rate": 0.391304347826087,
+        "btts_rate": 0.2826086956521739,
+        "fh_rate": 0.0,
+        "sh_rate": 0.17391304347826086,
+        "form": "M G B M B M G G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Arouca",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 3,
+        "losses": 3,
+        "gf_avg": 0.967391304347826,
+        "ga_avg": 1.2608695652173914,
+        "over_rate": 0.2826086956521739,
+        "btts_rate": 0.5,
+        "fh_rate": 0.17391304347826086,
+        "sh_rate": 0.17391304347826086,
+        "form": "B M M G B B M G",
+        "recent": []
+      },
+      "home_win": 0.37482246981754236,
+      "draw": 0.26050331394772724,
+      "away_win": 0.36467421623473034,
+      "over_2_5": 0.48812263047948495,
+      "first_half_btts": 0.20542863966187647,
+      "second_half_btts": 0.31177112584449834,
+      "btts": 0.5234796868990915,
+      "expected_total_goals": 2.6385795827212553,
+      "total_goals": {
+        "0-1": 0.26676090683029974,
+        "2-3": 0.4582289095718296,
+        "4-5": 0.21893306342065294,
+        "6+": 0.056077120177217755
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.330466505568087,
+      "expected_goals_away": 1.3081130771531684,
+      "h2h_count": 0,
+      "sample_coverage": 0.8,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 762,
+          "matches": 15,
+          "as_of": "2026-12-22T12:40:40.088651+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 3,
+            "31-45": 1,
+            "46-60": 3,
+            "61-75": 2,
+            "76-90": 3,
+            "91-105": 1,
+            "106-120": 0
+          },
+          "for_total": 15,
+          "against": {
+            "0-15": 1,
+            "16-30": 1,
+            "31-45": 2,
+            "46-60": 2,
+            "61-75": 4,
+            "76-90": 3,
+            "91-105": 1,
+            "106-120": 0
+          },
+          "against_total": 14
         },
         "away": {
           "league_id": 94,
           "season": 2026,
-          "team_id": 238,
-          "matches": 14,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
+          "team_id": 240,
+          "matches": 15,
+          "as_of": "2026-12-22T12:40:40.088651+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
-            "31-45": 1,
-            "46-60": 2,
-            "61-75": 4,
-            "76-90": 6,
+            "31-45": 2,
+            "46-60": 3,
+            "61-75": null,
+            "76-90": 4,
             "91-105": null,
             "106-120": null
           },
-          "for_total": 18,
+          "for_total": 17,
           "against": {
-            "0-15": 3,
-            "16-30": 2,
-            "31-45": 4,
+            "0-15": 2,
+            "16-30": 5,
+            "31-45": 2,
+            "46-60": null,
+            "61-75": 2,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 13
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1517.2599597936326,
+      "elo_away": 1508.200947758188,
+      "opponent_elo_home": 1508.3719249143892,
+      "opponent_elo_away": 1551.538157188675,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.20542863966187647,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.31177112584449834,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1575584",
+      "api_fixture_id": 1575584,
+      "api_league_id": 94,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "Portugal · Primeira Liga",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "kickoff": "2026-12-28T20:45:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "FC Porto",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 7,
+        "draws": 0,
+        "losses": 0,
+        "gf_avg": 2.689655172413793,
+        "ga_avg": 0.7126436781609196,
+        "over_rate": 0.6436781609195402,
+        "btts_rate": 0.4827586206896552,
+        "fh_rate": 0.3448275862068966,
+        "sh_rate": 0.367816091954023,
+        "form": "G G G G G G G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Nacional",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 2,
+        "draws": 1,
+        "losses": 4,
+        "gf_avg": 1.0344827586206897,
+        "ga_avg": 1.2413793103448276,
+        "over_rate": 0.40229885057471265,
+        "btts_rate": 0.40229885057471265,
+        "fh_rate": 0.21839080459770116,
+        "sh_rate": 0.3218390804597701,
+        "form": "G G M M M M B",
+        "recent": []
+      },
+      "home_win": 0.8533026753337076,
+      "draw": 0.1010474883786518,
+      "away_win": 0.04564983628764074,
+      "over_2_5": 0.7043011002832343,
+      "first_half_btts": 0.19611092650630327,
+      "second_half_btts": 0.29288515365503853,
+      "btts": 0.41786057991155673,
+      "expected_total_goals": 3.6909651675066923,
+      "total_goals": {
+        "0-1": 0.12562303500567645,
+        "2-3": 0.3735179498329051,
+        "4-5": 0.3259226809373734,
+        "6+": 0.17493633422404511
+      },
+      "predicted_score": "3-0",
+      "confidence": null,
+      "expected_goals_home": 3.102150742320674,
+      "expected_goals_away": 0.5888144251860183,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 212,
+          "matches": 15,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 6,
+            "16-30": 3,
+            "31-45": 8,
+            "46-60": 7,
+            "61-75": 7,
+            "76-90": 7,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 38,
+          "against": {
+            "0-15": 0,
+            "16-30": 4,
+            "31-45": 1,
+            "46-60": 3,
+            "61-75": 1,
+            "76-90": 2,
+            "91-105": 1,
+            "106-120": 0
+          },
+          "against_total": 12
+        },
+        "away": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 225,
+          "matches": 15,
+          "as_of": "2026-12-22T12:40:40.088651+00:00",
+          "for": {
+            "0-15": 1,
+            "16-30": 1,
+            "31-45": 5,
             "46-60": 2,
             "61-75": 4,
             "76-90": 3,
             "91-105": null,
             "106-120": null
           },
-          "against_total": 19
+          "for_total": 15,
+          "against": {
+            "0-15": 5,
+            "16-30": 3,
+            "31-45": 7,
+            "46-60": 3,
+            "61-75": 3,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 25
         }
       },
       "model_version": "Adaptive Football Model V6",
-      "elo_home": 1604.4906171059333,
-      "elo_away": 1512.4872596069454,
-      "opponent_elo_home": 1510.6214984164824,
-      "opponent_elo_away": 1545.9144002602643,
+      "elo_home": 1751.3728303318003,
+      "elo_away": 1434.1964668721628,
+      "opponent_elo_home": 1513.7453833939735,
+      "opponent_elo_away": 1513.744051459388,
       "half_ml": {
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20271738635778128,
+            "probability": 0.19611092650630327,
             "threshold": 0.2,
-            "yes": true
+            "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2986744423565746,
+            "probability": 0.29288515365503853,
             "threshold": 0.31,
             "yes": false
           }
@@ -880,6 +2856,768 @@
         "pressure_features": true
       }
     },
+    {
+      "match_id": "af:1575582",
+      "api_fixture_id": 1575582,
+      "api_league_id": 94,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "Portugal · Primeira Liga",
+      "home_team": "Casa Pia",
+      "away_team": "Famalicao",
+      "kickoff": "2026-12-29T18:45:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Casa Pia",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 0,
+        "draws": 1,
+        "losses": 6,
+        "gf_avg": 0.2988505747126437,
+        "ga_avg": 1.9885057471264367,
+        "over_rate": 0.19540229885057472,
+        "btts_rate": 0.2988505747126437,
+        "fh_rate": 0.11494252873563218,
+        "sh_rate": 0.0,
+        "form": "M B M M M M M",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Famalicao",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 3,
+        "losses": 3,
+        "gf_avg": 1.6195652173913044,
+        "ga_avg": 1.891304347826087,
+        "over_rate": 0.8695652173913043,
+        "btts_rate": 0.358695652173913,
+        "fh_rate": 0.21739130434782608,
+        "sh_rate": 0.08695652173913043,
+        "form": "B M M G G B M B",
+        "recent": []
+      },
+      "home_win": 0.23952165744544257,
+      "draw": 0.2335885549086161,
+      "away_win": 0.5268897876459415,
+      "over_2_5": 0.5429600763254788,
+      "first_half_btts": 0.21969906452233365,
+      "second_half_btts": 0.2835641000165007,
+      "btts": 0.5406361203805554,
+      "expected_total_goals": 2.8716329835345453,
+      "total_goals": {
+        "0-1": 0.22652795074083287,
+        "2-3": 0.4478131957598132,
+        "4-5": 0.24923526912495664,
+        "6+": 0.07642358437439738
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.1014927886644548,
+      "expected_goals_away": 1.7701401948700908,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 4716,
+          "matches": 15,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 1,
+            "31-45": 4,
+            "46-60": 1,
+            "61-75": 1,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 10,
+          "against": {
+            "0-15": 4,
+            "16-30": 2,
+            "31-45": 3,
+            "46-60": 5,
+            "61-75": 5,
+            "76-90": 2,
+            "91-105": 2,
+            "106-120": null
+          },
+          "against_total": 25
+        },
+        "away": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 242,
+          "matches": 15,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 5,
+            "16-30": 1,
+            "31-45": 4,
+            "46-60": 4,
+            "61-75": 3,
+            "76-90": 6,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 23,
+          "against": {
+            "0-15": 4,
+            "16-30": 3,
+            "31-45": 1,
+            "46-60": 4,
+            "61-75": 5,
+            "76-90": 8,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 25
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1429.5745337519454,
+      "elo_away": 1541.5102801708433,
+      "opponent_elo_home": 1547.9582360999987,
+      "opponent_elo_away": 1492.0003336807063,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.21969906452233365,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.2835641000165007,
+            "threshold": 0.31,
+            "yes": false
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557542",
+      "api_fixture_id": 1557542,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Hull City",
+      "away_team": "Leeds",
+      "kickoff": "2026-12-29T19:30:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Hull City",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 3,
+        "draws": 5,
+        "losses": 0,
+        "gf_avg": 1.565217391304348,
+        "ga_avg": 0.717391304347826,
+        "over_rate": 0.21739130434782608,
+        "btts_rate": 0.5,
+        "fh_rate": 0.17391304347826086,
+        "sh_rate": 0.21739130434782608,
+        "form": "G B G B B B B G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Leeds",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 2,
+        "draws": 3,
+        "losses": 3,
+        "gf_avg": 0.8260869565217391,
+        "ga_avg": 1.0108695652173914,
+        "over_rate": 0.2391304347826087,
+        "btts_rate": 0.31521739130434784,
+        "fh_rate": 0.15217391304347827,
+        "sh_rate": 0.08695652173913043,
+        "form": "B M G M B M B G",
+        "recent": []
+      },
+      "home_win": 0.4097205633939595,
+      "draw": 0.2681264694186763,
+      "away_win": 0.32215296718736447,
+      "over_2_5": 0.4530556537366432,
+      "first_half_btts": 0.1922377402205821,
+      "second_half_btts": 0.3013782596604098,
+      "btts": 0.4933471493539061,
+      "expected_total_goals": 2.4964671295689387,
+      "total_goals": {
+        "0-1": 0.2943907402782212,
+        "2-3": 0.46083381923155275,
+        "4-5": 0.19929315926889593,
+        "6+": 0.04548228122133026
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.3424574004986176,
+      "expected_goals_away": 1.1540097290703208,
+      "h2h_count": 0,
+      "sample_coverage": 0.8,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 64,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": null,
+            "16-30": 5,
+            "31-45": 4,
+            "46-60": 3,
+            "61-75": 4,
+            "76-90": 5,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 22,
+          "against": {
+            "0-15": 4,
+            "16-30": 1,
+            "31-45": 3,
+            "46-60": 1,
+            "61-75": 5,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 16
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 63,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 1,
+            "31-45": 4,
+            "46-60": 5,
+            "61-75": 1,
+            "76-90": 8,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 22,
+          "against": {
+            "0-15": null,
+            "16-30": 2,
+            "31-45": 5,
+            "46-60": null,
+            "61-75": 4,
+            "76-90": 2,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 12
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1544.678412386603,
+      "elo_away": 1583.1154396373831,
+      "opponent_elo_home": 1562.7991039903968,
+      "opponent_elo_away": 1596.5303955506265,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.1922377402205821,
+            "threshold": 0.2,
+            "yes": false
+          },
+          "second_half_btts": {
+            "probability": 0.3013782596604098,
+            "threshold": 0.31,
+            "yes": false
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557546",
+      "api_fixture_id": 1557546,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Tottenham",
+      "away_team": "Brighton",
+      "kickoff": "2026-12-29T19:30:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Tottenham",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 3,
+        "draws": 3,
+        "losses": 2,
+        "gf_avg": 1.4565217391304348,
+        "ga_avg": 0.8695652173913043,
+        "over_rate": 0.1956521739130435,
+        "btts_rate": 0.5869565217391305,
+        "fh_rate": 0.0,
+        "sh_rate": 0.1956521739130435,
+        "form": "B B G G G M B M",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Brighton",
+        "matches": 8,
+        "half_matches": 8,
+        "wins": 3,
+        "draws": 2,
+        "losses": 3,
+        "gf_avg": 0.8478260869565217,
+        "ga_avg": 0.7391304347826086,
+        "over_rate": 0.13043478260869565,
+        "btts_rate": 0.05434782608695652,
+        "fh_rate": 0.05434782608695652,
+        "sh_rate": 0.05434782608695652,
+        "form": "B B M G M G G M",
+        "recent": []
+      },
+      "home_win": 0.3173703975839372,
+      "draw": 0.2731179040657251,
+      "away_win": 0.40951169835033774,
+      "over_2_5": 0.4338746202290449,
+      "first_half_btts": 0.19681617983444685,
+      "second_half_btts": 0.34484561441607436,
+      "btts": 0.477758927267438,
+      "expected_total_goals": 2.420491961485906,
+      "total_goals": {
+        "0-1": 0.3101322889739474,
+        "2-3": 0.4609657056085668,
+        "4-5": 0.1885403073520848,
+        "6+": 0.04036169806540096
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.112432521972194,
+      "expected_goals_away": 1.3080594395137122,
+      "h2h_count": 0,
+      "sample_coverage": 0.8,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 47,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 3,
+            "16-30": 1,
+            "31-45": 2,
+            "46-60": 4,
+            "61-75": 2,
+            "76-90": 5,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 17,
+          "against": {
+            "0-15": 1,
+            "16-30": 2,
+            "31-45": 3,
+            "46-60": 2,
+            "61-75": 5,
+            "76-90": 4,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 17
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 51,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 4,
+            "16-30": 4,
+            "31-45": 7,
+            "46-60": 5,
+            "61-75": 4,
+            "76-90": 6,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 32,
+          "against": {
+            "0-15": 6,
+            "16-30": 1,
+            "31-45": 1,
+            "46-60": null,
+            "61-75": 3,
+            "76-90": 2,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 11
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1526.595700206332,
+      "elo_away": 1624.1017631334507,
+      "opponent_elo_home": 1553.0931927351774,
+      "opponent_elo_away": 1577.9979809959425,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.19681617983444685,
+            "threshold": 0.2,
+            "yes": false
+          },
+          "second_half_btts": {
+            "probability": 0.34484561441607436,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1557540",
+      "api_fixture_id": 1557540,
+      "api_league_id": 39,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "England · Premier League",
+      "home_team": "Everton",
+      "away_team": "Manchester City",
+      "kickoff": "2026-12-29T20:15:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Everton",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 3,
+        "draws": 3,
+        "losses": 1,
+        "gf_avg": 1.5862068965517242,
+        "ga_avg": 1.264367816091954,
+        "over_rate": 0.4827586206896552,
+        "btts_rate": 0.6666666666666666,
+        "fh_rate": 0.41379310344827586,
+        "sh_rate": 0.4827586206896552,
+        "form": "B B G M G B G",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Manchester City",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 3,
+        "draws": 2,
+        "losses": 2,
+        "gf_avg": 1.6551724137931034,
+        "ga_avg": 1.4367816091954022,
+        "over_rate": 0.6781609195402298,
+        "btts_rate": 0.7931034482758621,
+        "fh_rate": 0.1839080459770115,
+        "sh_rate": 0.5632183908045977,
+        "form": "B B M M G G G",
+        "recent": []
+      },
+      "home_win": 0.20739463816733436,
+      "draw": 0.20824745013505025,
+      "away_win": 0.5843579116976154,
+      "over_2_5": 0.6168081131240449,
+      "first_half_btts": 0.24153513247396105,
+      "second_half_btts": 0.3425784877636749,
+      "btts": 0.5807776667103336,
+      "expected_total_goals": 3.214563751181014,
+      "total_goals": {
+        "0-1": 0.17704914296017926,
+        "2-3": 0.42246723015748977,
+        "4-5": 0.2877823379866128,
+        "6+": 0.11270128889571829
+      },
+      "predicted_score": "1-2",
+      "confidence": null,
+      "expected_goals_home": 1.139118442180553,
+      "expected_goals_away": 2.075445309000461,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 45,
+          "matches": 16,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 2,
+            "16-30": 1,
+            "31-45": 1,
+            "46-60": 4,
+            "61-75": 5,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "for_total": 18,
+          "against": {
+            "0-15": 2,
+            "16-30": 5,
+            "31-45": 2,
+            "46-60": 6,
+            "61-75": 5,
+            "76-90": 4,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 23
+        },
+        "away": {
+          "league_id": 39,
+          "season": 2026,
+          "team_id": 50,
+          "matches": 16,
+          "as_of": "2026-12-22T12:40:40.088651+00:00",
+          "for": {
+            "0-15": 1,
+            "16-30": 5,
+            "31-45": 6,
+            "46-60": 10,
+            "61-75": 4,
+            "76-90": 6,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "for_total": 32,
+          "against": {
+            "0-15": 4,
+            "16-30": 5,
+            "31-45": 2,
+            "46-60": 2,
+            "61-75": 2,
+            "76-90": 6,
+            "91-105": 0,
+            "106-120": 0
+          },
+          "against_total": 21
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1521.008432735922,
+      "elo_away": 1691.4669991872881,
+      "opponent_elo_home": 1567.405765919471,
+      "opponent_elo_away": 1592.6813072414766,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.24153513247396105,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.3425784877636749,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    },
+    {
+      "match_id": "af:1575581",
+      "api_fixture_id": 1575581,
+      "api_league_id": 94,
+      "scope_active": true,
+      "fixture_source": "API-Football",
+      "league": "Portugal · Primeira Liga",
+      "home_team": "Benfica",
+      "away_team": "Sporting CP",
+      "kickoff": "2026-12-29T20:45:00Z",
+      "priority": true,
+      "market": {},
+      "iddaa_odds": {},
+      "model_status": "ready",
+      "model_label": "Lig Bayes · Dixon-Coles · Elo",
+      "history_source": "API-Football",
+      "history_tier": 1,
+      "history_home": {
+        "team": "Benfica",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 6,
+        "draws": 1,
+        "losses": 0,
+        "gf_avg": 2.5517241379310347,
+        "ga_avg": 0.8275862068965517,
+        "over_rate": 0.7011494252873564,
+        "btts_rate": 0.5172413793103449,
+        "fh_rate": 0.11494252873563218,
+        "sh_rate": 0.40229885057471265,
+        "form": "G G G G G G B",
+        "recent": []
+      },
+      "history_away": {
+        "team": "Sporting CP",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 4,
+        "draws": 2,
+        "losses": 1,
+        "gf_avg": 2.2988505747126435,
+        "ga_avg": 0.7816091954022989,
+        "over_rate": 0.5402298850574713,
+        "btts_rate": 0.3333333333333333,
+        "fh_rate": 0.0,
+        "sh_rate": 0.19540229885057472,
+        "form": "G M G G B G B",
+        "recent": []
+      },
+      "home_win": 0.4779035903396044,
+      "draw": 0.22993945095663074,
+      "away_win": 0.29215695870376474,
+      "over_2_5": 0.5972916681410164,
+      "first_half_btts": 0.21810924258149586,
+      "second_half_btts": 0.31724800934830494,
+      "btts": 0.5985849943771704,
+      "expected_total_goals": 3.1197305762627483,
+      "total_goals": {
+        "0-1": 0.18946779130087998,
+        "2-3": 0.43070279467438616,
+        "4-5": 0.27796646346485826,
+        "6+": 0.10186295055987546
+      },
+      "predicted_score": "1-1",
+      "confidence": null,
+      "expected_goals_home": 1.7821674258237215,
+      "expected_goals_away": 1.3375631504390266,
+      "h2h_count": 0,
+      "sample_coverage": 0.7,
+      "sample_warning": null,
+      "goal_minutes": {
+        "home": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 211,
+          "matches": 15,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 6,
+            "16-30": 6,
+            "31-45": 3,
+            "46-60": 12,
+            "61-75": 9,
+            "76-90": 7,
+            "91-105": 1,
+            "106-120": null
+          },
+          "for_total": 46,
+          "against": {
+            "0-15": 2,
+            "16-30": null,
+            "31-45": 2,
+            "46-60": 6,
+            "61-75": 3,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 14
+        },
+        "away": {
+          "league_id": 94,
+          "season": 2026,
+          "team_id": 228,
+          "matches": 14,
+          "as_of": "2026-12-22T21:36:09.236600+00:00",
+          "for": {
+            "0-15": 5,
+            "16-30": 5,
+            "31-45": 5,
+            "46-60": 7,
+            "61-75": 5,
+            "76-90": 5,
+            "91-105": 1,
+            "106-120": null
+          },
+          "for_total": 31,
+          "against": {
+            "0-15": 1,
+            "16-30": 2,
+            "31-45": 1,
+            "46-60": 1,
+            "61-75": 5,
+            "76-90": 3,
+            "91-105": null,
+            "106-120": null
+          },
+          "against_total": 15
+        }
+      },
+      "model_version": "Adaptive Football Model V6",
+      "elo_home": 1753.6725917717454,
+      "elo_away": 1707.9422753696879,
+      "opponent_elo_home": 1507.0637463069438,
+      "opponent_elo_away": 1494.3265265692846,
+      "half_ml": {
+        "version": "Adaptive Football Model V6",
+        "halves": {
+          "first_half_btts": {
+            "probability": 0.21810924258149586,
+            "threshold": 0.2,
+            "yes": true
+          },
+          "second_half_btts": {
+            "probability": 0.31724800934830494,
+            "threshold": 0.31,
+            "yes": true
+          }
+        },
+        "pressure_features": true
+      }
+    }
+  ],
+  "archive": [
     {
       "match_id": "af:1575580",
       "api_fixture_id": 1575580,
@@ -1033,1231 +3771,15 @@
       }
     },
     {
-      "match_id": "af:1557527",
-      "api_fixture_id": 1557527,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Aston Villa",
-      "away_team": "Leeds",
-      "kickoff": "2026-12-26T12:30:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Aston Villa",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 2,
-        "draws": 4,
-        "losses": 2,
-        "gf_avg": 1.5978260869565217,
-        "ga_avg": 1.4456521739130435,
-        "over_rate": 0.6630434782608695,
-        "btts_rate": 0.7934782608695652,
-        "fh_rate": 0.08695652173913043,
-        "sh_rate": 0.2717391304347826,
-        "form": "B G B B G B M M",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Leeds",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 2,
-        "draws": 3,
-        "losses": 3,
-        "gf_avg": 0.8260869565217391,
-        "ga_avg": 1.0108695652173914,
-        "over_rate": 0.2391304347826087,
-        "btts_rate": 0.31521739130434784,
-        "fh_rate": 0.15217391304347827,
-        "sh_rate": 0.08695652173913043,
-        "form": "B M G M B M B G",
-        "recent": []
-      },
-      "home_win": 0.5143566308406305,
-      "draw": 0.23767093864812985,
-      "away_win": 0.2479724305112394,
-      "over_2_5": 0.5335143025878031,
-      "first_half_btts": 0.19976044973706636,
-      "second_half_btts": 0.31826074959554157,
-      "btts": 0.5368795125130612,
-      "expected_total_goals": 2.830382506609273,
-      "total_goals": {
-        "0-1": 0.23323724283864963,
-        "2-3": 0.4501164655845364,
-        "4-5": 0.24408309527239952,
-        "6+": 0.07256319630441439
-      },
-      "predicted_score": "1-1",
-      "confidence": null,
-      "expected_goals_home": 1.722315849172683,
-      "expected_goals_away": 1.1080666574365896,
-      "h2h_count": 0,
-      "sample_coverage": 0.8,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 66,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 7,
-            "16-30": 3,
-            "31-45": 4,
-            "46-60": 5,
-            "61-75": 4,
-            "76-90": 8,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 29,
-          "against": {
-            "0-15": 3,
-            "16-30": 4,
-            "31-45": 4,
-            "46-60": 5,
-            "61-75": null,
-            "76-90": 6,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 23
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 63,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 1,
-            "31-45": 4,
-            "46-60": 5,
-            "61-75": 1,
-            "76-90": 8,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 22,
-          "against": {
-            "0-15": null,
-            "16-30": 2,
-            "31-45": 5,
-            "46-60": null,
-            "61-75": 4,
-            "76-90": 2,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 12
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1661.6047248427853,
-      "elo_away": 1583.1154396373831,
-      "opponent_elo_home": 1582.4893585556197,
-      "opponent_elo_away": 1596.5303955506265,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.19976044973706636,
-            "threshold": 0.2,
-            "yes": false
-          },
-          "second_half_btts": {
-            "probability": 0.31826074959554157,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557530",
-      "api_fixture_id": 1557530,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Everton",
-      "away_team": "Sunderland",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Everton",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 3,
-        "draws": 3,
-        "losses": 1,
-        "gf_avg": 1.5862068965517242,
-        "ga_avg": 1.264367816091954,
-        "over_rate": 0.4827586206896552,
-        "btts_rate": 0.6666666666666666,
-        "fh_rate": 0.41379310344827586,
-        "sh_rate": 0.4827586206896552,
-        "form": "B B G M G B G",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Sunderland",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 1,
-        "draws": 2,
-        "losses": 5,
-        "gf_avg": 0.9130434782608695,
-        "ga_avg": 1.576086956521739,
-        "over_rate": 0.44565217391304346,
-        "btts_rate": 0.5217391304347826,
-        "fh_rate": 0.31521739130434784,
-        "sh_rate": 0.29347826086956524,
-        "form": "G M B M M M B M",
-        "recent": []
-      },
-      "home_win": 0.4459541795746381,
-      "draw": 0.24223675617526594,
-      "away_win": 0.3118090642500961,
-      "over_2_5": 0.5530844527231444,
-      "first_half_btts": 0.23793064146711307,
-      "second_half_btts": 0.29421619478360406,
-      "btts": 0.56888757546758,
-      "expected_total_goals": 2.9163061829348336,
-      "total_goals": {
-        "0-1": 0.21929224995451174,
-        "2-3": 0.4453361627134876,
-        "4-5": 0.25470276257850355,
-        "6+": 0.08066882475349721
-      },
-      "predicted_score": "1-1",
-      "confidence": null,
-      "expected_goals_home": 1.6132801921507776,
-      "expected_goals_away": 1.303025990784056,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 45,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 1,
-            "31-45": 1,
-            "46-60": 4,
-            "61-75": 5,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 18,
-          "against": {
-            "0-15": 2,
-            "16-30": 5,
-            "31-45": 2,
-            "46-60": 6,
-            "61-75": 5,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 23
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 746,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 0,
-            "31-45": 5,
-            "46-60": 2,
-            "61-75": 3,
-            "76-90": 2,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "for_total": 14,
-          "against": {
-            "0-15": 3,
-            "16-30": 4,
-            "31-45": 5,
-            "46-60": 7,
-            "61-75": 1,
-            "76-90": 5,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 25
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1521.008432735922,
-      "elo_away": 1518.4280273728677,
-      "opponent_elo_home": 1567.405765919471,
-      "opponent_elo_away": 1556.4091740270408,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.23793064146711307,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.29421619478360406,
-            "threshold": 0.31,
-            "yes": false
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557531",
-      "api_fixture_id": 1557531,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Fulham",
-      "away_team": "Brighton",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Fulham",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 1,
-        "draws": 2,
-        "losses": 4,
-        "gf_avg": 0.9425287356321839,
-        "ga_avg": 1.6206896551724137,
-        "over_rate": 0.3563218390804598,
-        "btts_rate": 0.632183908045977,
-        "fh_rate": 0.3563218390804598,
-        "sh_rate": 0.3563218390804598,
-        "form": "M M B G B M M",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Brighton",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 3,
-        "draws": 2,
-        "losses": 3,
-        "gf_avg": 0.8478260869565217,
-        "ga_avg": 0.7391304347826086,
-        "over_rate": 0.13043478260869565,
-        "btts_rate": 0.05434782608695652,
-        "fh_rate": 0.05434782608695652,
-        "sh_rate": 0.05434782608695652,
-        "form": "B B M G M G G M",
-        "recent": []
-      },
-      "home_win": 0.2482426383347315,
-      "draw": 0.25656006523768937,
-      "away_win": 0.4951972964275789,
-      "over_2_5": 0.4613111452354037,
-      "first_half_btts": 0.216648180744684,
-      "second_half_btts": 0.3413313360683444,
-      "btts": 0.4824523983126504,
-      "expected_total_goals": 2.5295135039961765,
-      "total_goals": {
-        "0-1": 0.28789178512083136,
-        "2-3": 0.4602942803481203,
-        "4-5": 0.20394448441943494,
-        "6+": 0.04786945011161326
-      },
-      "predicted_score": "0-1",
-      "confidence": null,
-      "expected_goals_home": 0.9947104154549172,
-      "expected_goals_away": 1.5348030885412594,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 36,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 1,
-            "16-30": 5,
-            "31-45": 2,
-            "46-60": 2,
-            "61-75": null,
-            "76-90": 3,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 15,
-          "against": {
-            "0-15": 3,
-            "16-30": 2,
-            "31-45": 3,
-            "46-60": 4,
-            "61-75": 5,
-            "76-90": 8,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 23
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 51,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 4,
-            "16-30": 4,
-            "31-45": 7,
-            "46-60": 5,
-            "61-75": 4,
-            "76-90": 6,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 32,
-          "against": {
-            "0-15": 6,
-            "16-30": 1,
-            "31-45": 1,
-            "46-60": null,
-            "61-75": 3,
-            "76-90": 2,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 11
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1509.3180626933206,
-      "elo_away": 1624.1017631334507,
-      "opponent_elo_home": 1586.0728538053822,
-      "opponent_elo_away": 1577.9979809959425,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.216648180744684,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.3413313360683444,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557533",
-      "api_fixture_id": 1557533,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Ipswich",
-      "away_team": "Brentford",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Ipswich",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 2,
-        "draws": 2,
-        "losses": 3,
-        "gf_avg": 1.0574712643678161,
-        "ga_avg": 1.896551724137931,
-        "over_rate": 0.7701149425287356,
-        "btts_rate": 0.6781609195402298,
-        "fh_rate": 0.40229885057471265,
-        "sh_rate": 0.27586206896551724,
-        "form": "M B M B G M G",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Brentford",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 2,
-        "draws": 4,
-        "losses": 1,
-        "gf_avg": 1.8275862068965518,
-        "ga_avg": 0.9540229885057471,
-        "over_rate": 0.39080459770114945,
-        "btts_rate": 0.42528735632183906,
-        "fh_rate": 0.20689655172413793,
-        "sh_rate": 0.20689655172413793,
-        "form": "G G M B B B B",
-        "recent": []
-      },
-      "home_win": 0.11630319666516228,
-      "draw": 0.16491787498069663,
-      "away_win": 0.7187789283541411,
-      "over_2_5": 0.6450466846119032,
-      "first_half_btts": 0.21596912940555743,
-      "second_half_btts": 0.3034182095034212,
-      "btts": 0.5221392471936823,
-      "expected_total_goals": 3.3584696489014747,
-      "total_goals": {
-        "0-1": 0.15980592758257628,
-        "2-3": 0.40867132680677937,
-        "4-5": 0.3012808103684288,
-        "6+": 0.13024193524221558
-      },
-      "predicted_score": "0-2",
-      "confidence": null,
-      "expected_goals_home": 0.8715607407630342,
-      "expected_goals_away": 2.4869089081384406,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 57,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 1,
-            "16-30": 6,
-            "31-45": 2,
-            "46-60": 3,
-            "61-75": 3,
-            "76-90": 6,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 18,
-          "against": {
-            "0-15": 10,
-            "16-30": 3,
-            "31-45": 5,
-            "46-60": 4,
-            "61-75": 6,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 35
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 55,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 5,
-            "16-30": 3,
-            "31-45": 5,
-            "46-60": 3,
-            "61-75": 3,
-            "76-90": 9,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 29,
-          "against": {
-            "0-15": 2,
-            "16-30": 3,
-            "31-45": 5,
-            "46-60": 4,
-            "61-75": 2,
-            "76-90": 3,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 17
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1380.333611697827,
-      "elo_away": 1588.2724366170914,
-      "opponent_elo_home": 1569.4072051268017,
-      "opponent_elo_away": 1594.1538785631535,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.21596912940555743,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.3034182095034212,
-            "threshold": 0.31,
-            "yes": false
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557536",
-      "api_fixture_id": 1557536,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Tottenham",
-      "away_team": "Bournemouth",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Tottenham",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 3,
-        "draws": 3,
-        "losses": 2,
-        "gf_avg": 1.4565217391304348,
-        "ga_avg": 0.8695652173913043,
-        "over_rate": 0.1956521739130435,
-        "btts_rate": 0.5869565217391305,
-        "fh_rate": 0.0,
-        "sh_rate": 0.1956521739130435,
-        "form": "B B G G G M B M",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Bournemouth",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 3,
-        "draws": 1,
-        "losses": 3,
-        "gf_avg": 1.7126436781609196,
-        "ga_avg": 2.1839080459770117,
-        "over_rate": 1.0,
-        "btts_rate": 0.8620689655172413,
-        "fh_rate": 0.5057471264367817,
-        "sh_rate": 0.27586206896551724,
-        "form": "M G G G M B M",
-        "recent": []
-      },
-      "home_win": 0.34296020380958603,
-      "draw": 0.2409226770693346,
-      "away_win": 0.41611711912107935,
-      "over_2_5": 0.5684198473739351,
-      "first_half_btts": 0.19437514021685628,
-      "second_half_btts": 0.34574553693798993,
-      "btts": 0.584614350063909,
-      "expected_total_goals": 2.985304160844194,
-      "total_goals": {
-        "0-1": 0.20869806223878606,
-        "2-3": 0.4408473134301376,
-        "4-5": 0.26290566157190665,
-        "6+": 0.08754896275916958
-      },
-      "predicted_score": "1-1",
-      "confidence": null,
-      "expected_goals_home": 1.407356190371322,
-      "expected_goals_away": 1.5779479704728718,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 47,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 3,
-            "16-30": 1,
-            "31-45": 2,
-            "46-60": 4,
-            "61-75": 2,
-            "76-90": 5,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "for_total": 17,
-          "against": {
-            "0-15": 1,
-            "16-30": 2,
-            "31-45": 3,
-            "46-60": 2,
-            "61-75": 5,
-            "76-90": 4,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 17
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 35,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 3,
-            "16-30": 3,
-            "31-45": 8,
-            "46-60": 3,
-            "61-75": 2,
-            "76-90": 1,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 22,
-          "against": {
-            "0-15": 3,
-            "16-30": 2,
-            "31-45": 3,
-            "46-60": 6,
-            "61-75": 5,
-            "76-90": 5,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 22
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1526.595700206332,
-      "elo_away": 1612.2900894188072,
-      "opponent_elo_home": 1553.0931927351774,
-      "opponent_elo_away": 1581.1856767116105,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.19437514021685628,
-            "threshold": 0.2,
-            "yes": false
-          },
-          "second_half_btts": {
-            "probability": 0.34574553693798993,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557532",
-      "api_fixture_id": 1557532,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Hull City",
-      "away_team": "Liverpool",
-      "kickoff": "2026-12-26T17:30:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Hull City",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 3,
-        "draws": 5,
-        "losses": 0,
-        "gf_avg": 1.565217391304348,
-        "ga_avg": 0.717391304347826,
-        "over_rate": 0.21739130434782608,
-        "btts_rate": 0.5,
-        "fh_rate": 0.17391304347826086,
-        "sh_rate": 0.21739130434782608,
-        "form": "G B G B B B B G",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Liverpool",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 4,
-        "draws": 2,
-        "losses": 1,
-        "gf_avg": 1.4022988505747127,
-        "ga_avg": 1.3333333333333333,
-        "over_rate": 0.6091954022988506,
-        "btts_rate": 0.5632183908045977,
-        "fh_rate": 0.1839080459770115,
-        "sh_rate": 0.3793103448275862,
-        "form": "M B G G G G B",
-        "recent": []
-      },
-      "home_win": 0.33953117272965955,
-      "draw": 0.24926798401777897,
-      "away_win": 0.41120084325256145,
-      "over_2_5": 0.5315734456581751,
-      "first_half_btts": 0.2248000348466975,
-      "second_half_btts": 0.3102841761524014,
-      "btts": 0.5559701824033273,
-      "expected_total_goals": 2.8218951074239778,
-      "total_goals": {
-        "0-1": 0.23450051809573727,
-        "2-3": 0.4507598909170262,
-        "4-5": 0.24300622943529374,
-        "6+": 0.07173336155194271
-      },
-      "predicted_score": "1-1",
-      "confidence": null,
-      "expected_goals_home": 1.3295070363116654,
-      "expected_goals_away": 1.4923880711123125,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 64,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": null,
-            "16-30": 5,
-            "31-45": 4,
-            "46-60": 3,
-            "61-75": 4,
-            "76-90": 5,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 22,
-          "against": {
-            "0-15": 4,
-            "16-30": 1,
-            "31-45": 3,
-            "46-60": 1,
-            "61-75": 5,
-            "76-90": 3,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 16
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 40,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 6,
-            "16-30": 2,
-            "31-45": 3,
-            "46-60": 4,
-            "61-75": 3,
-            "76-90": 6,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 23,
-          "against": {
-            "0-15": 1,
-            "16-30": 4,
-            "31-45": 2,
-            "46-60": 2,
-            "61-75": 3,
-            "76-90": 4,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 16
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1544.678412386603,
-      "elo_away": 1649.0373220016447,
-      "opponent_elo_home": 1562.7991039903968,
-      "opponent_elo_away": 1554.3684249092769,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.2248000348466975,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.3102841761524014,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557535",
-      "api_fixture_id": 1557535,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Newcastle",
-      "away_team": "Manchester City",
-      "kickoff": "2026-12-26T20:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Newcastle",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 2,
-        "draws": 3,
-        "losses": 3,
-        "gf_avg": 1.0869565217391304,
-        "ga_avg": 1.2826086956521738,
-        "over_rate": 0.5434782608695652,
-        "btts_rate": 0.5434782608695652,
-        "fh_rate": 0.07608695652173914,
-        "sh_rate": 0.3804347826086957,
-        "form": "M G B M M G B B",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Manchester City",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 3,
-        "draws": 2,
-        "losses": 2,
-        "gf_avg": 1.6551724137931034,
-        "ga_avg": 1.4367816091954022,
-        "over_rate": 0.6781609195402298,
-        "btts_rate": 0.7931034482758621,
-        "fh_rate": 0.1839080459770115,
-        "sh_rate": 0.5632183908045977,
-        "form": "B B M M G G G",
-        "recent": []
-      },
-      "home_win": 0.2663634898539773,
-      "draw": 0.2337985932975192,
-      "away_win": 0.4998379168485034,
-      "over_2_5": 0.5637714559361117,
-      "first_half_btts": 0.21632334092029035,
-      "second_half_btts": 0.34019268169031974,
-      "btts": 0.5661069104313375,
-      "expected_total_goals": 2.9643051701579126,
-      "total_goals": {
-        "0-1": 0.21196450486581048,
-        "2-3": 0.4421400772574365,
-        "4-5": 0.26043848388612656,
-        "6+": 0.08545693399062626
-      },
-      "predicted_score": "1-1",
-      "confidence": null,
-      "expected_goals_home": 1.2081219829082381,
-      "expected_goals_away": 1.7561831872496745,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 34,
-          "matches": 16,
-          "as_of": "2026-12-22T12:40:40.088651+00:00",
-          "for": {
-            "0-15": 6,
-            "16-30": 1,
-            "31-45": 4,
-            "46-60": 7,
-            "61-75": 4,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 25,
-          "against": {
-            "0-15": 4,
-            "16-30": null,
-            "31-45": 5,
-            "46-60": 4,
-            "61-75": 1,
-            "76-90": 6,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 21
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 50,
-          "matches": 16,
-          "as_of": "2026-12-22T12:40:40.088651+00:00",
-          "for": {
-            "0-15": 1,
-            "16-30": 5,
-            "31-45": 6,
-            "46-60": 10,
-            "61-75": 4,
-            "76-90": 6,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "for_total": 32,
-          "against": {
-            "0-15": 4,
-            "16-30": 5,
-            "31-45": 2,
-            "46-60": 2,
-            "61-75": 2,
-            "76-90": 6,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 21
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1583.100450446386,
-      "elo_away": 1691.4669991872881,
-      "opponent_elo_home": 1586.689946742803,
-      "opponent_elo_away": 1592.6813072414766,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.21632334092029035,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.34019268169031974,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557528",
-      "api_fixture_id": 1557528,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Coventry",
-      "away_team": "Chelsea",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Coventry",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 4,
-        "draws": 0,
-        "losses": 4,
-        "gf_avg": 1.5434782608695652,
-        "ga_avg": 2.369565217391304,
-        "over_rate": 0.6630434782608695,
-        "btts_rate": 0.3695652173913043,
-        "fh_rate": 0.15217391304347827,
-        "sh_rate": 0.21739130434782608,
-        "form": "M G G G M G M M",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Chelsea",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 2,
-        "draws": 1,
-        "losses": 4,
-        "gf_avg": 1.6666666666666667,
-        "ga_avg": 2.0919540229885056,
-        "over_rate": 0.7011494252873564,
-        "btts_rate": 0.5862068965517241,
-        "fh_rate": 0.1724137931034483,
-        "sh_rate": 0.4942528735632184,
-        "form": "B M M G M M G",
-        "recent": []
-      },
-      "home_win": 0.2640314950410896,
-      "draw": 0.2086042198965966,
-      "away_win": 0.5273642850623138,
-      "over_2_5": 0.6751448593472189,
-      "first_half_btts": 0.222200473999725,
-      "second_half_btts": 0.3133672423696726,
-      "btts": 0.6503509111382951,
-      "expected_total_goals": 3.519186913069322,
-      "total_goals": {
-        "0-1": 0.14138866191512214,
-        "2-3": 0.39320987310720185,
-        "4-5": 0.31468703101177864,
-        "6+": 0.15071443396589737
-      },
-      "predicted_score": "1-2",
-      "confidence": null,
-      "expected_goals_home": 1.4237378243549819,
-      "expected_goals_away": 2.0954490887143398,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 1346,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 2,
-            "31-45": 2,
-            "46-60": 6,
-            "61-75": null,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 17,
-          "against": {
-            "0-15": 6,
-            "16-30": 4,
-            "31-45": 5,
-            "46-60": 5,
-            "61-75": 5,
-            "76-90": 10,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 34
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 49,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 7,
-            "16-30": 3,
-            "31-45": 2,
-            "46-60": 5,
-            "61-75": 7,
-            "76-90": 9,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 30,
-          "against": {
-            "0-15": 2,
-            "16-30": 4,
-            "31-45": 4,
-            "46-60": 8,
-            "61-75": 3,
-            "76-90": 5,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 29
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1482.2976456063573,
-      "elo_away": 1572.2192657408204,
-      "opponent_elo_home": 1531.2107892456213,
-      "opponent_elo_away": 1590.1192297833852,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.222200473999725,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.3133672423696726,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1575588",
-      "api_fixture_id": 1575588,
+      "match_id": "af:1575574",
+      "api_fixture_id": 1575574,
       "api_league_id": 94,
       "scope_active": true,
       "fixture_source": "API-Football",
       "league": "Portugal · Primeira Liga",
-      "home_team": "Santa Clara",
-      "away_team": "Estrela",
-      "kickoff": "2026-12-27T15:30:00Z",
+      "home_team": "SC Braga",
+      "away_team": "Academico Viseu",
+      "kickoff": "2026-12-22T18:45:00Z",
       "priority": true,
       "market": {},
       "iddaa_odds": {},
@@ -2266,545 +3788,60 @@
       "history_source": "API-Football",
       "history_tier": 1,
       "history_home": {
-        "team": "Santa Clara",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 2,
-        "draws": 4,
-        "losses": 2,
-        "gf_avg": 1.3804347826086956,
-        "ga_avg": 1.2391304347826086,
-        "over_rate": 0.5978260869565217,
-        "btts_rate": 0.7282608695652174,
-        "fh_rate": 0.05434782608695652,
-        "sh_rate": 0.391304347826087,
-        "form": "B B M M B G G B",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Estrela",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 1,
-        "draws": 3,
-        "losses": 3,
-        "gf_avg": 1.5862068965517242,
-        "ga_avg": 2.0229885057471266,
-        "over_rate": 0.6781609195402298,
-        "btts_rate": 0.8620689655172413,
-        "fh_rate": 0.6206896551724138,
-        "sh_rate": 0.6781609195402298,
-        "form": "M B M M B G B",
-        "recent": []
-      },
-      "home_win": 0.5954875953270331,
-      "draw": 0.2076220057237276,
-      "away_win": 0.19689039894923943,
-      "over_2_5": 0.605607274543676,
-      "first_half_btts": 0.19514936960809434,
-      "second_half_btts": 0.3029113452260187,
-      "btts": 0.5660058840209865,
-      "expected_total_goals": 3.159938060328316,
-      "total_goals": {
-        "0-1": 0.1842627513364457,
-        "2-3": 0.42709200917715484,
-        "4-5": 0.2821906700316494,
-        "6+": 0.10645456945475004
-      },
-      "predicted_score": "2-1",
-      "confidence": null,
-      "expected_goals_home": 2.072888600962763,
-      "expected_goals_away": 1.087049459365553,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 94,
-          "season": 2026,
-          "team_id": 227,
-          "matches": 15,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 4,
-            "31-45": 3,
-            "46-60": 3,
-            "61-75": 1,
-            "76-90": 6,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 21,
-          "against": {
-            "0-15": null,
-            "16-30": 1,
-            "31-45": 4,
-            "46-60": 3,
-            "61-75": 4,
-            "76-90": 3,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 13
-        },
-        "away": {
-          "league_id": 94,
-          "season": 2026,
-          "team_id": 15130,
-          "matches": 15,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 0,
-            "16-30": 2,
-            "31-45": 4,
-            "46-60": 7,
-            "61-75": 7,
-            "76-90": 2,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "for_total": 22,
-          "against": {
-            "0-15": 5,
-            "16-30": 4,
-            "31-45": 3,
-            "46-60": 6,
-            "61-75": 2,
-            "76-90": 7,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 27
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1525.4622414625092,
-      "elo_away": 1418.5749177289986,
-      "opponent_elo_home": 1559.2811259652394,
-      "opponent_elo_away": 1512.125410880703,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.19514936960809434,
-            "threshold": 0.2,
-            "yes": false
-          },
-          "second_half_btts": {
-            "probability": 0.3029113452260187,
-            "threshold": 0.31,
-            "yes": false
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557534",
-      "api_fixture_id": 1557534,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Manchester United",
-      "away_team": "Nottingham Forest",
-      "kickoff": "2026-12-27T16:30:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Manchester United",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 2,
-        "draws": 2,
-        "losses": 3,
-        "gf_avg": 1.8505747126436782,
-        "ga_avg": 2.3908045977011496,
-        "over_rate": 0.7931034482758621,
-        "btts_rate": 0.5862068965517241,
-        "fh_rate": 0.2413793103448276,
-        "sh_rate": 0.3563218390804598,
-        "form": "G M B M B M G",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Nottingham Forest",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 1,
-        "draws": 4,
-        "losses": 3,
-        "gf_avg": 1.065217391304348,
-        "ga_avg": 1.7282608695652173,
-        "over_rate": 0.43478260869565216,
-        "btts_rate": 0.717391304347826,
-        "fh_rate": 0.5869565217391305,
-        "sh_rate": 0.34782608695652173,
-        "form": "B B M M B M G B",
-        "recent": []
-      },
-      "home_win": 0.4230058844019688,
-      "draw": 0.22415770563838908,
-      "away_win": 0.35283640995964194,
-      "over_2_5": 0.6477677863039398,
-      "first_half_btts": 0.22076270286084257,
-      "second_half_btts": 0.3458296947817835,
-      "btts": 0.6464791792106372,
-      "expected_total_goals": 3.3713725928845495,
-      "total_goals": {
-        "0-1": 0.1576087036223395,
-        "2-3": 0.4082455960213463,
-        "4-5": 0.30259434729464146,
-        "6+": 0.13155135306167276
-      },
-      "predicted_score": "1-1",
-      "confidence": null,
-      "expected_goals_home": 1.7722206774724942,
-      "expected_goals_away": 1.599151915412055,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 33,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 2,
-            "31-45": 4,
-            "46-60": 2,
-            "61-75": 4,
-            "76-90": 7,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "for_total": 21,
-          "against": {
-            "0-15": 5,
-            "16-30": 4,
-            "31-45": 6,
-            "46-60": 9,
-            "61-75": 3,
-            "76-90": 8,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 35
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 65,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 4,
-            "16-30": 3,
-            "31-45": 3,
-            "46-60": 4,
-            "61-75": 3,
-            "76-90": 1,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 17,
-          "against": {
-            "0-15": 1,
-            "16-30": 1,
-            "31-45": 5,
-            "46-60": 5,
-            "61-75": 3,
-            "76-90": 5,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 21
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1558.9833964166028,
-      "elo_away": 1557.1731176466235,
-      "opponent_elo_home": 1568.8237913118278,
-      "opponent_elo_away": 1565.664287211394,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.22076270286084257,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.3458296947817835,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1557529",
-      "api_fixture_id": 1557529,
-      "api_league_id": 39,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "England · Premier League",
-      "home_team": "Crystal Palace",
-      "away_team": "Arsenal",
-      "kickoff": "2026-12-27T19:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Crystal Palace",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 2,
-        "draws": 0,
-        "losses": 5,
-        "gf_avg": 1.5977011494252873,
-        "ga_avg": 2.2528735632183907,
-        "over_rate": 0.8620689655172413,
-        "btts_rate": 0.8620689655172413,
-        "fh_rate": 0.20689655172413793,
-        "sh_rate": 0.7471264367816092,
-        "form": "G M M M G M M",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Arsenal",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 4,
-        "draws": 3,
-        "losses": 1,
-        "gf_avg": 1.141304347826087,
-        "ga_avg": 0.9565217391304348,
-        "over_rate": 0.2391304347826087,
-        "btts_rate": 0.5434782608695652,
-        "fh_rate": 0.0,
-        "sh_rate": 0.15217391304347827,
-        "form": "B B B G G M G G",
-        "recent": []
-      },
-      "home_win": 0.11477223404903387,
-      "draw": 0.16229343808761265,
-      "away_win": 0.7229343278633534,
-      "over_2_5": 0.6534631820288737,
-      "first_half_btts": 0.23139839163063686,
-      "second_half_btts": 0.3241724326997355,
-      "btts": 0.5267685306198294,
-      "expected_total_goals": 3.402740188565395,
-      "total_goals": {
-        "0-1": 0.15469916780017345,
-        "2-3": 0.40435472145770784,
-        "4-5": 0.30512991073209456,
-        "6+": 0.1358162000100242
-      },
-      "predicted_score": "0-2",
-      "confidence": null,
-      "expected_goals_home": 0.8792299375414953,
-      "expected_goals_away": 2.5235102510239,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 52,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 4,
-            "16-30": 1,
-            "31-45": 8,
-            "46-60": 4,
-            "61-75": 1,
-            "76-90": 5,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 22,
-          "against": {
-            "0-15": 5,
-            "16-30": 4,
-            "31-45": 5,
-            "46-60": 10,
-            "61-75": 1,
-            "76-90": 12,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 38
-        },
-        "away": {
-          "league_id": 39,
-          "season": 2026,
-          "team_id": 42,
-          "matches": 16,
-          "as_of": "2026-12-22T06:53:39.730875+00:00",
-          "for": {
-            "0-15": 4,
-            "16-30": 4,
-            "31-45": 3,
-            "46-60": 8,
-            "61-75": 6,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 28,
-          "against": {
-            "0-15": 1,
-            "16-30": 0,
-            "31-45": 6,
-            "46-60": 5,
-            "61-75": 1,
-            "76-90": 1,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 14
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1511.4967690850424,
-      "elo_away": 1775.8000687701035,
-      "opponent_elo_home": 1567.1155012061631,
-      "opponent_elo_away": 1566.9581159303018,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.23139839163063686,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.3241724326997355,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1575586",
-      "api_fixture_id": 1575586,
-      "api_league_id": 94,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "Portugal · Primeira Liga",
-      "home_team": "Maritimo",
-      "away_team": "SC Braga",
-      "kickoff": "2026-12-28T18:00:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "Maritimo",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 1,
-        "draws": 1,
-        "losses": 5,
-        "gf_avg": 0.8160919540229885,
-        "ga_avg": 1.9540229885057472,
-        "over_rate": 0.7586206896551724,
-        "btts_rate": 0.6436781609195402,
-        "fh_rate": 0.13793103448275862,
-        "sh_rate": 0.41379310344827586,
-        "form": "M M M M M B G",
-        "recent": []
-      },
-      "history_away": {
         "team": "SC Braga",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 2,
-        "draws": 3,
-        "losses": 3,
-        "gf_avg": 1.108695652173913,
-        "ga_avg": 1.315217391304348,
-        "over_rate": 0.43478260869565216,
-        "btts_rate": 0.6086956521739131,
-        "fh_rate": 0.14130434782608695,
-        "sh_rate": 0.2717391304347826,
-        "form": "M B G M B M G B",
+        "matches": 6,
+        "half_matches": 6,
+        "wins": 4,
+        "draws": 0,
+        "losses": 2,
+        "gf_avg": 1.9,
+        "ga_avg": 1.3,
+        "over_rate": 0.775,
+        "btts_rate": 0.575,
+        "fh_rate": 0.25,
+        "sh_rate": 0.25,
+        "form": "G G M M G G",
         "recent": []
       },
-      "home_win": 0.19974452725841554,
-      "draw": 0.22157104641603442,
-      "away_win": 0.5786844263255497,
-      "over_2_5": 0.5498607358147151,
-      "first_half_btts": 0.183889004862741,
-      "second_half_btts": 0.324274323635827,
-      "btts": 0.5256863282638351,
-      "expected_total_goals": 2.9021872504252286,
-      "total_goals": {
-        "0-1": 0.22178989454169717,
-        "2-3": 0.4458264102122978,
-        "4-5": 0.25298417839887327,
-        "6+": 0.07939951684713155
+      "history_away": {
+        "team": "Academico Viseu",
+        "matches": 7,
+        "half_matches": 7,
+        "wins": 3,
+        "draws": 2,
+        "losses": 2,
+        "gf_avg": 1.2873563218390804,
+        "ga_avg": 1.3793103448275863,
+        "over_rate": 0.5632183908045977,
+        "btts_rate": 0.5632183908045977,
+        "fh_rate": 0.0,
+        "sh_rate": 0.47126436781609193,
+        "form": "M M G G G B B",
+        "recent": []
       },
-      "predicted_score": "0-1",
+      "home_win": 0.5392418530549659,
+      "draw": 0.22659321624191353,
+      "away_win": 0.23416493070312072,
+      "over_2_5": 0.5671324596596333,
+      "first_half_btts": 0.20271738635778128,
+      "second_half_btts": 0.2986744423565746,
+      "btts": 0.5565565664832117,
+      "expected_total_goals": 2.9796076902242103,
+      "total_goals": {
+        "0-1": 0.2097324850280607,
+        "2-3": 0.44099847376221524,
+        "4-5": 0.2622326084821029,
+        "6+": 0.08703643272762131
+      },
+      "predicted_score": "1-1",
       "confidence": null,
-      "expected_goals_home": 1.0022814054340923,
-      "expected_goals_away": 1.8999058449911363,
+      "expected_goals_home": 1.8516173400553366,
+      "expected_goals_away": 1.1279903501688737,
       "h2h_count": 0,
-      "sample_coverage": 0.7,
+      "sample_coverage": 0.6,
       "sample_warning": null,
       "goal_minutes": {
         "home": {
-          "league_id": 94,
-          "season": 2026,
-          "team_id": 214,
-          "matches": 14,
-          "as_of": "2026-12-22T12:40:40.088651+00:00",
-          "for": {
-            "0-15": 0,
-            "16-30": 4,
-            "31-45": 1,
-            "46-60": 2,
-            "61-75": 2,
-            "76-90": 4,
-            "91-105": 1,
-            "106-120": 0
-          },
-          "for_total": 14,
-          "against": {
-            "0-15": 3,
-            "16-30": 5,
-            "31-45": 6,
-            "46-60": 8,
-            "61-75": 1,
-            "76-90": 6,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "against_total": 29
-        },
-        "away": {
           "league_id": 94,
           "season": 2026,
           "team_id": 217,
@@ -2832,336 +3869,102 @@
             "106-120": 0
           },
           "against_total": 17
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1442.4695880627673,
-      "elo_away": 1604.4906171059333,
-      "opponent_elo_home": 1533.2856570355095,
-      "opponent_elo_away": 1505.463186062058,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.183889004862741,
-            "threshold": 0.2,
-            "yes": false
-          },
-          "second_half_btts": {
-            "probability": 0.324274323635827,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1575585",
-      "api_fixture_id": 1575585,
-      "api_league_id": 94,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "Portugal · Primeira Liga",
-      "home_team": "GIL Vicente",
-      "away_team": "Arouca",
-      "kickoff": "2026-12-28T18:45:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "GIL Vicente",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 3,
-        "draws": 2,
-        "losses": 3,
-        "gf_avg": 1.0108695652173914,
-        "ga_avg": 1.3695652173913044,
-        "over_rate": 0.391304347826087,
-        "btts_rate": 0.2826086956521739,
-        "fh_rate": 0.0,
-        "sh_rate": 0.17391304347826086,
-        "form": "M G B M B M G G",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Arouca",
-        "matches": 8,
-        "half_matches": 8,
-        "wins": 2,
-        "draws": 3,
-        "losses": 3,
-        "gf_avg": 0.967391304347826,
-        "ga_avg": 1.2608695652173914,
-        "over_rate": 0.2826086956521739,
-        "btts_rate": 0.5,
-        "fh_rate": 0.17391304347826086,
-        "sh_rate": 0.17391304347826086,
-        "form": "B M M G B B M G",
-        "recent": []
-      },
-      "home_win": 0.37482246981754236,
-      "draw": 0.26050331394772724,
-      "away_win": 0.36467421623473034,
-      "over_2_5": 0.48812263047948495,
-      "first_half_btts": 0.20545807945692593,
-      "second_half_btts": 0.3117660271619758,
-      "btts": 0.5234796868990915,
-      "expected_total_goals": 2.6385795827212553,
-      "total_goals": {
-        "0-1": 0.26676090683029974,
-        "2-3": 0.4582289095718296,
-        "4-5": 0.21893306342065294,
-        "6+": 0.056077120177217755
-      },
-      "predicted_score": "1-1",
-      "confidence": null,
-      "expected_goals_home": 1.330466505568087,
-      "expected_goals_away": 1.3081130771531684,
-      "h2h_count": 0,
-      "sample_coverage": 0.8,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 94,
-          "season": 2026,
-          "team_id": 762,
-          "matches": 15,
-          "as_of": "2026-12-22T12:40:40.088651+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 3,
-            "31-45": 1,
-            "46-60": 3,
-            "61-75": 2,
-            "76-90": 3,
-            "91-105": 1,
-            "106-120": 0
-          },
-          "for_total": 15,
-          "against": {
-            "0-15": 1,
-            "16-30": 1,
-            "31-45": 2,
-            "46-60": 2,
-            "61-75": 4,
-            "76-90": 3,
-            "91-105": 1,
-            "106-120": 0
-          },
-          "against_total": 14
         },
         "away": {
           "league_id": 94,
           "season": 2026,
-          "team_id": 240,
-          "matches": 15,
-          "as_of": "2026-12-22T12:40:40.088651+00:00",
-          "for": {
-            "0-15": 2,
-            "16-30": 4,
-            "31-45": 2,
-            "46-60": 3,
-            "61-75": null,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "for_total": 17,
-          "against": {
-            "0-15": 2,
-            "16-30": 5,
-            "31-45": 2,
-            "46-60": null,
-            "61-75": 2,
-            "76-90": 4,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 13
-        }
-      },
-      "model_version": "Adaptive Football Model V6",
-      "elo_home": 1517.2599597936326,
-      "elo_away": 1508.200947758188,
-      "opponent_elo_home": 1508.3719249143892,
-      "opponent_elo_away": 1551.538157188675,
-      "half_ml": {
-        "version": "Adaptive Football Model V6",
-        "halves": {
-          "first_half_btts": {
-            "probability": 0.20545807945692593,
-            "threshold": 0.2,
-            "yes": true
-          },
-          "second_half_btts": {
-            "probability": 0.3117660271619758,
-            "threshold": 0.31,
-            "yes": true
-          }
-        },
-        "pressure_features": true
-      }
-    },
-    {
-      "match_id": "af:1575584",
-      "api_fixture_id": 1575584,
-      "api_league_id": 94,
-      "scope_active": true,
-      "fixture_source": "API-Football",
-      "league": "Portugal · Primeira Liga",
-      "home_team": "FC Porto",
-      "away_team": "Nacional",
-      "kickoff": "2026-12-28T20:45:00Z",
-      "priority": true,
-      "market": {},
-      "iddaa_odds": {},
-      "model_status": "ready",
-      "model_label": "Lig Bayes · Dixon-Coles · Elo",
-      "history_source": "API-Football",
-      "history_tier": 1,
-      "history_home": {
-        "team": "FC Porto",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 7,
-        "draws": 0,
-        "losses": 0,
-        "gf_avg": 2.689655172413793,
-        "ga_avg": 0.7126436781609196,
-        "over_rate": 0.6436781609195402,
-        "btts_rate": 0.4827586206896552,
-        "fh_rate": 0.3448275862068966,
-        "sh_rate": 0.367816091954023,
-        "form": "G G G G G G G",
-        "recent": []
-      },
-      "history_away": {
-        "team": "Nacional",
-        "matches": 7,
-        "half_matches": 7,
-        "wins": 2,
-        "draws": 1,
-        "losses": 4,
-        "gf_avg": 1.0344827586206897,
-        "ga_avg": 1.2413793103448276,
-        "over_rate": 0.40229885057471265,
-        "btts_rate": 0.40229885057471265,
-        "fh_rate": 0.21839080459770116,
-        "sh_rate": 0.3218390804597701,
-        "form": "G G M M M M B",
-        "recent": []
-      },
-      "home_win": 0.8533026753337076,
-      "draw": 0.1010474883786518,
-      "away_win": 0.04564983628764074,
-      "over_2_5": 0.7043011002832343,
-      "first_half_btts": 0.1962258589042099,
-      "second_half_btts": 0.28746032042058123,
-      "btts": 0.41786057991155673,
-      "expected_total_goals": 3.6909651675066923,
-      "total_goals": {
-        "0-1": 0.12562303500567645,
-        "2-3": 0.3735179498329051,
-        "4-5": 0.3259226809373734,
-        "6+": 0.17493633422404511
-      },
-      "predicted_score": "3-0",
-      "confidence": null,
-      "expected_goals_home": 3.102150742320674,
-      "expected_goals_away": 0.5888144251860183,
-      "h2h_count": 0,
-      "sample_coverage": 0.7,
-      "sample_warning": null,
-      "goal_minutes": {
-        "home": {
-          "league_id": 94,
-          "season": 2026,
-          "team_id": 212,
-          "matches": 15,
+          "team_id": 238,
+          "matches": 14,
           "as_of": "2026-12-22T06:53:39.730875+00:00",
           "for": {
-            "0-15": 6,
-            "16-30": 3,
-            "31-45": 8,
-            "46-60": 7,
-            "61-75": 7,
-            "76-90": 7,
-            "91-105": 0,
-            "106-120": 0
-          },
-          "for_total": 38,
-          "against": {
-            "0-15": 0,
+            "0-15": 2,
             "16-30": 4,
             "31-45": 1,
-            "46-60": 3,
-            "61-75": 1,
-            "76-90": 3,
-            "91-105": 0,
-            "106-120": 0
+            "46-60": 2,
+            "61-75": 4,
+            "76-90": 6,
+            "91-105": null,
+            "106-120": null
           },
-          "against_total": 12
-        },
-        "away": {
-          "league_id": 94,
-          "season": 2026,
-          "team_id": 225,
-          "matches": 15,
-          "as_of": "2026-12-22T12:40:40.088651+00:00",
-          "for": {
-            "0-15": 1,
-            "16-30": 1,
-            "31-45": 5,
+          "for_total": 18,
+          "against": {
+            "0-15": 3,
+            "16-30": 2,
+            "31-45": 4,
             "46-60": 2,
             "61-75": 4,
             "76-90": 3,
             "91-105": null,
             "106-120": null
           },
-          "for_total": 15,
-          "against": {
-            "0-15": 5,
-            "16-30": 3,
-            "31-45": 7,
-            "46-60": 3,
-            "61-75": 3,
-            "76-90": 3,
-            "91-105": null,
-            "106-120": null
-          },
-          "against_total": 25
+          "against_total": 19
         }
       },
       "model_version": "Adaptive Football Model V6",
-      "elo_home": 1751.3728303318003,
-      "elo_away": 1434.1964668721628,
-      "opponent_elo_home": 1513.7453833939735,
-      "opponent_elo_away": 1513.744051459388,
+      "elo_home": 1604.4906171059333,
+      "elo_away": 1512.4872596069454,
+      "opponent_elo_home": 1510.6214984164824,
+      "opponent_elo_away": 1545.9144002602643,
       "half_ml": {
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1962258589042099,
+            "probability": 0.20271738635778128,
             "threshold": 0.2,
-            "yes": false
+            "yes": true
           },
           "second_half_btts": {
-            "probability": 0.28746032042058123,
+            "probability": 0.2986744423565746,
             "threshold": 0.31,
             "yes": false
           }
         },
         "pressure_features": true
+      },
+      "settlement": {
+        "status": "finished",
+        "source": "API-Football",
+        "score": "3-2",
+        "half_score": "1-0",
+        "checks": {
+          "result": {
+            "prediction": "1",
+            "actual": "1",
+            "correct": true
+          },
+          "over_2_5": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "first_half_btts": {
+            "prediction": true,
+            "actual": false,
+            "correct": false
+          },
+          "second_half_btts": {
+            "prediction": false,
+            "actual": true,
+            "correct": false
+          },
+          "btts": {
+            "prediction": true,
+            "actual": true,
+            "correct": true
+          },
+          "total_goals": {
+            "prediction": "2-3",
+            "actual": "4-5",
+            "correct": false
+          },
+          "score": {
+            "prediction": "1-1",
+            "actual": "3-2",
+            "correct": false
+          }
+        }
       }
-    }
-  ],
-  "archive": [
+    },
     {
       "match_id": "af:1575576",
       "api_fixture_id": 1575576,
