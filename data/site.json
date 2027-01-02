@@ -1,7 +1,7 @@
 {
   "mode": "live",
   "source": "iddaa.com + API-Football",
-  "generated_at": "2027-01-01T23:57:57.610677+00:00",
+  "generated_at": "2027-01-02T06:54:27.810272+00:00",
   "model": "adaptive-football-v6",
   "model_transitions": [
     {
@@ -414,10 +414,10 @@
           "first_half_btts": {
             "V5": {
               "n": 1348,
-              "log_loss": 0.5119075509923207,
-              "brier": 0.16442560196235775,
+              "log_loss": 0.5119118094401321,
+              "brier": 0.16442681275781848,
               "accuracy": 0.7455489614243324,
-              "ap": 0.2300834281985099,
+              "ap": 0.23005574244231747,
               "precision": 0.2708333333333333,
               "recall": 0.1407942238267148
             },
@@ -432,19 +432,19 @@
             },
             "LightGBM": {
               "n": 1348,
-              "log_loss": 0.5071467493507241,
-              "brier": 0.16302135466890424,
-              "accuracy": 0.7054896142433235,
-              "ap": 0.2205758799398001,
-              "precision": 0.20297029702970298,
+              "log_loss": 0.5071363039804299,
+              "brier": 0.16301781904602586,
+              "accuracy": 0.7062314540059347,
+              "ap": 0.2206888258814107,
+              "precision": 0.20398009950248755,
               "recall": 0.148014440433213
             },
             "CatBoost": {
               "n": 1348,
-              "log_loss": 0.5066631608363218,
-              "brier": 0.16286559896260458,
+              "log_loss": 0.5066477015742571,
+              "brier": 0.16285954858785287,
               "accuracy": 0.5934718100890207,
-              "ap": 0.23353145016660376,
+              "ap": 0.23371642382386756,
               "precision": 0.23892100192678228,
               "recall": 0.44765342960288806
             }
@@ -452,10 +452,10 @@
           "second_half_btts": {
             "V5": {
               "n": 1348,
-              "log_loss": 0.6134034895331187,
-              "brier": 0.2110004012673783,
+              "log_loss": 0.6134034125578394,
+              "brier": 0.21100110469412886,
               "accuracy": 0.6038575667655787,
-              "ap": 0.3253032966800362,
+              "ap": 0.3252488266221374,
               "precision": 0.32887700534759357,
               "recall": 0.30295566502463056
             },
@@ -479,10 +479,10 @@
             },
             "CatBoost": {
               "n": 1348,
-              "log_loss": 0.6127644980338318,
-              "brier": 0.210816152263476,
+              "log_loss": 0.612757529394119,
+              "brier": 0.2108127038024641,
               "accuracy": 0.4814540059347181,
-              "ap": 0.3313566494499281,
+              "ap": 0.33151107290994014,
               "precision": 0.3038821954484605,
               "recall": 0.5591133004926109
             }
@@ -584,10 +584,10 @@
       "first_half_btts": {
         "V5": {
           "n": 3499,
-          "log_loss": 0.5052858847198972,
-          "brier": 0.16148709883818174,
+          "log_loss": 0.5052875252993915,
+          "brier": 0.16148756530067992,
           "accuracy": 0.697342097742212,
-          "ap": 0.22243560264879564,
+          "ap": 0.22242492420861687,
           "precision": 0.23816568047337278,
           "recall": 0.22836879432624113
         },
@@ -602,19 +602,19 @@
         },
         "LightGBM": {
           "n": 3499,
-          "log_loss": 0.5020254424597743,
-          "brier": 0.1607528760808197,
-          "accuracy": 0.6567590740211489,
-          "ap": 0.21341390154840764,
-          "precision": 0.20892018779342722,
+          "log_loss": 0.5020214183502697,
+          "brier": 0.16075151397174853,
+          "accuracy": 0.6570448699628465,
+          "ap": 0.21347490480642273,
+          "precision": 0.209165687426557,
           "recall": 0.2524822695035461
         },
         "CatBoost": {
           "n": 3499,
-          "log_loss": 0.5007939535543969,
-          "brier": 0.16029674055417487,
+          "log_loss": 0.5007879978284001,
+          "brier": 0.16029440962957778,
           "accuracy": 0.5807373535295799,
-          "ap": 0.23241400620253672,
+          "ap": 0.23250450384600882,
           "precision": 0.22589928057553957,
           "recall": 0.4453900709219858
         }
@@ -622,10 +622,10 @@
       "second_half_btts": {
         "V5": {
           "n": 3499,
-          "log_loss": 0.6066812379091726,
-          "brier": 0.2076630752659094,
+          "log_loss": 0.6066812082542206,
+          "brier": 0.20766334626312571,
           "accuracy": 0.5995998856816234,
-          "ap": 0.31537347347868716,
+          "ap": 0.3153433897681799,
           "precision": 0.32196969696969696,
           "recall": 0.33170731707317075
         },
@@ -649,10 +649,10 @@
         },
         "CatBoost": {
           "n": 3499,
-          "log_loss": 0.6038101912907144,
-          "brier": 0.20675506669250485,
+          "log_loss": 0.603807506601851,
+          "brier": 0.20675373816279805,
           "accuracy": 0.5707344955701629,
-          "ap": 0.31910171954659083,
+          "ap": 0.31916176491193476,
           "precision": 0.31116389548693585,
           "recall": 0.38341463414634147
         }
@@ -680,7 +680,7 @@
       "first_half_matches": 0,
       "second_half_matches": 0,
       "cached_matches": 9629,
-      "requests": 41,
+      "requests": 40,
       "persistent_cache": true,
       "metric_coverage": {
         "full": {
@@ -693,7 +693,7 @@
           "attacks": 0,
           "dangerous_attacks": 0,
           "passes": 9278,
-          "pass_pct": 8502,
+          "pass_pct": 8503,
           "red_cards": 2741
         },
         "first": {
@@ -738,8 +738,8 @@
     "matches": 65,
     "leagues": 7,
     "over_2_5_avg": 0.5996334216771053,
-    "first_half_btts_avg": 0.20494677867777852,
-    "second_half_btts_avg": 0.34960901100548236,
+    "first_half_btts_avg": 0.2049377069224971,
+    "second_half_btts_avg": 0.3497254130735029,
     "horizon_hours": 168
   },
   "matches": [
@@ -796,8 +796,8 @@
       "draw": 0.2786518377731784,
       "away_win": 0.28025899929765585,
       "over_2_5": 0.4034490376654749,
-      "first_half_btts": 0.19562061429544855,
-      "second_half_btts": 0.3177951819886047,
+      "first_half_btts": 0.19558539257800045,
+      "second_half_btts": 0.3178307593841425,
       "btts": 0.44698285521696335,
       "expected_total_goals": 2.3022012147278974,
       "total_goals": {
@@ -819,7 +819,7 @@
           "season": 2026,
           "team_id": 490,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -848,7 +848,7 @@
           "season": 2026,
           "team_id": 495,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 5,
@@ -882,12 +882,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19562061429544855,
+            "probability": 0.19558539257800045,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3177951819886047,
+            "probability": 0.3178307593841425,
             "threshold": 0.3,
             "yes": true
           }
@@ -948,8 +948,8 @@
       "draw": 0.1909598308513657,
       "away_win": 0.1583629154834634,
       "over_2_5": 0.6179812814761843,
-      "first_half_btts": 0.19097396032872738,
-      "second_half_btts": 0.346776555143822,
+      "first_half_btts": 0.19092701705735235,
+      "second_half_btts": 0.34688491064356797,
       "btts": 0.5462650045818848,
       "expected_total_goals": 3.2222414976689273,
       "total_goals": {
@@ -971,7 +971,7 @@
           "season": 2026,
           "team_id": 51,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 4,
@@ -1000,7 +1000,7 @@
           "season": 2026,
           "team_id": 33,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 2,
@@ -1034,12 +1034,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19097396032872738,
+            "probability": 0.19092701705735235,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.346776555143822,
+            "probability": 0.34688491064356797,
             "threshold": 0.3,
             "yes": true
           }
@@ -1100,8 +1100,8 @@
       "draw": 0.2061107881263151,
       "away_win": 0.5896168099278442,
       "over_2_5": 0.6221435290486955,
-      "first_half_btts": 0.2135285388548135,
-      "second_half_btts": 0.3868820660486614,
+      "first_half_btts": 0.21354059166321293,
+      "second_half_btts": 0.3870940968840362,
       "btts": 0.5825631660026593,
       "expected_total_goals": 3.2425988723106745,
       "total_goals": {
@@ -1186,12 +1186,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2135285388548135,
+            "probability": 0.21354059166321293,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3868820660486614,
+            "probability": 0.3870940968840362,
             "threshold": 0.3,
             "yes": true
           }
@@ -1252,8 +1252,8 @@
       "draw": 0.1600430733561641,
       "away_win": 0.7059396001894054,
       "over_2_5": 0.7125327112306012,
-      "first_half_btts": 0.20121167517244584,
-      "second_half_btts": 0.3789003525018377,
+      "first_half_btts": 0.2011908673358835,
+      "second_half_btts": 0.37909159562088807,
       "btts": 0.5978443031221685,
       "expected_total_goals": 3.7406239153487637,
       "total_goals": {
@@ -1338,12 +1338,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20121167517244584,
+            "probability": 0.2011908673358835,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3789003525018377,
+            "probability": 0.37909159562088807,
             "threshold": 0.3,
             "yes": true
           }
@@ -1404,8 +1404,8 @@
       "draw": 0.23004842310150905,
       "away_win": 0.19700660761421662,
       "over_2_5": 0.512850001598913,
-      "first_half_btts": 0.1961795921527902,
-      "second_half_btts": 0.34600151461841233,
+      "first_half_btts": 0.19614579652431305,
+      "second_half_btts": 0.3461078934944374,
       "btts": 0.49586972951866337,
       "expected_total_goals": 2.742703307803031,
       "total_goals": {
@@ -1490,12 +1490,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1961795921527902,
+            "probability": 0.19614579652431305,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.34600151461841233,
+            "probability": 0.3461078934944374,
             "threshold": 0.3,
             "yes": true
           }
@@ -1556,8 +1556,8 @@
       "draw": 0.046698783427629904,
       "away_win": 0.01840607024906145,
       "over_2_5": 0.8527485059557707,
-      "first_half_btts": 0.20474646386594655,
-      "second_half_btts": 0.341838299223738,
+      "first_half_btts": 0.20473493559293485,
+      "second_half_btts": 0.34193408501019906,
       "btts": 0.4250063373606516,
       "expected_total_goals": 4.861498347403407,
       "total_goals": {
@@ -1579,7 +1579,7 @@
           "season": 2026,
           "team_id": 42,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 5,
@@ -1608,7 +1608,7 @@
           "season": 2026,
           "team_id": 57,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 1,
             "16-30": 6,
@@ -1642,12 +1642,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20474646386594655,
+            "probability": 0.20473493559293485,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.341838299223738,
+            "probability": 0.34193408501019906,
             "threshold": 0.3,
             "yes": true
           }
@@ -1708,8 +1708,8 @@
       "draw": 0.19810650020828643,
       "away_win": 0.20716799846607212,
       "over_2_5": 0.6624078077394979,
-      "first_half_btts": 0.2242712251854203,
-      "second_half_btts": 0.3768997581101514,
+      "first_half_btts": 0.22431306571969176,
+      "second_half_btts": 0.37708579844441725,
       "btts": 0.6152753727891612,
       "expected_total_goals": 3.451618779811124,
       "total_goals": {
@@ -1731,7 +1731,7 @@
           "season": 2026,
           "team_id": 55,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 3,
@@ -1760,7 +1760,7 @@
           "season": 2026,
           "team_id": 52,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 1,
@@ -1794,12 +1794,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2242712251854203,
+            "probability": 0.22431306571969176,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3768997581101514,
+            "probability": 0.37708579844441725,
             "threshold": 0.3,
             "yes": true
           }
@@ -1860,8 +1860,8 @@
       "draw": 0.1665865982135372,
       "away_win": 0.10445905190827579,
       "over_2_5": 0.6056905718678176,
-      "first_half_btts": 0.21282145392368287,
-      "second_half_btts": 0.3216692531525046,
+      "first_half_btts": 0.21283158142673683,
+      "second_half_btts": 0.3217144048354304,
       "btts": 0.47412039542419765,
       "expected_total_goals": 3.162655683431756,
       "total_goals": {
@@ -1883,7 +1883,7 @@
           "season": 2026,
           "team_id": 40,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 2,
@@ -1912,7 +1912,7 @@
           "season": 2026,
           "team_id": 1346,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 3,
@@ -1946,12 +1946,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21282145392368287,
+            "probability": 0.21283158142673683,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3216692531525046,
+            "probability": 0.3217144048354304,
             "threshold": 0.3,
             "yes": true
           }
@@ -2012,8 +2012,8 @@
       "draw": 0.24103510400883596,
       "away_win": 0.22716885305016848,
       "over_2_5": 0.5023023802215858,
-      "first_half_btts": 0.1856279650356141,
-      "second_half_btts": 0.33507213141823194,
+      "first_half_btts": 0.18556784072210475,
+      "second_half_btts": 0.33515079624982236,
       "btts": 0.5041788017963221,
       "expected_total_goals": 2.698205728984325,
       "total_goals": {
@@ -2035,7 +2035,7 @@
           "season": 2026,
           "team_id": 65,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 3,
@@ -2064,7 +2064,7 @@
           "season": 2026,
           "team_id": 36,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 5,
@@ -2098,12 +2098,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1856279650356141,
+            "probability": 0.18556784072210475,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.33507213141823194,
+            "probability": 0.33515079624982236,
             "threshold": 0.3,
             "yes": true
           }
@@ -2164,8 +2164,8 @@
       "draw": 0.2530622951769533,
       "away_win": 0.3968008156621968,
       "over_2_5": 0.5175002862630222,
-      "first_half_btts": 0.20073086959340403,
-      "second_half_btts": 0.3207046178032433,
+      "first_half_btts": 0.2007088093522736,
+      "second_half_btts": 0.32074738044915474,
       "btts": 0.5453975816546709,
       "expected_total_goals": 2.762320921927432,
       "total_goals": {
@@ -2187,7 +2187,7 @@
           "season": 2026,
           "team_id": 746,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 0,
@@ -2216,7 +2216,7 @@
           "season": 2026,
           "team_id": 64,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": null,
             "16-30": 5,
@@ -2250,12 +2250,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20073086959340403,
+            "probability": 0.2007088093522736,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3207046178032433,
+            "probability": 0.32074738044915474,
             "threshold": 0.3,
             "yes": true
           }
@@ -2316,8 +2316,8 @@
       "draw": 0.22604585960818713,
       "away_win": 0.45476042148689455,
       "over_2_5": 0.6280099858325979,
-      "first_half_btts": 0.2000395631666406,
-      "second_half_btts": 0.34275360169020985,
+      "first_half_btts": 0.20001570639094365,
+      "second_half_btts": 0.3428517127711667,
       "btts": 0.6268405140610387,
       "expected_total_goals": 3.2716305333085836,
       "total_goals": {
@@ -2402,12 +2402,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2000395631666406,
+            "probability": 0.20001570639094365,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.34275360169020985,
+            "probability": 0.3428517127711667,
             "threshold": 0.3,
             "yes": true
           }
@@ -2468,8 +2468,8 @@
       "draw": 0.24374627253798684,
       "away_win": 0.45993952312337333,
       "over_2_5": 0.5398347493581507,
-      "first_half_btts": 0.21109755183890583,
-      "second_half_btts": 0.3667192223895654,
+      "first_half_btts": 0.21110300452225703,
+      "second_half_btts": 0.36687885243063045,
       "btts": 0.5553491782473645,
       "expected_total_goals": 2.8588034568690572,
       "total_goals": {
@@ -2554,12 +2554,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21109755183890583,
+            "probability": 0.21110300452225703,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3667192223895654,
+            "probability": 0.36687885243063045,
             "threshold": 0.3,
             "yes": true
           }
@@ -2620,8 +2620,8 @@
       "draw": 0.17568398203597532,
       "away_win": 0.1597878602374096,
       "over_2_5": 0.6915086500334824,
-      "first_half_btts": 0.2463603560486198,
-      "second_half_btts": 0.3684020135748504,
+      "first_half_btts": 0.24646624935034842,
+      "second_half_btts": 0.368566000457199,
       "btts": 0.6053535687731543,
       "expected_total_goals": 3.614989752765399,
       "total_goals": {
@@ -2706,12 +2706,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2463603560486198,
+            "probability": 0.24646624935034842,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3684020135748504,
+            "probability": 0.368566000457199,
             "threshold": 0.3,
             "yes": true
           }
@@ -2772,8 +2772,8 @@
       "draw": 0.2376136012729494,
       "away_win": 0.4737722862596997,
       "over_2_5": 0.561671228074699,
-      "first_half_btts": 0.20601222065764394,
-      "second_half_btts": 0.3702222900507269,
+      "first_half_btts": 0.20600404559059246,
+      "second_half_btts": 0.3703909939021388,
       "btts": 0.570194593213383,
       "expected_total_goals": 2.9558854152090794,
       "total_goals": {
@@ -2795,7 +2795,7 @@
           "season": 2026,
           "team_id": 35,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 3,
@@ -2824,7 +2824,7 @@
           "season": 2026,
           "team_id": 66,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 7,
             "16-30": 6,
@@ -2858,12 +2858,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20601222065764394,
+            "probability": 0.20600404559059246,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3702222900507269,
+            "probability": 0.3703909939021388,
             "threshold": 0.3,
             "yes": true
           }
@@ -2924,8 +2924,8 @@
       "draw": 0.20825976910305702,
       "away_win": 0.22898508635008077,
       "over_2_5": 0.6423263961900723,
-      "first_half_btts": 0.22106146777289176,
-      "second_half_btts": 0.3548707954139788,
+      "first_half_btts": 0.22109430574595756,
+      "second_half_btts": 0.3549998724969589,
       "btts": 0.6108714562386987,
       "expected_total_goals": 3.3451076766841368,
       "total_goals": {
@@ -3010,12 +3010,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22106146777289176,
+            "probability": 0.22109430574595756,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3548707954139788,
+            "probability": 0.3549998724969589,
             "threshold": 0.3,
             "yes": true
           }
@@ -3076,8 +3076,8 @@
       "draw": 0.2103085501459106,
       "away_win": 0.6196548999885019,
       "over_2_5": 0.5546475164285473,
-      "first_half_btts": 0.1714433597060196,
-      "second_half_btts": 0.34699589294242594,
+      "first_half_btts": 0.1713499730950125,
+      "second_half_btts": 0.3471048080817991,
       "btts": 0.5081009117544872,
       "expected_total_goals": 2.9246696941366794,
       "total_goals": {
@@ -3099,7 +3099,7 @@
           "season": 2026,
           "team_id": 1579,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 1,
             "16-30": 4,
@@ -3128,7 +3128,7 @@
           "season": 2026,
           "team_id": 489,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 7,
             "16-30": 4,
@@ -3162,12 +3162,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1714433597060196,
+            "probability": 0.1713499730950125,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.34699589294242594,
+            "probability": 0.3471048080817991,
             "threshold": 0.3,
             "yes": true
           }
@@ -3228,8 +3228,8 @@
       "draw": 0.2183129695974757,
       "away_win": 0.22550388040914673,
       "over_2_5": 0.593720695695951,
-      "first_half_btts": 0.19643648243920145,
-      "second_half_btts": 0.3008849661052076,
+      "first_half_btts": 0.1964033433337789,
+      "second_half_btts": 0.30087944579231984,
       "btts": 0.5721724267227457,
       "expected_total_goals": 3.1042830777389723,
       "total_goals": {
@@ -3251,7 +3251,7 @@
           "season": 2026,
           "team_id": 97,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 0,
             "16-30": 1,
@@ -3280,7 +3280,7 @@
           "season": 2026,
           "team_id": 108,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 1,
             "16-30": 2,
@@ -3314,12 +3314,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19643648243920145,
+            "probability": 0.1964033433337789,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3008849661052076,
+            "probability": 0.30087944579231984,
             "threshold": 0.3,
             "yes": true
           }
@@ -3380,8 +3380,8 @@
       "draw": 0.21631537399535758,
       "away_win": 0.1714603273823069,
       "over_2_5": 0.5325070497649481,
-      "first_half_btts": 0.2086728591526545,
-      "second_half_btts": 0.3424707759744263,
+      "first_half_btts": 0.20867178339823447,
+      "second_half_btts": 0.34256816832197484,
       "btts": 0.4927139145281129,
       "expected_total_goals": 2.8271102682786573,
       "total_goals": {
@@ -3403,7 +3403,7 @@
           "season": 2026,
           "team_id": 91,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -3432,7 +3432,7 @@
           "season": 2026,
           "team_id": 84,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 1,
@@ -3466,12 +3466,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2086728591526545,
+            "probability": 0.20867178339823447,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3424707759744263,
+            "probability": 0.34256816832197484,
             "threshold": 0.3,
             "yes": true
           }
@@ -3532,8 +3532,8 @@
       "draw": 0.187387013876994,
       "away_win": 0.16141863122378022,
       "over_2_5": 0.6397907922446956,
-      "first_half_btts": 0.20566233911800533,
-      "second_half_btts": 0.3146706360387201,
+      "first_half_btts": 0.20565323557975632,
+      "second_half_btts": 0.31469853205751064,
       "btts": 0.5657871196684584,
       "expected_total_goals": 3.332460847876132,
       "total_goals": {
@@ -3555,7 +3555,7 @@
           "season": 2026,
           "team_id": 96,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 1,
@@ -3584,7 +3584,7 @@
           "season": 2026,
           "team_id": 77,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 1,
@@ -3618,12 +3618,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20566233911800533,
+            "probability": 0.20565323557975632,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3146706360387201,
+            "probability": 0.31469853205751064,
             "threshold": 0.3,
             "yes": true
           }
@@ -3684,8 +3684,8 @@
       "draw": 0.21507127441793233,
       "away_win": 0.43730196140392547,
       "over_2_5": 0.6895107071456108,
-      "first_half_btts": 0.18888343246663358,
-      "second_half_btts": 0.3498700023130909,
+      "first_half_btts": 0.18883129512832056,
+      "second_half_btts": 0.3499862607246922,
       "btts": 0.6779302299720289,
       "expected_total_goals": 3.602432495848041,
       "total_goals": {
@@ -3707,7 +3707,7 @@
           "season": 2026,
           "team_id": 110,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -3736,7 +3736,7 @@
           "season": 2026,
           "team_id": 94,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 4,
@@ -3770,12 +3770,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18888343246663358,
+            "probability": 0.18883129512832056,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3498700023130909,
+            "probability": 0.3499862607246922,
             "threshold": 0.3,
             "yes": true
           }
@@ -3836,8 +3836,8 @@
       "draw": 0.08193483070809943,
       "away_win": 0.8780583424327386,
       "over_2_5": 0.7840525677179017,
-      "first_half_btts": 0.21463500697068744,
-      "second_half_btts": 0.3321984683934839,
+      "first_half_btts": 0.21465008161364776,
+      "second_half_btts": 0.332269900506303,
       "btts": 0.4706430232000497,
       "expected_total_goals": 4.234869059507847,
       "total_goals": {
@@ -3859,7 +3859,7 @@
           "season": 2026,
           "team_id": 540,
           "matches": 17,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 3,
@@ -3888,7 +3888,7 @@
           "season": 2026,
           "team_id": 529,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 12,
             "16-30": 10,
@@ -3922,12 +3922,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21463500697068744,
+            "probability": 0.21465008161364776,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3321984683934839,
+            "probability": 0.332269900506303,
             "threshold": 0.3,
             "yes": true
           }
@@ -3947,19 +3947,19 @@
       "kickoff": "2027-01-02T20:30:00Z",
       "priority": true,
       "market": {
-        "home_win": 0.7119978056975672,
-        "draw": 0.17874421900357335,
-        "away_win": 0.10925797529885942,
-        "over_2_5": 0.5742857142857143,
-        "first_half_btts": 0.1855531668755916,
-        "second_half_btts": 0.2377905153035268
+        "home_win": 0.7065357685296173,
+        "draw": 0.17554584803302603,
+        "away_win": 0.1179183834373568,
+        "over_2_5": 0.6187845303867404,
+        "first_half_btts": 0.2101465633308396,
+        "second_half_btts": 0.2694676850498491
       },
       "iddaa_odds": {
-        "1": 1.2,
-        "X": 4.78,
-        "2": 7.82,
-        "over_2_5": 1.49,
-        "under_2_5": 2.01
+        "1": 1.21,
+        "X": 4.87,
+        "2": 7.25,
+        "over_2_5": 1.38,
+        "under_2_5": 2.24
       },
       "mbs": null,
       "model_status": "ready",
@@ -4002,8 +4002,8 @@
       "draw": 0.20236584083584946,
       "away_win": 0.1627650443770708,
       "over_2_5": 0.5760030505489924,
-      "first_half_btts": 0.18640236180321818,
-      "second_half_btts": 0.38509568104490977,
+      "first_half_btts": 0.1863441260265546,
+      "second_half_btts": 0.38530305583121865,
       "btts": 0.5181521854109845,
       "expected_total_goals": 3.02170842224295,
       "total_goals": {
@@ -4025,7 +4025,7 @@
           "season": 2026,
           "team_id": 228,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 5,
@@ -4054,7 +4054,7 @@
           "season": 2026,
           "team_id": 227,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -4088,12 +4088,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18640236180321818,
+            "probability": 0.1863441260265546,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.38509568104490977,
+            "probability": 0.38530305583121865,
             "threshold": 0.3,
             "yes": true
           }
@@ -4154,8 +4154,8 @@
       "draw": 0.11810850435441136,
       "away_win": 0.06971862858676696,
       "over_2_5": 0.7270457278982495,
-      "first_half_btts": 0.2368799255222976,
-      "second_half_btts": 0.33194421704624577,
+      "first_half_btts": 0.2369579059259063,
+      "second_half_btts": 0.3320150104098235,
       "btts": 0.5079008162517388,
       "expected_total_goals": 3.8331344175122295,
       "total_goals": {
@@ -4177,7 +4177,7 @@
           "season": 2026,
           "team_id": 505,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 7,
             "16-30": 7,
@@ -4206,7 +4206,7 @@
           "season": 2026,
           "team_id": 488,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 3,
@@ -4240,12 +4240,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2368799255222976,
+            "probability": 0.2369579059259063,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.33194421704624577,
+            "probability": 0.3320150104098235,
             "threshold": 0.3,
             "yes": true
           }
@@ -4306,8 +4306,8 @@
       "draw": 0.21710816561296203,
       "away_win": 0.216654372843952,
       "over_2_5": 0.5890609941585205,
-      "first_half_btts": 0.19296560911145527,
-      "second_half_btts": 0.36322790449813785,
+      "first_half_btts": 0.19292366050321072,
+      "second_half_btts": 0.3633785080767927,
       "btts": 0.5642251274776843,
       "expected_total_goals": 3.0822944371143928,
       "total_goals": {
@@ -4329,7 +4329,7 @@
           "season": 2026,
           "team_id": 533,
           "matches": 17,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 3,
@@ -4358,7 +4358,7 @@
           "season": 2026,
           "team_id": 536,
           "matches": 17,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 4,
@@ -4392,12 +4392,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19296560911145527,
+            "probability": 0.19292366050321072,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.36322790449813785,
+            "probability": 0.3633785080767927,
             "threshold": 0.3,
             "yes": true
           }
@@ -4458,8 +4458,8 @@
       "draw": 0.1453217271644305,
       "away_win": 0.07599756001818753,
       "over_2_5": 0.6140266053982085,
-      "first_half_btts": 0.18544570713924197,
-      "second_half_btts": 0.3076865708860681,
+      "first_half_btts": 0.18538513939332207,
+      "second_half_btts": 0.3076974367277433,
       "btts": 0.42899113876144374,
       "expected_total_goals": 3.2039222564765133,
       "total_goals": {
@@ -4481,7 +4481,7 @@
           "season": 2026,
           "team_id": 895,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 0,
             "16-30": 5,
@@ -4510,7 +4510,7 @@
           "season": 2026,
           "team_id": 867,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 1,
@@ -4544,12 +4544,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18544570713924197,
+            "probability": 0.18538513939332207,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3076865708860681,
+            "probability": 0.3076974367277433,
             "threshold": 0.3,
             "yes": true
           }
@@ -4610,8 +4610,8 @@
       "draw": 0.20220557961556165,
       "away_win": 0.607668885923976,
       "over_2_5": 0.6199601111114611,
-      "first_half_btts": 0.23605380938458034,
-      "second_half_btts": 0.3645277782835202,
+      "first_half_btts": 0.23612938616227305,
+      "second_half_btts": 0.36468174046518015,
       "btts": 0.5721175911365372,
       "expected_total_goals": 3.231815405171183,
       "total_goals": {
@@ -4633,7 +4633,7 @@
           "season": 2026,
           "team_id": 494,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 3,
@@ -4662,7 +4662,7 @@
           "season": 2026,
           "team_id": 499,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 4,
@@ -4696,12 +4696,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23605380938458034,
+            "probability": 0.23612938616227305,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3645277782835202,
+            "probability": 0.36468174046518015,
             "threshold": 0.3,
             "yes": true
           }
@@ -4762,8 +4762,8 @@
       "draw": 0.24937923919058105,
       "away_win": 0.43673982777008064,
       "over_2_5": 0.5238974394602943,
-      "first_half_btts": 0.19796504455825553,
-      "second_half_btts": 0.32002007510322583,
+      "first_half_btts": 0.19793582657218234,
+      "second_half_btts": 0.32006114440982536,
       "btts": 0.5464437754619408,
       "expected_total_goals": 2.789689568507941,
       "total_goals": {
@@ -4785,7 +4785,7 @@
           "season": 2026,
           "team_id": 1298,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 1,
@@ -4814,7 +4814,7 @@
           "season": 2026,
           "team_id": 80,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 4,
@@ -4848,12 +4848,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19796504455825553,
+            "probability": 0.19793582657218234,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.32002007510322583,
+            "probability": 0.32006114440982536,
             "threshold": 0.3,
             "yes": true
           }
@@ -4914,8 +4914,8 @@
       "draw": 0.23513442164791903,
       "away_win": 0.3809130824802635,
       "over_2_5": 0.5988303322631066,
-      "first_half_btts": 0.2503973430314746,
-      "second_half_btts": 0.3844994758225072,
+      "first_half_btts": 0.25051529567371583,
+      "second_half_btts": 0.38470529705371553,
       "btts": 0.6093050166802255,
       "expected_total_goals": 3.1283595502268557,
       "total_goals": {
@@ -4937,7 +4937,7 @@
           "season": 2026,
           "team_id": 49,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 8,
             "16-30": 3,
@@ -5000,12 +5000,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2503973430314746,
+            "probability": 0.25051529567371583,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3844994758225072,
+            "probability": 0.38470529705371553,
             "threshold": 0.3,
             "yes": true
           }
@@ -5066,8 +5066,8 @@
       "draw": 0.07128425503280741,
       "away_win": 0.026132715615208562,
       "over_2_5": 0.7516766765269219,
-      "first_half_btts": 0.20157770749686774,
-      "second_half_btts": 0.34160953578727704,
+      "first_half_btts": 0.20155785469507204,
+      "second_half_btts": 0.34170474073816925,
       "btts": 0.3682996668311199,
       "expected_total_goals": 3.999810251564762,
       "total_goals": {
@@ -5089,7 +5089,7 @@
           "season": 2026,
           "team_id": 541,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 8,
@@ -5118,7 +5118,7 @@
           "season": 2026,
           "team_id": 546,
           "matches": 17,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 0,
             "16-30": 1,
@@ -5152,12 +5152,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20157770749686774,
+            "probability": 0.20155785469507204,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.34160953578727704,
+            "probability": 0.34170474073816925,
             "threshold": 0.3,
             "yes": true
           }
@@ -5218,8 +5218,8 @@
       "draw": 0.24065061104683425,
       "away_win": 0.4242566956616457,
       "over_2_5": 0.5675975315352363,
-      "first_half_btts": 0.1851258078692645,
-      "second_half_btts": 0.2907051279504072,
+      "first_half_btts": 0.18506446277574065,
+      "second_half_btts": 0.2906754871357441,
       "btts": 0.5827294320059514,
       "expected_total_goals": 2.9827008606120495,
       "total_goals": {
@@ -5241,7 +5241,7 @@
           "season": 2026,
           "team_id": 215,
           "matches": 15,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 6,
@@ -5270,7 +5270,7 @@
           "season": 2026,
           "team_id": 238,
           "matches": 15,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -5304,12 +5304,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1851258078692645,
+            "probability": 0.18506446277574065,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2907051279504072,
+            "probability": 0.2906754871357441,
             "threshold": 0.3,
             "yes": false
           }
@@ -5370,8 +5370,8 @@
       "draw": 0.23554896364807082,
       "away_win": 0.23387427189583687,
       "over_2_5": 0.5299673768810677,
-      "first_half_btts": 0.19559238811682422,
-      "second_half_btts": 0.3368750259124969,
+      "first_half_btts": 0.19555709447737335,
+      "second_half_btts": 0.3369582405730373,
       "btts": 0.5279689983285744,
       "expected_total_goals": 2.815936482301958,
       "total_goals": {
@@ -5393,7 +5393,7 @@
           "season": 2026,
           "team_id": 79,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 5,
@@ -5422,7 +5422,7 @@
           "season": 2026,
           "team_id": 95,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 1,
             "16-30": 1,
@@ -5456,12 +5456,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19559238811682422,
+            "probability": 0.19555709447737335,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3368750259124969,
+            "probability": 0.3369582405730373,
             "threshold": 0.3,
             "yes": true
           }
@@ -5522,8 +5522,8 @@
       "draw": 0.17385144265646593,
       "away_win": 0.13012695297002916,
       "over_2_5": 0.6373808499487168,
-      "first_half_btts": 0.20801071892631656,
-      "second_half_btts": 0.292580749982424,
+      "first_half_btts": 0.2080078700340842,
+      "second_half_btts": 0.29255551474461083,
       "btts": 0.532744395450788,
       "expected_total_goals": 3.3204002498706933,
       "total_goals": {
@@ -5545,7 +5545,7 @@
           "season": 2026,
           "team_id": 114,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 3,
@@ -5574,7 +5574,7 @@
           "season": 2026,
           "team_id": 111,
           "matches": 14,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 2,
@@ -5608,12 +5608,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20801071892631656,
+            "probability": 0.2080078700340842,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.292580749982424,
+            "probability": 0.29255551474461083,
             "threshold": 0.3,
             "yes": false
           }
@@ -5674,8 +5674,8 @@
       "draw": 0.2016742538001896,
       "away_win": 0.17113327392074082,
       "over_2_5": 0.5929187758720332,
-      "first_half_btts": 0.1836955210404751,
-      "second_half_btts": 0.4238571508047235,
+      "first_half_btts": 0.1836307155245684,
+      "second_half_btts": 0.4241655591586915,
       "btts": 0.5377878126335265,
       "expected_total_goals": 3.100757969492662,
       "total_goals": {
@@ -5726,7 +5726,7 @@
           "season": 2026,
           "team_id": 47,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 1,
@@ -5760,12 +5760,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1836955210404751,
+            "probability": 0.1836307155245684,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.4238571508047235,
+            "probability": 0.4241655591586915,
             "threshold": 0.3,
             "yes": true
           }
@@ -5826,8 +5826,8 @@
       "draw": 0.22012028052390958,
       "away_win": 0.5960302944964219,
       "over_2_5": 0.5350621653071346,
-      "first_half_btts": 0.2035471744425194,
-      "second_half_btts": 0.35796908481859885,
+      "first_half_btts": 0.2035324836849414,
+      "second_half_btts": 0.35810612832797084,
       "btts": 0.5037760286960029,
       "expected_total_goals": 2.838179827606907,
       "total_goals": {
@@ -5849,7 +5849,7 @@
           "season": 2026,
           "team_id": 523,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": null,
             "16-30": null,
@@ -5878,7 +5878,7 @@
           "season": 2026,
           "team_id": 492,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -5912,12 +5912,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2035471744425194,
+            "probability": 0.2035324836849414,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.35796908481859885,
+            "probability": 0.35810612832797084,
             "threshold": 0.3,
             "yes": true
           }
@@ -5978,8 +5978,8 @@
       "draw": 0.22505122757882895,
       "away_win": 0.4852140958678665,
       "over_2_5": 0.6175678677424999,
-      "first_half_btts": 0.2078903795440115,
-      "second_half_btts": 0.32452476033733924,
+      "first_half_btts": 0.2078872088463911,
+      "second_half_btts": 0.32457700307860876,
       "btts": 0.612963764326609,
       "expected_total_goals": 3.2195554497263696,
       "total_goals": {
@@ -6064,12 +6064,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2078903795440115,
+            "probability": 0.2078872088463911,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.32452476033733924,
+            "probability": 0.32457700307860876,
             "threshold": 0.3,
             "yes": true
           }
@@ -6130,8 +6130,8 @@
       "draw": 0.2251581258740809,
       "away_win": 0.4551647288180558,
       "over_2_5": 0.6323068687156612,
-      "first_half_btts": 0.2567791553479053,
-      "second_half_btts": 0.356047927117025,
+      "first_half_btts": 0.25691636595553774,
+      "second_half_btts": 0.35618002878049737,
       "btts": 0.630210700683302,
       "expected_total_goals": 3.2933818094718745,
       "total_goals": {
@@ -6216,12 +6216,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2567791553479053,
+            "probability": 0.25691636595553774,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.356047927117025,
+            "probability": 0.35618002878049737,
             "threshold": 0.3,
             "yes": true
           }
@@ -6282,8 +6282,8 @@
       "draw": 0.2529520790887595,
       "away_win": 0.4316747500764211,
       "over_2_5": 0.509873879372961,
-      "first_half_btts": 0.20410481461319363,
-      "second_half_btts": 0.37184302762616733,
+      "first_half_btts": 0.20409159255014783,
+      "second_half_btts": 0.3720159348077719,
       "btts": 0.5359246973885045,
       "expected_total_goals": 2.7299855316082824,
       "total_goals": {
@@ -6368,12 +6368,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20410481461319363,
+            "probability": 0.20409159255014783,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.37184302762616733,
+            "probability": 0.3720159348077719,
             "threshold": 0.3,
             "yes": true
           }
@@ -6434,8 +6434,8 @@
       "draw": 0.1639180957608884,
       "away_win": 0.7142131447786344,
       "over_2_5": 0.6641158247768502,
-      "first_half_btts": 0.21072261801528305,
-      "second_half_btts": 0.41541699116447506,
+      "first_half_btts": 0.210727057597788,
+      "second_half_btts": 0.4157034496904196,
       "btts": 0.5440033061364838,
       "expected_total_goals": 3.4618016030235017,
       "total_goals": {
@@ -6520,12 +6520,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21072261801528305,
+            "probability": 0.210727057597788,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.41541699116447506,
+            "probability": 0.4157034496904196,
             "threshold": 0.3,
             "yes": true
           }
@@ -6586,8 +6586,8 @@
       "draw": 0.261504151021781,
       "away_win": 0.3423559846112436,
       "over_2_5": 0.4823150274299225,
-      "first_half_btts": 0.19534745096366907,
-      "second_half_btts": 0.35332034943655577,
+      "first_half_btts": 0.1953115335733944,
+      "second_half_btts": 0.3534454468050786,
       "btts": 0.5175634818743738,
       "expected_total_goals": 2.615320725329868,
       "total_goals": {
@@ -6672,12 +6672,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19534745096366907,
+            "probability": 0.1953115335733944,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.35332034943655577,
+            "probability": 0.3534454468050786,
             "threshold": 0.3,
             "yes": true
           }
@@ -6738,8 +6738,8 @@
       "draw": 0.252371577038714,
       "away_win": 0.23584629341950464,
       "over_2_5": 0.46749962524737426,
-      "first_half_btts": 0.17754365575629502,
-      "second_half_btts": 0.363623402203167,
+      "first_half_btts": 0.1774642559914712,
+      "second_half_btts": 0.36377502739424245,
       "btts": 0.481829236356143,
       "expected_total_goals": 2.5549748727059725,
       "total_goals": {
@@ -6824,12 +6824,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17754365575629502,
+            "probability": 0.1774642559914712,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.363623402203167,
+            "probability": 0.36377502739424245,
             "threshold": 0.3,
             "yes": true
           }
@@ -6890,8 +6890,8 @@
       "draw": 0.2061612144646109,
       "away_win": 0.19532087809388926,
       "over_2_5": 0.6098001474580368,
-      "first_half_btts": 0.1897428774160981,
-      "second_half_btts": 0.3195474103012628,
+      "first_half_btts": 0.18969286934516555,
+      "second_half_btts": 0.31958731137226937,
       "btts": 0.5677127756432747,
       "expected_total_goals": 3.1817695615278265,
       "total_goals": {
@@ -6976,12 +6976,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1897428774160981,
+            "probability": 0.18969286934516555,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3195474103012628,
+            "probability": 0.31958731137226937,
             "threshold": 0.3,
             "yes": true
           }
@@ -7042,8 +7042,8 @@
       "draw": 0.25098450390937294,
       "away_win": 0.31118584637455365,
       "over_2_5": 0.5163725104333531,
-      "first_half_btts": 0.1821034060324398,
-      "second_half_btts": 0.35287203960873087,
+      "first_half_btts": 0.18203477799271647,
+      "second_half_btts": 0.3529959871329851,
       "btts": 0.540248337316125,
       "expected_total_goals": 2.757532613729422,
       "total_goals": {
@@ -7065,7 +7065,7 @@
           "season": 2026,
           "team_id": 230,
           "matches": 15,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 1,
             "16-30": 0,
@@ -7128,12 +7128,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1821034060324398,
+            "probability": 0.18203477799271647,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.35287203960873087,
+            "probability": 0.3529959871329851,
             "threshold": 0.3,
             "yes": true
           }
@@ -7194,8 +7194,8 @@
       "draw": 0.2335432641390921,
       "away_win": 0.2830110969529186,
       "over_2_5": 0.5758798212340409,
-      "first_half_btts": 0.19000214760126893,
-      "second_half_btts": 0.34757134202784606,
+      "first_half_btts": 0.1899527835435485,
+      "second_half_btts": 0.3476817259457801,
       "btts": 0.5795739002375158,
       "expected_total_goals": 3.0207028252793853,
       "total_goals": {
@@ -7217,7 +7217,7 @@
           "season": 2026,
           "team_id": 495,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 5,
@@ -7246,7 +7246,7 @@
           "season": 2026,
           "team_id": 1579,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 1,
             "16-30": 4,
@@ -7280,12 +7280,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19000214760126893,
+            "probability": 0.1899527835435485,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.34757134202784606,
+            "probability": 0.3476817259457801,
             "threshold": 0.3,
             "yes": true
           }
@@ -7346,8 +7346,8 @@
       "draw": 0.16252991520482302,
       "away_win": 0.724426331864994,
       "over_2_5": 0.6477683902736299,
-      "first_half_btts": 0.18372059065453347,
-      "second_half_btts": 0.36074524796237556,
+      "first_half_btts": 0.1836558455775383,
+      "second_half_btts": 0.36088944419843805,
       "btts": 0.5193546606158777,
       "expected_total_goals": 3.3746170396358326,
       "total_goals": {
@@ -7432,12 +7432,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18372059065453347,
+            "probability": 0.1836558455775383,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.36074524796237556,
+            "probability": 0.36088944419843805,
             "threshold": 0.3,
             "yes": true
           }
@@ -7498,8 +7498,8 @@
       "draw": 0.1917161574365828,
       "away_win": 0.16632807217264262,
       "over_2_5": 0.6289098875232163,
-      "first_half_btts": 0.21083753192399166,
-      "second_half_btts": 0.36853699615137064,
+      "first_half_btts": 0.2108422818740975,
+      "second_half_btts": 0.36870133267477784,
       "btts": 0.5614620435719199,
       "expected_total_goals": 3.276838865632735,
       "total_goals": {
@@ -7521,7 +7521,7 @@
           "season": 2026,
           "team_id": 42,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 5,
@@ -7550,7 +7550,7 @@
           "season": 2026,
           "team_id": 55,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 3,
@@ -7584,12 +7584,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21083753192399166,
+            "probability": 0.2108422818740975,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.36853699615137064,
+            "probability": 0.36870133267477784,
             "threshold": 0.3,
             "yes": true
           }
@@ -7650,8 +7650,8 @@
       "draw": 0.2239067824766706,
       "away_win": 0.23443467531390874,
       "over_2_5": 0.578797951511252,
-      "first_half_btts": 0.19361410675365004,
-      "second_half_btts": 0.3648506458704224,
+      "first_half_btts": 0.19357379404198427,
+      "second_half_btts": 0.36500544266713864,
       "btts": 0.5649873890783026,
       "expected_total_goals": 3.034303531150876,
       "total_goals": {
@@ -7673,7 +7673,7 @@
           "season": 2026,
           "team_id": 51,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 4,
@@ -7702,7 +7702,7 @@
           "season": 2026,
           "team_id": 35,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 3,
@@ -7736,12 +7736,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19361410675365004,
+            "probability": 0.19357379404198427,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3648506458704224,
+            "probability": 0.36500544266713864,
             "threshold": 0.3,
             "yes": true
           }
@@ -7802,8 +7802,8 @@
       "draw": 0.19740814965385925,
       "away_win": 0.62598158562484,
       "over_2_5": 0.6206272245775134,
-      "first_half_btts": 0.20959027247429732,
-      "second_half_btts": 0.39897395071121744,
+      "first_half_btts": 0.20959166033647506,
+      "second_half_btts": 0.3992175278030967,
       "btts": 0.5631292688502904,
       "expected_total_goals": 3.2352261126006834,
       "total_goals": {
@@ -7824,37 +7824,37 @@
           "league_id": 39,
           "season": 2026,
           "team_id": 45,
-          "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "matches": 19,
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 1,
             "31-45": 1,
             "46-60": 4,
             "61-75": 5,
-            "76-90": 4,
+            "76-90": 5,
             "91-105": null,
             "106-120": null
           },
-          "for_total": 18,
+          "for_total": 19,
           "against": {
-            "0-15": 2,
-            "16-30": 5,
-            "31-45": 3,
+            "0-15": 3,
+            "16-30": 6,
+            "31-45": 4,
             "46-60": 6,
             "61-75": 6,
             "76-90": 4,
             "91-105": null,
             "106-120": null
           },
-          "against_total": 25
+          "against_total": 28
         },
         "away": {
           "league_id": 39,
           "season": 2026,
           "team_id": 66,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 7,
             "16-30": 6,
@@ -7888,12 +7888,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20959027247429732,
+            "probability": 0.20959166033647506,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.39897395071121744,
+            "probability": 0.3992175278030967,
             "threshold": 0.3,
             "yes": true
           }
@@ -7954,8 +7954,8 @@
       "draw": 0.2547905955389385,
       "away_win": 0.3201015734862969,
       "over_2_5": 0.5039781505585631,
-      "first_half_btts": 0.18464500804671755,
-      "second_half_btts": 0.2989159121669565,
+      "first_half_btts": 0.18458249694230808,
+      "second_half_btts": 0.2989056871893551,
       "btts": 0.5320699150291297,
       "expected_total_goals": 2.705169246945933,
       "total_goals": {
@@ -7977,7 +7977,7 @@
           "season": 2026,
           "team_id": 65,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 3,
@@ -8006,7 +8006,7 @@
           "season": 2026,
           "team_id": 64,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": null,
             "16-30": 5,
@@ -8040,12 +8040,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18464500804671755,
+            "probability": 0.18458249694230808,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.2989159121669565,
+            "probability": 0.2989056871893551,
             "threshold": 0.3,
             "yes": false
           }
@@ -8106,8 +8106,8 @@
       "draw": 0.17368653060362263,
       "away_win": 0.1289170331246513,
       "over_2_5": 0.6353272171950174,
-      "first_half_btts": 0.2020802050899148,
-      "second_half_btts": 0.39710715796726864,
+      "first_half_btts": 0.20206166561325226,
+      "second_half_btts": 0.39734586305054137,
       "btts": 0.5297297730167495,
       "expected_total_goals": 3.3098821356129733,
       "total_goals": {
@@ -8129,7 +8129,7 @@
           "season": 2026,
           "team_id": 489,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 7,
             "16-30": 4,
@@ -8192,12 +8192,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2020802050899148,
+            "probability": 0.20206166561325226,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.39710715796726864,
+            "probability": 0.39734586305054137,
             "threshold": 0.3,
             "yes": true
           }
@@ -8258,8 +8258,8 @@
       "draw": 0.2143140312523928,
       "away_win": 0.5670403303338869,
       "over_2_5": 0.6035324347274988,
-      "first_half_btts": 0.21753770379330556,
-      "second_half_btts": 0.3446272212952978,
+      "first_half_btts": 0.2175607575492614,
+      "second_half_btts": 0.34473009870795346,
       "btts": 0.5762203704766763,
       "expected_total_goals": 3.151248523281741,
       "total_goals": {
@@ -8281,7 +8281,7 @@
           "season": 2026,
           "team_id": 746,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 0,
@@ -8310,7 +8310,7 @@
           "season": 2026,
           "team_id": 40,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 2,
@@ -8344,12 +8344,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21753770379330556,
+            "probability": 0.2175607575492614,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3446272212952978,
+            "probability": 0.34473009870795346,
             "threshold": 0.3,
             "yes": true
           }
@@ -8410,8 +8410,8 @@
       "draw": 0.19069908402288183,
       "away_win": 0.15806044166366684,
       "over_2_5": 0.6185913321896205,
-      "first_half_btts": 0.18908972145560615,
-      "second_half_btts": 0.3548595616481463,
+      "first_half_btts": 0.18903809441668595,
+      "second_half_btts": 0.35498860987924835,
       "btts": 0.5464665793731946,
       "expected_total_goals": 3.225266690627541,
       "total_goals": {
@@ -8496,12 +8496,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18908972145560615,
+            "probability": 0.18903809441668595,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3548595616481463,
+            "probability": 0.35498860987924835,
             "threshold": 0.3,
             "yes": true
           }
@@ -8562,8 +8562,8 @@
       "draw": 0.21891862434334755,
       "away_win": 0.43102490323827836,
       "over_2_5": 0.6716675512989522,
-      "first_half_btts": 0.28097392950659006,
-      "second_half_btts": 0.35960631329583237,
+      "first_half_btts": 0.2811859978243738,
+      "second_half_btts": 0.3597475734925266,
       "btts": 0.6642766808245362,
       "expected_total_goals": 3.50175057463443,
       "total_goals": {
@@ -8648,12 +8648,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.28097392950659006,
+            "probability": 0.2811859978243738,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.35960631329583237,
+            "probability": 0.3597475734925266,
             "threshold": 0.3,
             "yes": true
           }
@@ -8714,8 +8714,8 @@
       "draw": 0.24069333002275195,
       "away_win": 0.42793047224798614,
       "over_2_5": 0.5663867440676135,
-      "first_half_btts": 0.194766623005094,
-      "second_half_btts": 0.322792583834066,
+      "first_half_btts": 0.19472922910814572,
+      "second_half_btts": 0.32284052171189914,
       "btts": 0.5813808459322519,
       "expected_total_goals": 2.9771963738192593,
       "total_goals": {
@@ -8737,7 +8737,7 @@
           "season": 2026,
           "team_id": 867,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 1,
@@ -8766,7 +8766,7 @@
           "season": 2026,
           "team_id": 523,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": null,
             "16-30": null,
@@ -8800,12 +8800,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.194766623005094,
+            "probability": 0.19472922910814572,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.322792583834066,
+            "probability": 0.32284052171189914,
             "threshold": 0.3,
             "yes": true
           }
@@ -8866,8 +8866,8 @@
       "draw": 0.2291214670617128,
       "away_win": 0.4328722552654805,
       "over_2_5": 0.6203992236161017,
-      "first_half_btts": 0.19406984434821287,
-      "second_half_btts": 0.3504877604517936,
+      "first_half_btts": 0.19403068406825988,
+      "second_half_btts": 0.350605599580722,
       "btts": 0.6235348970181056,
       "expected_total_goals": 3.233513552721954,
       "total_goals": {
@@ -8889,7 +8889,7 @@
           "season": 2026,
           "team_id": 499,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 6,
             "16-30": 4,
@@ -8918,7 +8918,7 @@
           "season": 2026,
           "team_id": 895,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 0,
             "16-30": 5,
@@ -8952,12 +8952,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19406984434821287,
+            "probability": 0.19403068406825988,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3504877604517936,
+            "probability": 0.350605599580722,
             "threshold": 0.3,
             "yes": true
           }
@@ -9018,8 +9018,8 @@
       "draw": 0.21049496699482736,
       "away_win": 0.5456865738035153,
       "over_2_5": 0.6475796202690819,
-      "first_half_btts": 0.23641473713365269,
-      "second_half_btts": 0.3207897091888593,
+      "first_half_btts": 0.2364913634603422,
+      "second_half_btts": 0.32083268244092195,
       "btts": 0.6212881682684218,
       "expected_total_goals": 3.3724331993884284,
       "total_goals": {
@@ -9041,7 +9041,7 @@
           "season": 2026,
           "team_id": 52,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 4,
             "16-30": 1,
@@ -9070,7 +9070,7 @@
           "season": 2026,
           "team_id": 49,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 8,
             "16-30": 3,
@@ -9104,12 +9104,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23641473713365269,
+            "probability": 0.2364913634603422,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3207897091888593,
+            "probability": 0.32083268244092195,
             "threshold": 0.3,
             "yes": true
           }
@@ -9170,8 +9170,8 @@
       "draw": 0.24985223898225636,
       "away_win": 0.4474322191559951,
       "over_2_5": 0.5176481950401856,
-      "first_half_btts": 0.2092389592648611,
-      "second_half_btts": 0.34365400902439647,
+      "first_half_btts": 0.20923940277149528,
+      "second_half_btts": 0.343754409594719,
       "btts": 0.5397270488200603,
       "expected_total_goals": 2.762968831263661,
       "total_goals": {
@@ -9193,7 +9193,7 @@
           "season": 2026,
           "team_id": 36,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 5,
@@ -9222,7 +9222,7 @@
           "season": 2026,
           "team_id": 47,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 5,
             "16-30": 1,
@@ -9256,12 +9256,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.2092389592648611,
+            "probability": 0.20923940277149528,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.34365400902439647,
+            "probability": 0.343754409594719,
             "threshold": 0.3,
             "yes": true
           }
@@ -9322,8 +9322,8 @@
       "draw": 0.237845467831284,
       "away_win": 0.4725913853614402,
       "over_2_5": 0.5612092905555897,
-      "first_half_btts": 0.20253849713537717,
-      "second_half_btts": 0.32891293272721256,
+      "first_half_btts": 0.20252115768967893,
+      "second_half_btts": 0.32897612589601943,
       "btts": 0.5700707983417138,
       "expected_total_goals": 2.9537997738898376,
       "total_goals": {
@@ -9345,7 +9345,7 @@
           "season": 2026,
           "team_id": 57,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 1,
             "16-30": 6,
@@ -9374,7 +9374,7 @@
           "season": 2026,
           "team_id": 1346,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 3,
@@ -9408,12 +9408,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.20253849713537717,
+            "probability": 0.20252115768967893,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.32891293272721256,
+            "probability": 0.32897612589601943,
             "threshold": 0.3,
             "yes": true
           }
@@ -9474,8 +9474,8 @@
       "draw": 0.21073773307430085,
       "away_win": 0.46530862883530594,
       "over_2_5": 0.7020762362282528,
-      "first_half_btts": 0.17720598058492648,
-      "second_half_btts": 0.3673750936539206,
+      "first_half_btts": 0.17712579369936582,
+      "second_half_btts": 0.36753642132790143,
       "btts": 0.6848066408345989,
       "expected_total_goals": 3.676075107026484,
       "total_goals": {
@@ -9526,7 +9526,7 @@
           "season": 2026,
           "team_id": 505,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 7,
             "16-30": 7,
@@ -9560,12 +9560,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.17720598058492648,
+            "probability": 0.17712579369936582,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3673750936539206,
+            "probability": 0.36753642132790143,
             "threshold": 0.3,
             "yes": true
           }
@@ -9626,8 +9626,8 @@
       "draw": 0.2535440059186566,
       "away_win": 0.40046780988015485,
       "over_2_5": 0.5149072291394755,
-      "first_half_btts": 0.19130916026850434,
-      "second_half_btts": 0.3640835249003921,
+      "first_half_btts": 0.1912630544780752,
+      "second_half_btts": 0.3642363389369418,
       "btts": 0.543127697738273,
       "expected_total_goals": 2.7512921911322423,
       "total_goals": {
@@ -9648,30 +9648,30 @@
           "league_id": 39,
           "season": 2026,
           "team_id": 63,
-          "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "matches": 19,
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
-            "0-15": 3,
-            "16-30": 2,
-            "31-45": 6,
+            "0-15": 4,
+            "16-30": 3,
+            "31-45": 7,
             "46-60": 5,
             "61-75": 1,
             "76-90": 10,
             "91-105": 0,
             "106-120": 0
           },
-          "for_total": 27,
+          "for_total": 30,
           "against": {
             "0-15": 0,
             "16-30": 3,
             "31-45": 5,
             "46-60": 0,
             "61-75": 4,
-            "76-90": 2,
+            "76-90": 3,
             "91-105": 0,
             "106-120": 0
           },
-          "against_total": 14
+          "against_total": 15
         },
         "away": {
           "league_id": 39,
@@ -9712,12 +9712,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.19130916026850434,
+            "probability": 0.1912630544780752,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3640835249003921,
+            "probability": 0.3642363389369418,
             "threshold": 0.3,
             "yes": true
           }
@@ -9778,8 +9778,8 @@
       "draw": 0.23364464275133529,
       "away_win": 0.3138880934075073,
       "over_2_5": 0.5913502880605028,
-      "first_half_btts": 0.22322640535820504,
-      "second_half_btts": 0.34513002631292844,
+      "first_half_btts": 0.2232653061872504,
+      "second_half_btts": 0.34523418426686725,
       "btts": 0.5979453489164934,
       "expected_total_goals": 3.092846521601846,
       "total_goals": {
@@ -9801,7 +9801,7 @@
           "season": 2026,
           "team_id": 488,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 3,
@@ -9830,7 +9830,7 @@
           "season": 2026,
           "team_id": 494,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 3,
@@ -9864,12 +9864,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22322640535820504,
+            "probability": 0.2232653061872504,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.34513002631292844,
+            "probability": 0.34523418426686725,
             "threshold": 0.3,
             "yes": true
           }
@@ -9930,8 +9930,8 @@
       "draw": 0.20741303988739948,
       "away_win": 0.15306087734233717,
       "over_2_5": 0.5385076937626551,
-      "first_half_btts": 0.18554000389521705,
-      "second_half_btts": 0.3316084094138461,
+      "first_half_btts": 0.1854796655229768,
+      "second_half_btts": 0.3316783594349023,
       "btts": 0.48150236373304245,
       "expected_total_goals": 2.853350791705196,
       "total_goals": {
@@ -9953,7 +9953,7 @@
           "season": 2026,
           "team_id": 492,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -9982,7 +9982,7 @@
           "season": 2026,
           "team_id": 490,
           "matches": 16,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 2,
             "16-30": 4,
@@ -10016,12 +10016,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.18554000389521705,
+            "probability": 0.1854796655229768,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3316084094138461,
+            "probability": 0.3316783594349023,
             "threshold": 0.3,
             "yes": true
           }
@@ -10082,8 +10082,8 @@
       "draw": 0.23306502342526222,
       "away_win": 0.3880841241747194,
       "over_2_5": 0.6084499198672294,
-      "first_half_btts": 0.22623004152019327,
-      "second_half_btts": 0.3848405244310286,
+      "first_half_btts": 0.2262774169845138,
+      "second_half_btts": 0.38504723432010757,
       "btts": 0.6167496351359091,
       "expected_total_goals": 3.174752625829038,
       "total_goals": {
@@ -10105,7 +10105,7 @@
           "season": 2026,
           "team_id": 33,
           "matches": 18,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 3,
             "16-30": 2,
@@ -10168,12 +10168,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.22623004152019327,
+            "probability": 0.2262774169845138,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3848405244310286,
+            "probability": 0.38504723432010757,
             "threshold": 0.3,
             "yes": true
           }
@@ -10234,8 +10234,8 @@
       "draw": 0.20354436858716024,
       "away_win": 0.19103383609013908,
       "over_2_5": 0.6153158302484261,
-      "first_half_btts": 0.1842102220281424,
-      "second_half_btts": 0.3449347555227088,
+      "first_half_btts": 0.18414665891312057,
+      "second_half_btts": 0.3450384160902766,
       "btts": 0.5691629306614837,
       "expected_total_goals": 3.2088329721766073,
       "total_goals": {
@@ -10320,12 +10320,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.1842102220281424,
+            "probability": 0.18414665891312057,
             "threshold": 0.2,
             "yes": false
           },
           "second_half_btts": {
-            "probability": 0.3449347555227088,
+            "probability": 0.3450384160902766,
             "threshold": 0.3,
             "yes": true
           }
@@ -10386,8 +10386,8 @@
       "draw": 0.164196637212148,
       "away_win": 0.15332192909646628,
       "over_2_5": 0.7342367433421259,
-      "first_half_btts": 0.23641267579729183,
-      "second_half_btts": 0.3804667844891321,
+      "first_half_btts": 0.23648929612718392,
+      "second_half_btts": 0.38066210368713427,
       "btts": 0.634987462103992,
       "expected_total_goals": 3.877457692896982,
       "total_goals": {
@@ -10472,12 +10472,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.23641267579729183,
+            "probability": 0.23648929612718392,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3804667844891321,
+            "probability": 0.38066210368713427,
             "threshold": 0.3,
             "yes": true
           }
@@ -10538,8 +10538,8 @@
       "draw": 0.26698966509902544,
       "away_win": 0.27962448832957915,
       "over_2_5": 0.44255959408447654,
-      "first_half_btts": 0.21437577253816545,
-      "second_half_btts": 0.3233225716781775,
+      "first_half_btts": 0.21439013820946637,
+      "second_half_btts": 0.3233718256072363,
       "btts": 0.4771636269033523,
       "expected_total_goals": 2.4551331074498943,
       "total_goals": {
@@ -10590,7 +10590,7 @@
           "season": 2026,
           "team_id": 546,
           "matches": 17,
-          "as_of": "2027-01-01T13:38:17.885687+00:00",
+          "as_of": "2027-01-02T06:51:09.580103+00:00",
           "for": {
             "0-15": 0,
             "16-30": 1,
@@ -10624,12 +10624,12 @@
         "version": "Adaptive Football Model V6",
         "halves": {
           "first_half_btts": {
-            "probability": 0.21437577253816545,
+            "probability": 0.21439013820946637,
             "threshold": 0.2,
             "yes": true
           },
           "second_half_btts": {
-            "probability": 0.3233225716781775,
+            "probability": 0.3233718256072363,
             "threshold": 0.3,
             "yes": true
           }
